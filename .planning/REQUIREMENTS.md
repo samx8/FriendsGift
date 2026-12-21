@@ -9,13 +9,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Navegacion y Sliders
 
-- [ ] **NAV-01**: Usuario puede navegar entre sliders con botones prev/next visibles con estilo punk (flechas/tachones)
-- [ ] **NAV-02**: Usuario ve un indicador de posicion (puntos/contador "3/5") y puede saltar directo a un slide clicando los puntos
-- [ ] **NAV-03**: Usuario puede navegar con teclado (flechas ← →), sin interferir cuando el foco esta en textarea/canvas
-- [ ] **NAV-04**: Usuario puede cambiar de slide con swipe/gesto tactil (Pointer Events, umbral ~50px)
-- [ ] **NAV-05**: La transicion entre slides tiene estilo punk (corte seco/glitch/tachon), no fade corporativo
-- [ ] **NAV-06**: Usuario ve tres sliders de contenido con lorem ipsum, cada uno con una fuente distinta (familia Green Day / Persona 5)
-- [ ] **NAV-07**: Usuario ve un slider de imagenes (carrusel de fotos placeholder) con lazy loading y captions estilo zine
+- [x] **NAV-01**: Usuario puede navegar entre sliders con botones prev/next visibles con estilo punk (flechas/tachones)
+- [x] **NAV-02**: Usuario ve un indicador de posicion (puntos/contador "3/5") y puede saltar directo a un slide clicando los puntos
+- [x] **NAV-03**: Usuario puede navegar con teclado (flechas ← →), sin interferir cuando el foco esta en textarea/canvas
+- [x] **NAV-04**: Usuario puede cambiar de slide con swipe/gesto tactil (Pointer Events, umbral ~50px)
+- [x] **NAV-05**: La transicion entre slides tiene estilo punk (corte seco/glitch/tachon), no fade corporativo
+- [x] **NAV-06**: Usuario ve tres sliders de contenido con lorem ipsum, cada uno con una fuente distinta (familia Green Day / Persona 5)
+- [x] **NAV-07**: Usuario ve un slider de imagenes (carrusel de fotos placeholder) con lazy loading y captions estilo zine
 
 ### Spotify / Musica
 
@@ -106,13 +106,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EST-04 | Phase 1 | Complete |
 | EST-05 | Phase 1 | Complete |
 | EST-06 | Phase 1 | Complete |
-| NAV-01 | Phase 2 | Pending |
-| NAV-02 | Phase 2 | Pending |
-| NAV-03 | Phase 2 | Pending |
-| NAV-04 | Phase 2 | Pending |
-| NAV-05 | Phase 2 | Pending |
-| NAV-06 | Phase 2 | Pending |
-| NAV-07 | Phase 2 | Pending |
+| NAV-01 | Phase 2 | Complete |
+| NAV-02 | Phase 2 | Complete |
+| NAV-03 | Phase 2 | Complete |
+| NAV-04 | Phase 2 | Complete |
+| NAV-05 | Phase 2 | Complete |
+| NAV-06 | Phase 2 | Complete |
+| NAV-07 | Phase 2 | Complete |
 | GRAF-01 | Phase 3 | Pending |
 | GRAF-02 | Phase 3 | Pending |
 | GRAF-03 | Phase 3 | Pending |
