@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-12-21T22:46:05.696Z"
-last_activity: 2026-12-21 — Plan 02-03 completado (slides.css punk + migración shell.css + nav punk; validate 21 ok · 0 pendientes · 0 fallas; NAV-01..07 marked-complete; checkpoint auto-aprobado con UAT en 02-03-UAT.md)
+status: executing
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-12-21T23:44:49.046Z"
+last_activity: 2026-12-21 — Plan 03-01 completado (Wave 0: boardsCore puro 9 exports GREEN + 14 checks Nyquist en validate.mjs; suite 22 ok · 13 pendientes · 0 fallas)
 progress:
   total_phases: 4
   completed_phases: 2
-  total_plans: 7
-  completed_plans: 7
-  percent: 100
+  total_plans: 10
+  completed_plans: 8
+  percent: 80
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 2 EJECUTADA (3/3 planes; suite 21/21 en verde) — próximo: /gsd-verify-work 2 + /gsd-complete-phase 2 (el UAT sensorial de 02-03-UAT.md queda para el dispositivo del usuario)
+**Current focus:** Phase 3 EN EJECUCIÓN (1/3 planes; suite 22 ok · 13 pendientes · 0 fallas) — Wave 0 completa: contrato del tablero fijado ANTES del draw loop; próximo: 03-02 (Wave 1: HTML vista 6 + swap atómico 5→6 + fix revealPlayer + wiring boards.js)
 
 ## Current Position
 
-Phase: 2 of 4 (Sliders de Contenido Punk) — 3/3 planes ejecutados (completado formal por /gsd-complete-phase)
-Plan: 3 of 3 in current phase (02-01, 02-02 y 02-03 completos)
-Status: Suite COMPLETA en verde (21 ok · 0 pendientes · 0 fallas) — slides.css punk + shell.css migrado + nav punk; NAV-01..07 marked-complete; checkpoint 02-03 auto-aprobado con checklist manual pending-human-device-test en 02-03-UAT.md
-Last activity: 2026-12-21 — Plan 02-03 completado (slides.css punk + migración shell.css + nav punk; validate 21 ok · 0 pendientes · 0 fallas; NAV-01..07 marked-complete; checkpoint auto-aprobado con UAT en 02-03-UAT.md)
+Phase: 3 of 4 (Tableros — Grafiti + Notas) — 1/3 planes ejecutados
+Plan: 1 of 3 in current phase (03-01 completo; siguen 03-02 y 03-03)
+Status: Suite en verde con andamiaje Nyquist anclado (22 ok · 13 pendientes · 0 fallas) — boardsCore.js puro GREEN (9 exports, modelo de trazos normalizados) + boardscore:unit ✅ + 13 checks estáticos ⏭ PENDING esperando artefactos de 03-02/03-03; los 21 checks existentes intactos; GRAF/NOTE SIN mark-complete aún (features de usuario las entrega 03-02/03-03)
+Last activity: 2026-12-21 — Plan 03-01 completado (Wave 0: boardsCore puro 9 exports GREEN + 14 checks Nyquist en validate.mjs; suite 22 ok · 13 pendientes · 0 fallas)
 
-Progress: [██████████] 100%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 3 min
-- Total execution time: 21 min
+- Total execution time: 23 min
 
 **By Phase:**
 
@@ -45,9 +45,10 @@ Progress: [██████████] 100%
 |-------|-------|-------|----------|
 | Phase 01 | 4/4 | 14 min | 4 min |
 | Phase 02 | 3/3 | 7 min | 2 min |
+| Phase 03 | 1/3 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (2 min), 01-04 (5 min), 02-01 (3 min), 02-02 (2 min), 02-03 (2 min)
+- Last 5 plans: 01-04 (5 min), 02-01 (3 min), 02-02 (2 min), 02-03 (2 min), 03-01 (2 min)
 - Trend: —
 
 **Plan metrics:**
@@ -59,6 +60,7 @@ Progress: [██████████] 100%
 | Phase 02 P01 | 3 min | 3 tasks | 3 files |
 | Phase 02 P02 | 2 min | 2 tasks | 5 files |
 | Phase 02 P03 | 2 min | 3 tasks | 4 files |
+| Phase 03 P01 | 2 min | 2 tasks | 2 files |
 
 *Updated after each plan completion*
 
@@ -94,6 +96,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Tachon glitch en ::BEFORE (.noise::after = textura) y selector #view-nav > button para no estilar los dots nietos; cascada por orden de import (slides.css despues de shell.css)
 - [Phase 02]: NAV-01..07 marked-complete al cerrar 02-03 con suite 21 ok - 0 pendientes - 0 fallas (anti false-completion: se marcan solo con checks en verde)
 - [Phase 02]: Checkpoint 02-03 auto-aprobado en auto mode: checklist manual de 11 pasos en 02-03-UAT.md como pending-human-device-test (glitch sensorial, swipe real, guard de foco, audio con navegacion real)
+- [Phase 03]: Modelo de trazos fijado como codigo testeado en Wave 0 (requisito literal del ROADMAP, ANTES del draw loop): { v: 1, strokes: [{ mode: brush|spray|eraser, color, size, density?, points: [[nx,ny]…] }] } normalizado 0..1; spray persiste dots EMITIDOS (replay determinista); eraser es un stroke mas (undo = replay en orden, jamas reordenar el output de coerceStrokes)
+- [Phase 03]: clampSize con guard nullish PRIMERO (null/undefined→8 ANTES de Number(), que convertiría null en 0 y daría clamp 1); density SOLO en spray (clamp 5..50, default 24)
+- [Phase 03]: GRAF-03/06/07/08/10 + NOTE-02/03/04 SIN mark-complete tras 03-01: Wave 0 fija el contrato (unit GREEN + 13 checks estaticos ⏭ PENDING incl. negativos toDataURL/confirm()/alpha:false y guard reveal:spotify-view); mark-complete al cerrar 03-02/03-03 (anti false-completion, patron 02-01)
 
 ### Pending Todos
 
@@ -107,6 +112,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-21T22:38:09.835Z
-Stopped at: Completed 02-03-PLAN.md
+Last session: 2026-12-21T23:44:49.034Z
+Stopped at: Completed 03-01-PLAN.md
 Resume file: None
