@@ -17,3 +17,21 @@
 #playlist-form button { background: #e01e1e; color: #f2efe9; border: none; padding: 8px 10px; cursor: pointer; font-family: inherit; font-size: 13px; }
 #playlist-reset { background: #6b6b6b; }
 #playlist-msg { min-height: 1em; color: #e01e1e; font-size: 12px; font-family: inherit; }
+
+/* ── Colapso (MUS-06): clase sobre .player-layer; el panel sale de pantalla pero SIGUE VIVO ── */
+.player-panel {
+  transition: transform .25s ease, opacity .25s ease; /* solo propiedades compositadas */
+  transform: translateX(0);
+  opacity: 1;
+}
+.player-layer.is-collapsed .player-panel {
+  transform: translateX(-110%);   /* fuera de pantalla, vivo */
+  opacity: 0;
+  pointer-events: none;
+}
+.player-toggle {
+  writing-mode: vertical-rl;      /* barra vertical compacta y transparente */
+  background: rgba(13, 13, 13, .5);
+  backdrop-filter: blur(2px);
+  letter-spacing: 4px;
+}
