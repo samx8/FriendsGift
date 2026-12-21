@@ -20,7 +20,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Spotify / Musica
 
 - [ ] **MUS-01**: Usuario ve el embed de Spotify con portada del album, nombre de la cancion/artista y controles (embed 352px con lista de tracks en el slider)
-- [ ] **MUS-02**: La playlist default esta definida como constante claramente editable en un archivo de config (`DEFAULT_PLAYLIST_URL`), pendiente de que el usuario la provea
+- [x] **MUS-02**: La playlist default esta definida como constante claramente editable en un archivo de config (`DEFAULT_PLAYLIST_URL`), pendiente de que el usuario la provea
 - [ ] **MUS-03**: Usuario puede pegar la URL de otra playlist de Spotify y el sitio extrae/valida el ID antes de cargarla
 - [ ] **MUS-04**: La playlist elegida queda GUARDADA en localStorage junto a la default, con fallback automatico a la default si la guardada es invalida, y boton "volver a la default"
 - [ ] **MUS-05**: La musica SIGUE sonando cuando el usuario cambia de slider (reproductor fuera del ciclo de vida del DOM de los sliders; un solo `createController`, nunca remount del iframe)
@@ -95,7 +95,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | MUS-01 | Phase 1 | Pending |
-| MUS-02 | Phase 1 | Pending |
+| MUS-02 | Phase 1 | Complete |
 | MUS-03 | Phase 1 | Pending |
 | MUS-04 | Phase 1 | Pending |
 | MUS-05 | Phase 1 | Pending |
