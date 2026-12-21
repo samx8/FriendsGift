@@ -66,7 +66,12 @@ Plans:
   3. Descarga su dibujo como PNG con fondo compuesto (`toBlob`), y el trazo se ve nitido en pantallas retina (escala por devicePixelRatio).
   4. Cierra y reabre el sitio: el dibujo reaparece (trazos vectoriales JSON en localStorage, nunca dataURLs) y el arranque sobrevive a JSON corrupto o cuota llena sin romperse.
   5. Escribe notas de texto libre que se auto-guardan (~500ms de debounce), gestiona la lista (agregar/eliminar con fecha) y descarga una nota como imagen con fondo compuesto.
-**Plans**: TBD
+**Plans**: 3 planes en 3 waves (0→2)
+
+Plans:
+- [ ] 03-01-PLAN.md — Wave 0: núcleo puro boardsCore (modelo de trazos normalizados ANTES del draw loop: sprayDots seeded/coerceStrokes/debounce/compose) + check boardscore:unit + 13 checks estáticos needsFiles-gated en validate.mjs incl. negativos (toDataURL/confirm()/alpha:false) y guard reveal:spotify-view (GRAF-03/06/07/08/10 + NOTE-02/03/04)
+- [ ] 03-02-PLAN.md — Wave 1: HTML sexta vista TABLEROS + overlay punk a nivel body + swap ATÓMICO 5→6 (views:slider + nav02:dots + aria:carousel) + fix revealPlayer (vista Spotify derivada del DOM) + boards.js wiring grafiti y notas + boot (GRAF-01..10 + NOTE-01..04)
+- [ ] 03-03-PLAN.md — Wave 2: boards.css punk (touch-action none SOLO en canvas + aspect-ratio 16/10 + toolbar/notas/overlay zine) + CHECKPOINT de los 5 criterios + humo MUS-05 extendido con 6 vistas (GRAF-01/04/09)
 
 **Notas**: el modelo de datos de trazos vectoriales `[{color, size, puntos}]` se decide ANTES del draw loop (no como parche). `touch-action: none` + `setPointerCapture` para que el touch dibuje. En resize del canvas, re-dibujar trazos.
 
@@ -109,7 +114,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 (Phase 3 es paralelizable c
 |-------|----------------|--------|-----------|
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | 4/4 | Complete    | 2026-12-21 |
 | 2. Sliders de Contenido Punk | 3/3 | Complete    | 2026-12-21 |
-| 3. Tableros — Grafiti + Notas | 0/TBD | Not started | - |
+| 3. Tableros — Grafiti + Notas | 0/3 | Not started | - |
 | 4. Pulido Punk + Entrega | 0/TBD | Not started | - |
 
 ---
