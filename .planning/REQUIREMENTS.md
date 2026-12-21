@@ -94,13 +94,46 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (pending roadmap) | | |
+| MUS-01 | Phase 1 | Pending |
+| MUS-02 | Phase 1 | Pending |
+| MUS-03 | Phase 1 | Pending |
+| MUS-04 | Phase 1 | Pending |
+| MUS-05 | Phase 1 | Pending |
+| MUS-06 | Phase 1 | Pending |
+| MUS-07 | Phase 1 | Pending |
+| EST-01 | Phase 1 | Pending |
+| EST-02 | Phase 1 | Pending |
+| EST-04 | Phase 1 | Pending |
+| EST-05 | Phase 1 | Pending |
+| EST-06 | Phase 1 | Pending |
+| NAV-01 | Phase 2 | Pending |
+| NAV-02 | Phase 2 | Pending |
+| NAV-03 | Phase 2 | Pending |
+| NAV-04 | Phase 2 | Pending |
+| NAV-05 | Phase 2 | Pending |
+| NAV-06 | Phase 2 | Pending |
+| NAV-07 | Phase 2 | Pending |
+| GRAF-01 | Phase 3 | Pending |
+| GRAF-02 | Phase 3 | Pending |
+| GRAF-03 | Phase 3 | Pending |
+| GRAF-04 | Phase 3 | Pending |
+| GRAF-05 | Phase 3 | Pending |
+| GRAF-06 | Phase 3 | Pending |
+| GRAF-07 | Phase 3 | Pending |
+| GRAF-08 | Phase 3 | Pending |
+| GRAF-09 | Phase 3 | Pending |
+| GRAF-10 | Phase 3 | Pending |
+| NOTE-01 | Phase 3 | Pending |
+| NOTE-02 | Phase 3 | Pending |
+| NOTE-03 | Phase 3 | Pending |
+| NOTE-04 | Phase 3 | Pending |
+| EST-03 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 33 total
-- Mapped to phases: 0
-- Unmapped: 33 ⚠️
+- v1 requirements: 34 total *(conteo corregido: decia 33, hay 34 IDs — 7 NAV + 7 MUS + 10 GRAF + 4 NOTE + 6 EST)*
+- Mapped to phases: 34 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-12-21*
-*Last updated: 2026-12-21 after initial definition*
+*Last updated: 2026-12-21 after roadmap creation (traceability completa)*
