@@ -27,7 +27,13 @@ De cero a regalo entregable: una SPA de un solo HTML que abre por doble click co
   3. Cambiando entre vistas/slides placeholder 5+ veces con la musica sonando, el audio NO se interrumpe: un solo `createController`, el iframe vive en la raiz de la app y nunca se desmonta, recrea ni reparenta.
   4. El reproductor se colapsa a una barra vertical, compacta y transparente a la izquierda y se reabre con su boton en cualquier momento; el estado colapsado persiste tras recargar la pagina.
   5. Pegando la URL de otra playlist publica se valida y normaliza el ID antes de cargarla; queda GUARDADA en localStorage junto a la default (sobrevive recarga), con fallback automatico a la default si la guardada es invalida y boton "volver a la default".
-**Plans**: TBD
+**Plans**: 4 planes en 4 waves (0→3)
+
+Plans:
+- [ ] 01-01-PLAN.md — Wave 0: scaffold Vite 8 + singlefile, validate.mjs (13 checks Nyquist con skip PENDING), esqueleto index.html R1/R2, config DEFAULT_PLAYLIST_URL (MUS-02)
+- [ ] 01-02-PLAN.md — Wave 1: normalizador de playlists (MUS-03), playerLayer raíz con createController único (MUS-05), storage facade punk:v1:* + PlaylistService con fallback (MUS-04)
+- [ ] 01-03-PLAN.md — Wave 2: Welcome Gate con pendingPlay (MUS-07), colapso vertical solo-CSS persistente (MUS-06), 4 vistas placeholder para el test de humo
+- [ ] 01-04-PLAN.md — Wave 3: tokens/texturas/tipografías punk (EST-01/02/04/05/06), build file:// verificado, CHECKPOINT de los 5 criterios de éxito + MUS-01 (embed)
 
 **Notas de compresion**: fusiona las fases 1+2+4 sugeridas por research (Shell/Setup, Audio core ⭐, Gestor de playlists). El gestor de playlists depende unicamente del controlador vivo y de la storage facade — misma capacidad coherente ("la musica"). La UI del selector puede ser provisional dentro de la capa del reproductor; el slider Spotify definitivo (Fase 2) REVELA este mismo reproductor persistente, nunca monta el suyo (reglas R1-R3). Incluye el test de humo desde el primer commit: "play → cambiar 5 sliders → sigue sonando". Estetica base (tokens, fuentes, texturas) va aqui para que el regalo se vea punk desde el dia 1 — solo el pulido decorativo queda para el final.
 
@@ -96,7 +102,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 (Phase 3 es paralelizable c
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundaciones Punk — Shell SPA + Audio Persistente | 0/TBD | Not started | - |
+| 1. Fundaciones Punk — Shell SPA + Audio Persistente | 0/4 | Planned | - |
 | 2. Sliders de Contenido Punk | 0/TBD | Not started | - |
 | 3. Tableros — Grafiti + Notas | 0/TBD | Not started | - |
 | 4. Pulido Punk + Entrega | 0/TBD | Not started | - |
