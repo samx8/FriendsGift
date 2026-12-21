@@ -20,6 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Sedgwick+Ave+Display&family=Rubik+Glitch&family=Rubik+Distressed&family=Special+Elite&display=swap" rel="stylesheet">
+  <script>
+    // Captura temprana: si la API de Spotify termina de cargar antes que el módulo (ES modules son deferred),
+    // guardamos la referencia; playerLayer.js la retoma desde window.__punkIframeApi.
+    window.onSpotifyIframeApiReady = function (api) { window.__punkIframeApi = api; };
+  </script>
 </head>
 <body>
   <!-- MUS-07: gate estático, aparece en CADA carga (el click = gesto que desbloquea autoplay) -->
