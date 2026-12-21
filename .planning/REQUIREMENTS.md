@@ -29,23 +29,23 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tablero de Grafiti
 
-- [ ] **GRAF-01**: Usuario puede dibujar con el mouse/touch con trazo suave (Canvas 2D + Pointer Events + suavizado por curvas cuadraticas)
-- [ ] **GRAF-02**: Usuario puede elegir color del dibujo (swatches punk predefinidos rojo/negro/blanco/gris + `<input type="color">` libre)
-- [ ] **GRAF-03**: Usuario puede ajustar el grosor del pincel (1-30px)
-- [ ] **GRAF-04**: Usuario puede borrar partes del dibujo (borrador via `destination-out`)
-- [ ] **GRAF-05**: Usuario puede limpiar todo el dibujo tras confirmar en un overlay punk (sin `confirm()` nativo)
-- [ ] **GRAF-06**: Usuario puede deshacer al menos 10 pasos (pila de strokes vectoriales, redibujado)
-- [ ] **GRAF-07**: El trazo tiene efecto graffiti/spray (N puntos aleatorios en radio por frame; densidad ajustable)
-- [ ] **GRAF-08**: Usuario puede exportar/descargar su dibujo como PNG con fondo compuesto (`toBlob` + `<a download>`)
-- [ ] **GRAF-09**: El canvas escala por devicePixelRatio (trazo nitido en retina)
-- [ ] **GRAF-10**: El dibujo persiste en localStorage como strokes vectoriales JSON (no dataURLs) y se recarga al volver
+- [x] **GRAF-01**: Usuario puede dibujar con el mouse/touch con trazo suave (Canvas 2D + Pointer Events + suavizado por curvas cuadraticas)
+- [x] **GRAF-02**: Usuario puede elegir color del dibujo (swatches punk predefinidos rojo/negro/blanco/gris + `<input type="color">` libre)
+- [x] **GRAF-03**: Usuario puede ajustar el grosor del pincel (1-30px)
+- [x] **GRAF-04**: Usuario puede borrar partes del dibujo (borrador via `destination-out`)
+- [x] **GRAF-05**: Usuario puede limpiar todo el dibujo tras confirmar en un overlay punk (sin `confirm()` nativo)
+- [x] **GRAF-06**: Usuario puede deshacer al menos 10 pasos (pila de strokes vectoriales, redibujado)
+- [x] **GRAF-07**: El trazo tiene efecto graffiti/spray (N puntos aleatorios en radio por frame; densidad ajustable)
+- [x] **GRAF-08**: Usuario puede exportar/descargar su dibujo como PNG con fondo compuesto (`toBlob` + `<a download>`)
+- [x] **GRAF-09**: El canvas escala por devicePixelRatio (trazo nitido en retina)
+- [x] **GRAF-10**: El dibujo persiste en localStorage como strokes vectoriales JSON (no dataURLs) y se recarga al volver
 
 ### Tablero de Notas
 
-- [ ] **NOTE-01**: Usuario puede escribir texto libre en notas
-- [ ] **NOTE-02**: Las notas se auto-guardan en localStorage con debounce (~500ms)
-- [ ] **NOTE-03**: Usuario puede gestionar una lista de notas (agregar/eliminar) con fecha
-- [ ] **NOTE-04**: Usuario puede guardar una nota como imagen descargable (composicion canvas con fondo antes de exportar)
+- [x] **NOTE-01**: Usuario puede escribir texto libre en notas
+- [x] **NOTE-02**: Las notas se auto-guardan en localStorage con debounce (~500ms)
+- [x] **NOTE-03**: Usuario puede gestionar una lista de notas (agregar/eliminar) con fecha
+- [x] **NOTE-04**: Usuario puede guardar una nota como imagen descargable (composicion canvas con fondo antes de exportar)
 
 ### Estetica Punk 2000s
 
@@ -113,20 +113,20 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NAV-05 | Phase 2 | Complete |
 | NAV-06 | Phase 2 | Complete |
 | NAV-07 | Phase 2 | Complete |
-| GRAF-01 | Phase 3 | Pending |
-| GRAF-02 | Phase 3 | Pending |
-| GRAF-03 | Phase 3 | Pending |
-| GRAF-04 | Phase 3 | Pending |
-| GRAF-05 | Phase 3 | Pending |
-| GRAF-06 | Phase 3 | Pending |
-| GRAF-07 | Phase 3 | Pending |
-| GRAF-08 | Phase 3 | Pending |
-| GRAF-09 | Phase 3 | Pending |
-| GRAF-10 | Phase 3 | Pending |
-| NOTE-01 | Phase 3 | Pending |
-| NOTE-02 | Phase 3 | Pending |
-| NOTE-03 | Phase 3 | Pending |
-| NOTE-04 | Phase 3 | Pending |
+| GRAF-01 | Phase 3 | Complete |
+| GRAF-02 | Phase 3 | Complete |
+| GRAF-03 | Phase 3 | Complete |
+| GRAF-04 | Phase 3 | Complete |
+| GRAF-05 | Phase 3 | Complete |
+| GRAF-06 | Phase 3 | Complete |
+| GRAF-07 | Phase 3 | Complete |
+| GRAF-08 | Phase 3 | Complete |
+| GRAF-09 | Phase 3 | Complete |
+| GRAF-10 | Phase 3 | Complete |
+| NOTE-01 | Phase 3 | Complete |
+| NOTE-02 | Phase 3 | Complete |
+| NOTE-03 | Phase 3 | Complete |
+| NOTE-04 | Phase 3 | Complete |
 | EST-03 | Phase 4 | Pending |
 
 **Coverage:**

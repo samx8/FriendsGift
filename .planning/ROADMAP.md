@@ -114,7 +114,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 (Phase 3 es paralelizable c
 |-------|----------------|--------|-----------|
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | 4/4 | Complete    | 2026-12-21 |
 | 2. Sliders de Contenido Punk | 3/3 | Complete    | 2026-12-21 |
-| 3. Tableros - Grafiti + Notas | 2/3 | In Progress | - |
+| 3. Tableros - Grafiti + Notas | 3/3 | In Progress | - |
 | 4. Pulido Punk + Entrega | 0/TBD | Not started | - |
 
 ---
