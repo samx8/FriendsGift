@@ -231,6 +231,35 @@ await check('views:placeholder', ['src/views/placeholder.js', 'index.html'], () 
   assert.ok(js.includes('nav-prev') && js.includes('nav-next'), 'placeholder.js: debe cablear nav-prev y nav-next');
 });
 
+// ── SliderCore puro: índice circular + clasificador de swipe + guard de foco (unit, Wave 0) ──
+await check('slidercore:unit', ['src/views/sliderCore.js'], async () => {
+  const { nextIndex, classifySwipe, isTypingTarget } = await import('../src/views/sliderCore.js');
+  // nextIndex: circular 1..total (delta con signo, puede exceder total)
+  assert.strictEqual(nextIndex(1, 5, 1), 2, 'nextIndex(1,5,1) → 2');
+  assert.strictEqual(nextIndex(5, 5, 1), 1, 'nextIndex(5,5,1) → 1 (circular adelante)');
+  assert.strictEqual(nextIndex(1, 5, -1), 5, 'nextIndex(1,5,-1) → 5 (circular atrás)');
+  assert.strictEqual(nextIndex(3, 5, 0), 3, 'nextIndex(3,5,0) → 3 (normaliza)');
+  assert.strictEqual(nextIndex(0, 5, 0), 5, 'nextIndex(0,5,0) → 5 (borde inferior)');
+  assert.strictEqual(nextIndex(4, 5, 7), 1, 'nextIndex(4,5,7) → 1 (delta > total)');
+  assert.strictEqual(nextIndex(2, 5, -6), 1, 'nextIndex(2,5,-6) → 1 (delta negativo > total)');
+  // classifySwipe: umbral 50px + dominancia horizontal
+  assert.strictEqual(classifySwipe({ dx: 49, dy: 0 }), null, 'dx=49 < umbral → null');
+  assert.strictEqual(classifySwipe({ dx: 50, dy: 0 }), 'prev', 'dx=50 → prev (derecha = volver, umbral inclusive)');
+  assert.strictEqual(classifySwipe({ dx: -50, dy: 0 }), 'next', 'dx=-50 → next (izquierda = avanzar)');
+  assert.strictEqual(classifySwipe({ dx: 120, dy: 200 }), null, 'dy dominante → null');
+  assert.strictEqual(classifySwipe({ dx: -80, dy: 30 }), 'next', 'dominancia horizontal izquierda → next');
+  assert.strictEqual(classifySwipe({ dx: 30, dy: 100 }), null, 'vertical corto → null');
+  assert.strictEqual(classifySwipe({ dx: 60, dy: 60 }), null, 'empate dx/dy → null');
+  // isTypingTarget: guard NAV-03 (input del playlist hoy; textarea/canvas de Phase 3 mañana)
+  for (const t of ['INPUT', 'TEXTAREA', 'SELECT', 'CANVAS']) {
+    assert.strictEqual(isTypingTarget(t), true, `isTypingTarget('${t}') → true`);
+  }
+  assert.strictEqual(isTypingTarget('BUTTON'), false, "isTypingTarget('BUTTON') → false");
+  assert.strictEqual(isTypingTarget('DIV'), false, "isTypingTarget('DIV') → false");
+  assert.strictEqual(isTypingTarget('input'), true, 'isTypingTarget case-insensitive → true');
+  assert.strictEqual(isTypingTarget('DIV', true), true, 'isTypingTarget contentEditable → true');
+});
+
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
 await check('build:dist', ['dist/index.html'], () => {
   const html = read('dist/index.html');
