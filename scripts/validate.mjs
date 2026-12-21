@@ -260,6 +260,96 @@ await check('slidercore:unit', ['src/views/sliderCore.js'], async () => {
   assert.strictEqual(isTypingTarget('DIV', true), true, 'isTypingTarget contentEditable → true');
 });
 
+// ── NAV-02: dots APG clicables + contador (estático; PENDING hasta 02-02) ──
+await check('nav02:dots', ['src/views/slider.js', 'src/views/sliderCore.js', 'index.html'], () => {
+  const html = read('index.html');
+  assert.ok(html.includes('id="nav-dots"'), 'index.html: falta id="nav-dots"');
+  assert.ok(html.includes('role="group" aria-label="Elegir slide"'), 'index.html: #nav-dots debe tener role="group" aria-label="Elegir slide" (APG Grouped)');
+  assert.strictEqual(count(html, 'aria-label="Ir al slide'), 5, `cada dot necesita aria-label="Ir al slide N" — encontrados: ${count(html, 'aria-label="Ir al slide')}`);
+  const js = read('src/views/slider.js');
+  assert.ok(js.includes('aria-disabled'), 'slider.js: el dot actual se marca con aria-disabled (APG: NO disabled HTML)');
+  assert.strictEqual(count(js, '.disabled'), 0, 'slider.js: prohibido el atributo/propiedad disabled en dots (APG pide aria-disabled)');
+  assert.ok(js.includes('nav-counter') && js.includes('textContent'), 'slider.js: debe actualizar el contador N/total');
+});
+
+// ── NAV-03: teclado ←/→ con guard de foco (estático; PENDING hasta 02-02) ──
+await check('nav03:keyboard', ['src/views/slider.js', 'src/views/sliderCore.js'], () => {
+  const js = read('src/views/slider.js');
+  for (const needle of ["'keydown'", "'ArrowLeft'", "'ArrowRight'", 'activeElement', 'isTypingTarget']) {
+    assert.ok(js.includes(needle), `slider.js: falta "${needle}" (teclado con guard de foco NAV-03)`);
+  }
+});
+
+// ── NAV-04: swipe Pointer Events umbral 50px (estático; PENDING hasta 02-03 por slides.css) ──
+await check('nav04:swipe', ['src/views/slider.js', 'src/styles/slides.css', 'src/views/sliderCore.js'], () => {
+  const js = read('src/views/slider.js');
+  for (const needle of ['pointerdown', 'pointerup', 'pointercancel', 'pointerId', 'classifySwipe', 'closest(']) {
+    assert.ok(js.includes(needle), `slider.js: falta "${needle}" (swipe Pointer Events NAV-04)`);
+  }
+  const css = read('src/styles/slides.css');
+  assert.ok(css.includes('touch-action: pan-y'), 'slides.css: falta touch-action: pan-y (el swipe no debe matar el scroll vertical)');
+});
+
+// ── NAV-05: transición glitch steps(), NO fade (estático; PENDING hasta 02-03) ──
+await check('nav05:transition', ['src/styles/slides.css', 'src/views/slider.js'], () => {
+  const css = read('src/styles/slides.css');
+  assert.ok(css.includes('@keyframes'), 'slides.css: faltan @keyframes (glitch NAV-05)');
+  assert.ok(css.includes('steps('), 'slides.css: falta steps() (movimiento DISCRETO — anti-fade por diseño)');
+  assert.ok(css.includes('glitch-in-left') && css.includes('glitch-in-right'), 'slides.css: faltan las animaciones direccionales glitch-in-left/right');
+  assert.ok(css.includes('tachon-flicker'), 'slides.css: falta el tachón flicker');
+  assert.ok(!css.includes('transition: all'), 'slides.css: prohibido transition: all (fade corporativo)');
+  assert.ok(!css.includes('background-position'), 'slides.css: jamás animar background-position (presupuesto perf de Phase 1)');
+  const js = read('src/views/slider.js');
+  assert.ok(js.includes('enter-left') && js.includes('enter-right'), 'slider.js: faltan las clases direccionales de entrada');
+  assert.ok(js.includes('animationend'), 'slider.js: la clase de animación se limpia en animationend');
+  assert.ok(js.includes('offsetWidth'), 'slider.js: falta el reflow (offsetWidth) que reinicia la animación');
+});
+
+// ── NAV-06: 3 sliders de texto en 3 fuentes distintas via tokens (estático; PENDING hasta 02-03) ──
+await check('nav06:fonts-slides', ['src/styles/slides.css', 'index.html'], () => {
+  const css = read('src/styles/slides.css');
+  const tokenDe = (n) => {
+    const m = css.match(new RegExp(`\\.view\\[data-view="${n}"\\][^{]*\\{[^}]*font-family:\\s*(var\\(--font-[a-z0-9-]+\\))`));
+    return m ? m[1] : null;
+  };
+  const tokens = [1, 2, 3].map(tokenDe);
+  tokens.forEach((t, i) => assert.ok(t, `slides.css: la vista de texto ${i + 1} debe declarar font-family con un token var(--font-*)`));
+  assert.strictEqual(new Set(tokens).size, 3, `las 3 vistas de texto deben usar 3 tokens DISTINTOS — usados: ${tokens.join(', ')}`);
+  assert.ok(read('index.html').includes('Lorem ipsum'), 'index.html: falta contenido lorem ipsum en las vistas de texto');
+});
+
+// ── NAV-07: carrusel de fotos lazy + scroll-snap + captions zine (estático; PENDING hasta 02-03) ──
+await check('nav07:photos', ['src/styles/slides.css', 'index.html', 'src/config.js'], () => {
+  const css = read('src/styles/slides.css');
+  assert.ok(css.includes('scroll-snap-type'), 'slides.css: falta scroll-snap-type (carrusel 100% CSS)');
+  assert.ok(css.includes('scroll-snap-align'), 'slides.css: falta scroll-snap-align');
+  assert.ok(css.includes('figcaption'), 'slides.css: faltan los estilos de captions zine');
+  const html = read('index.html');
+  const nLazy = count(html, 'loading="lazy"');
+  assert.ok(nLazy >= 6, `index.html: se esperaban ≥6 <img loading="lazy"> — encontradas: ${nLazy}`);
+  assert.ok(html.includes('<figure'), 'index.html: faltan elementos figure en el carrusel');
+  assert.strictEqual(count(html, 'class="photo-card"'), 6, `deben existir exactamente 6 figures .photo-card — encontradas: ${count(html, 'class="photo-card"')}`);
+  const cfg = read('src/config.js');
+  assert.ok(cfg.includes('export const DEFAULT_PHOTOS'), 'config.js: falta export const DEFAULT_PHOTOS');
+  assert.ok(cfg.includes('PEGÁ ACÁ TUS FOTOS'), 'config.js: falta el comentario prominente PEGÁ ACÁ TUS FOTOS');
+});
+
+// ── ARIA APG Carousel + prohibición de auto-rotación (estático; PENDING hasta 02-02) ──
+await check('aria:carousel', ['src/views/slider.js', 'index.html'], () => {
+  const html = read('index.html');
+  assert.ok(html.includes('aria-roledescription="carousel"'), 'index.html: #view-container debe tener aria-roledescription="carousel" (APG)');
+  assert.strictEqual(count(html, 'aria-roledescription="slide"'), 5, `cada una de las 5 vistas debe tener aria-roledescription="slide" — encontradas: ${count(html, 'aria-roledescription="slide"')}`);
+  for (const n of [1, 2, 3, 4, 5]) {
+    assert.ok(html.includes(`aria-label="${n} de 5"`), `index.html: la vista ${n} debe tener aria-label="${n} de 5"`);
+  }
+  assert.ok(html.includes('aria-live="polite"'), 'index.html: falta aria-live="polite" (obligatorio SOLO por ser carrusel MANUAL)');
+  assert.ok(html.includes('aria-atomic="false"'), 'index.html: falta aria-atomic="false"');
+  assert.ok(html.includes('aria-label="Contenido del regalo"'), 'index.html: falta el label del carrusel (SIN la palabra carousel — regla APG)');
+  assert.ok(html.includes('id="nav-counter" aria-hidden="true"'), 'index.html: el contador debe ser aria-hidden="true" (los dots ya anuncian la posición)');
+  const joint = srcJs().map((f) => f.text).join('\n');
+  assert.strictEqual(count(joint, 'setInterval('), 0, `PROHIBIDO setInterval (auto-rotación fuera de alcance) — encontrados: ${count(joint, 'setInterval(')}`);
+});
+
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
 await check('build:dist', ['dist/index.html'], () => {
   const html = read('dist/index.html');
