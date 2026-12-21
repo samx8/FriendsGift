@@ -21,7 +21,7 @@ created: 2026-12-21
 | **Framework** | Script propio `scripts/validate.mjs` (Node ≥ 20, `node:assert`) + `vite build` — cero dependencias nuevas |
 | **Config file** | ninguno (script plano; `vite.config.js` ya existe por el build) |
 | **Quick run command** | `node scripts/validate.mjs` (chequeos estáticos + unit del normalizador, < 5s) |
-| **Full suite command** | `npm run validate` (= `node scripts/validate.mjs && npm run build`, < 30s) |
+| **Full suite command** | `npm run validate` (= `vite build && node scripts/validate.mjs`, < 30s — build PRIMERO para que los checks del dist validen output fresco) |
 | **Estimated runtime** | ~5s quick / ~30s full |
 
 ---
