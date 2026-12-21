@@ -1,0 +1,106 @@
+# Requirements: Pagina Web Punk 2000s — Regalo de Navidad
+
+**Defined:** 2026-12-21
+**Core Value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Navegacion y Sliders
+
+- [ ] **NAV-01**: Usuario puede navegar entre sliders con botones prev/next visibles con estilo punk (flechas/tachones)
+- [ ] **NAV-02**: Usuario ve un indicador de posicion (puntos/contador "3/5") y puede saltar directo a un slide clicando los puntos
+- [ ] **NAV-03**: Usuario puede navegar con teclado (flechas ← →), sin interferir cuando el foco esta en textarea/canvas
+- [ ] **NAV-04**: Usuario puede cambiar de slide con swipe/gesto tactil (Pointer Events, umbral ~50px)
+- [ ] **NAV-05**: La transicion entre slides tiene estilo punk (corte seco/glitch/tachon), no fade corporativo
+- [ ] **NAV-06**: Usuario ve tres sliders de contenido con lorem ipsum, cada uno con una fuente distinta (familia Green Day / Persona 5)
+- [ ] **NAV-07**: Usuario ve un slider de imagenes (carrusel de fotos placeholder) con lazy loading y captions estilo zine
+
+### Spotify / Musica
+
+- [ ] **MUS-01**: Usuario ve el embed de Spotify con portada del album, nombre de la cancion/artista y controles (embed 352px con lista de tracks en el slider)
+- [ ] **MUS-02**: La playlist default esta definida como constante claramente editable en un archivo de config (`DEFAULT_PLAYLIST_URL`), pendiente de que el usuario la provea
+- [ ] **MUS-03**: Usuario puede pegar la URL de otra playlist de Spotify y el sitio extrae/valida el ID antes de cargarla
+- [ ] **MUS-04**: La playlist elegida queda GUARDADA en localStorage junto a la default, con fallback automatico a la default si la guardada es invalida, y boton "volver a la default"
+- [ ] **MUS-05**: La musica SIGUE sonando cuando el usuario cambia de slider (reproductor fuera del ciclo de vida del DOM de los sliders; un solo `createController`, nunca remount del iframe)
+- [ ] **MUS-06**: El reproductor se colapsa a la izquierda de forma vertical, compacta y transparente, con un boton para reabrirlo en cualquier momento; el estado colapsado persiste en localStorage
+- [ ] **MUS-07**: Al cargar, el reproductor muestra una indicacion clara de "toca para escuchar" (autoplay bloqueado por navegador; primer play = gesto)
+
+### Tablero de Grafiti
+
+- [ ] **GRAF-01**: Usuario puede dibujar con el mouse/touch con trazo suave (Canvas 2D + Pointer Events + suavizado por curvas cuadraticas)
+- [ ] **GRAF-02**: Usuario puede elegir color del dibujo (swatches punk predefinidos rojo/negro/blanco/gris + `<input type="color">` libre)
+- [ ] **GRAF-03**: Usuario puede ajustar el grosor del pincel (1-30px)
+- [ ] **GRAF-04**: Usuario puede borrar partes del dibujo (borrador via `destination-out`)
+- [ ] **GRAF-05**: Usuario puede limpiar todo el dibujo tras confirmar en un overlay punk (sin `confirm()` nativo)
+- [ ] **GRAF-06**: Usuario puede deshacer al menos 10 pasos (pila de strokes vectoriales, redibujado)
+- [ ] **GRAF-07**: El trazo tiene efecto graffiti/spray (N puntos aleatorios en radio por frame; densidad ajustable)
+- [ ] **GRAF-08**: Usuario puede exportar/descargar su dibujo como PNG con fondo compuesto (`toBlob` + `<a download>`)
+- [ ] **GRAF-09**: El canvas escala por devicePixelRatio (trazo nitido en retina)
+- [ ] **GRAF-10**: El dibujo persiste en localStorage como strokes vectoriales JSON (no dataURLs) y se recarga al volver
+
+### Tablero de Notas
+
+- [ ] **NOTE-01**: Usuario puede escribir texto libre en notas
+- [ ] **NOTE-02**: Las notas se auto-guardan en localStorage con debounce (~500ms)
+- [ ] **NOTE-03**: Usuario puede gestionar una lista de notas (agregar/eliminar) con fecha
+- [ ] **NOTE-04**: Usuario puede guardar una nota como imagen descargable (composicion canvas con fondo antes de exportar)
+
+### Estetica Punk 2000s
+
+- [ ] **EST-01**: Paleta rojo/negro/gris aplicada via variables CSS en todo el sitio
+- [ ] **EST-02**: Fondos con textura de papel/carton/ruido liviana (CSS layers + blend modes, sin assets pesados)
+- [ ] **EST-03**: Stickers/collage decorativos con rotaciones y "tape" en esquinas (estilo zine)
+- [ ] **EST-04**: Tipografia display estilo Green Day (hand-drawn: `Permanent Marker` / `Sedgwick Ave Display` de Google Fonts)
+- [ ] **EST-05**: Tipografia display estilo Persona 5 (jagged/agresiva: `Rubik Glitch` / `Rubik Distressed` / `Nosifer` de Google Fonts)
+- [ ] **EST-06**: Tipografia de cuerpo legible para contenido (`Special Elite` typewriter zine)
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Pulido y Delicias
+
+- **SPLH-01**: Splash/intro de carga punk tipo P5 ("ANARCHY IN PROGRESS"), skippable, max 2s
+- **NOWP-01**: Barra de progreso + "now playing" custom fuera del iframe (iFrame API events + oEmbed sin auth)
+- **STCK-01**: Stickers arrastrables (drag & drop) con posicion persistida
+- **BRSH-01**: Pinceles con estilos variados (spray denso / marcador / goteo)
+- **EXPT-01**: Export del tablero con marco zine (borde rasgado + fecha/firma)
+- **HVR-01**: Hover effects reactivos (stickers que se inclinan, links que tachan, cursor custom)
+- **MRQE-01**: Marquee/ticker de texto estilo web 2000s
+- **EGG-01**: Easter egg tipo Konami code (lluvia de stickers/confeti rojo)
+- **TAGS-01**: Contador de "tags" ("X firmas en la pared") desde localStorage
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Web Playback SDK de Spotify | Requiere OAuth + Premium + callback; overkill — la iFrame API del embed cubre todo sin auth (verificado en investigacion) |
+| Autoplay de musica al cargar | Bloqueado por Safari/Chrome sin gesto; ademas invasivo |
+| Rotacion automatica de sliders (auto-carousel) | Problema de accesibilidad documentado (W3C APG); el requisito es navegacion con botones |
+| Backend / login / sync entre dispositivos | Sitio estatico para 1 usuario en 1 dispositivo; localStorage + export PNG como backup |
+| Subida de fotos por el usuario | Las fotos las aporta el creador como constantes/placeholder, igual que la playlist |
+| Compartir en redes / QR / analytics | Regalo intimo y local; sin telemetria ni dependencias |
+| `confirm()` / `alert()` nativos | Rompen la estetica; se usan overlays punk propios |
+| Sonidos UI (clicks, spray) | Pelean con la musica de Spotify por el espacio sonoro |
+| Editor de imagen completo (capas, filtros, formas) | Scope creep; 3 herramientas con caracter > 20 genericas |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| (pending roadmap) | | |
+
+**Coverage:**
+- v1 requirements: 33 total
+- Mapped to phases: 0
+- Unmapped: 33 ⚠️
+
+---
+*Requirements defined: 2026-12-21*
+*Last updated: 2026-12-21 after initial definition*
