@@ -219,16 +219,19 @@ await check('est0456:fonts', ['index.html', 'src/styles/tokens.css', 'src/styles
   assert.ok(shell.includes('var(--font-body)'), 'shell.css: debe usar var(--font-body)');
 });
 
-// ── 12. Vistas placeholder + nav prev/next/contador (test de humo) ────────────────
-await check('views:placeholder', ['src/views/placeholder.js', 'index.html'], () => {
+// ── Vistas del slider + nav prev/next/dots/contador (reemplaza a views:placeholder — Phase 2) ──
+await check('views:slider', ['src/views/slider.js', 'index.html'], () => {
   const html = read('index.html');
   const nViews = count(html, '<section class="view');
-  assert.strictEqual(nViews, 4, `index.html debe tener 4 secciones de vista — encontradas: ${nViews}`);
-  for (const id of ['id="nav-prev"', 'id="nav-next"', 'id="nav-counter"']) {
+  assert.strictEqual(nViews, 5, `index.html debe tener 5 secciones de vista — encontradas: ${nViews}`);
+  for (const id of ['id="nav-prev"', 'id="nav-next"', 'id="nav-counter"', 'id="nav-dots"']) {
     assert.ok(html.includes(id), `index.html: falta ${id}`);
   }
-  const js = read('src/views/placeholder.js');
-  assert.ok(js.includes('nav-prev') && js.includes('nav-next'), 'placeholder.js: debe cablear nav-prev y nav-next');
+  assert.strictEqual(count(html, 'class="nav-dot"'), 5, `deben existir exactamente 5 dots — encontrados: ${count(html, 'class="nav-dot"')}`);
+  const js = read('src/views/slider.js');
+  assert.ok(js.includes('nav-prev') && js.includes('nav-next'), 'slider.js: debe cablear nav-prev y nav-next');
+  assert.ok(js.includes('nav-dot'), 'slider.js: debe cablear los dots');
+  assert.ok(js.includes('initSlider'), 'slider.js: debe exportar initSlider');
 });
 
 // ── SliderCore puro: índice circular + clasificador de swipe + guard de foco (unit, Wave 0) ──
