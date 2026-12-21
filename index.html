@@ -46,7 +46,14 @@
         <!-- El SDK REEMPLAZA este div por el iframe real (mismo id). El CSS de colapso apunta al WRAPPER. -->
         <div id="embed-iframe"></div>
       </div>
-      <!-- el form provisional de playlists lo agrega el plan 01-02 acá -->
+      <form id="playlist-form" autocomplete="off">
+        <input id="playlist-input" type="text" placeholder="Pegá URL de playlist pública">
+        <div class="playlist-actions">
+          <button type="submit" id="playlist-load">cargar</button>
+          <button type="button" id="playlist-reset">volver a la default</button>
+        </div>
+        <span id="playlist-msg" role="status"></span>
+      </form>
     </div>
     <button class="player-toggle" aria-label="Abrir/cerrar música">♪</button>
   </aside>

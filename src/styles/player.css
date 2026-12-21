@@ -9,3 +9,11 @@
   border: 2px solid #6b6b6b; cursor: pointer; font-size: 18px;
   font-family: inherit;
 }
+
+/* Form provisional de playlists (MUS-03/04) — UI definitiva en Phase 2. */
+#playlist-form { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+#playlist-input { background: #0d0d0d; color: #f2efe9; border: 2px solid #6b6b6b; padding: 8px; font-family: inherit; font-size: 13px; }
+.playlist-actions { display: flex; gap: 6px; }
+#playlist-form button { background: #e01e1e; color: #f2efe9; border: none; padding: 8px 10px; cursor: pointer; font-family: inherit; font-size: 13px; }
+#playlist-reset { background: #6b6b6b; }
+#playlist-msg { min-height: 1em; color: #e01e1e; font-size: 12px; font-family: inherit; }

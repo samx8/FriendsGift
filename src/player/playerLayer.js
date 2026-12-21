@@ -1,5 +1,5 @@
 // src/player/playerLayer.js — CAPA RAÍZ PERSISTENTE (R2/R3).
-// Top-level 100% libre de window/document/localStorage: este módulo se importa también en Node (validate.mjs).
+// Top-level 100% libre de APIs del browser (window/document/storage): este módulo se importa también en Node (validate.mjs).
 // CONTRATO (MUS-05): createController se ejecuta EXACTAMENTE 1 vez por sesión; el iframe NUNCA se
 // destruye, recrea ni reparenta. Cambiar playlist = requestLoad(uri) → controller.loadEntity(uri).
 let controller = null;    // único por sesión
