@@ -5,6 +5,7 @@ import { initPlayerLayer } from './player/playerLayer.js';
 import { initGate } from './player/gate.js';
 import { initCollapse } from './player/collapse.js';
 import { initSlider } from './views/slider.js';
+import { initBoards } from './views/boards/boards.js';
 import { playlistUri } from './playlists/normalize.js';
 import './styles/player.css';
 import './styles/shell.css';
@@ -19,7 +20,9 @@ initPlayerLayer(state.activeId ? playlistUri(state.activeId) : null);
 initCollapse();
 // 4) sliders de contenido (nav botones/dots/teclado/swipe + fotos + reveal del player en la vista 5)
 initSlider();
-// 5) Welcome Gate AL FINAL: ya está todo listo detrás; su click → requestPlay()
+// 5) tableros grafiti + notas (canvas/notas wiring toggle-only — el guard NAV-03 ya cubre canvas/textarea)
+initBoards();
+// 6) Welcome Gate AL FINAL: ya está todo listo detrás; su click → requestPlay()
 initGate();
 
 // ── Selector provisional de playlists (MUS-03/04). UI definitiva: Phase 2. Sin alert/confirm nativos. ──
