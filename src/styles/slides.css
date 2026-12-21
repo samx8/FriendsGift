@@ -1,0 +1,90 @@
+/* slides.css — Sliders de contenido punk (Phase 2, NAV-01..07).
+   Colores/fuentes SOLO vía var(--punk-*)/var(--font-*) de tokens.css.
+   SOLO se animan transform/opacity (presupuesto perf de Phase 1). */
+
+/* ── NAV-04: el contenedor cede el eje horizontal al swipe; el scroll vertical de página sigue ── */
+#view-container { touch-action: pan-y; }
+
+/* ── Base de vistas (migradas de shell.css — el layout de margen sigue en shell.css) ── */
+.view { max-width: 720px; }
+.view h2 { color: var(--punk-red); font-size: 2rem; margin-top: 0; }
+.view p { color: var(--punk-white); line-height: 1.6; font-size: 1.05rem; }
+
+/* ── NAV-06: cada slider de texto con su propia fuente display (familia GD / P5) ──
+   Una regla por línea: el check nav06:fonts-slides extrae el token por data-view. */
+.view[data-view="1"] h2, .view[data-view="1"] p { font-family: var(--font-gd); }
+.view[data-view="2"] h2, .view[data-view="2"] p { font-family: var(--font-p5); }
+.view[data-view="3"] h2, .view[data-view="3"] p { font-family: var(--font-gd-alt); }
+.view[data-view="4"] h2, .view[data-view="4"] p { font-family: var(--font-body); }
+.view[data-view="5"] h2, .view[data-view="5"] p { font-family: var(--font-body); }
+.view[data-view="2"] h2 { transform: rotate(-1deg); }
+.view[data-view="3"] h2 { transform: rotate(1deg); }
+
+/* ── NAV-05: SALIDA = corte seco (hidden, instantáneo). ENTRADA = glitch telegráfico con steps()
+   (movimiento DISCRETO — anti-fade por diseño). El tachón usa ::BEFORE porque .noise::after
+   es la textura de ruido de textures.css (las vistas llevan class="view noise"). ── */
+.view.enter-left  { animation: glitch-in-left  .30s steps(5, end) both; }
+.view.enter-right { animation: glitch-in-right .30s steps(5, end) both; }
+
+@keyframes glitch-in-left {
+  0%   { transform: translateX(24px)  skewX(-6deg); opacity: 0; }
+  20%  { transform: translateX(-14px) skewX(4deg);  opacity: .9; }
+  40%  { transform: translateX(9px)   skewX(-2deg); opacity: 1; }
+  60%  { transform: translateX(-5px)  skewX(1deg); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes glitch-in-right {
+  0%   { transform: translateX(-24px) skewX(6deg);  opacity: 0; }
+  20%  { transform: translateX(14px)  skewX(-4deg); opacity: .9; }
+  40%  { transform: translateX(-9px)  skewX(2deg);  opacity: 1; }
+  60%  { transform: translateX(5px)   skewX(-1deg); }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Tachón: slash rojo ESTÁTICO (posición fija) que flickerea de opacity durante la entrada.
+   Solo opacity se anima; pointer-events none para no bloquear nada; .view ya es position:relative vía .noise. */
+.view.enter-left::before, .view.enter-right::before {
+  content: ''; position: absolute; inset: 20% -4% auto -4%; height: 10%;
+  background: var(--punk-red); transform: rotate(-3deg); pointer-events: none;
+  animation: tachon-flicker .30s steps(2, end) both;
+}
+@keyframes tachon-flicker {
+  0% { opacity: 0; } 30% { opacity: .85; } 60% { opacity: 0; } 80% { opacity: .6; } 100% { opacity: 0; }
+}
+
+/* Accesibilidad de movimiento (barato incluirla ya; el pulido total de estética es Phase 4) */
+@media (prefers-reduced-motion: reduce) {
+  .view.enter-left, .view.enter-right { animation: none; }
+  .view.enter-left::before, .view.enter-right::before { animation: none; content: none; }
+}
+
+/* ── NAV-01/02: dots punk (grupo APG). El ACTIVO se pinta por el atributo que slider.js escribe. ── */
+#nav-dots { display: flex; gap: 10px; align-items: center; }
+.nav-dot {
+  width: 14px; height: 14px; padding: 0; cursor: pointer; border-radius: 50%;
+  background: var(--punk-charcoal); border: 2px solid var(--punk-gray);
+}
+.nav-dot:hover { border-color: var(--punk-red); }
+.nav-dot:focus-visible { outline: 2px solid var(--punk-red); outline-offset: 2px; }
+.nav-dot[aria-disabled="true"] {
+  background: var(--punk-red); border-color: var(--punk-red); transform: scale(1.25);
+}
+
+/* ── NAV-07: carrusel de fotos 100% CSS — scroll-snap nativo (cero JS, touch gratis bajo file://) ── */
+.photo-strip {
+  display: flex; gap: 16px; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px;
+}
+.photo-strip figure { scroll-snap-align: center; flex: 0 0 auto; margin: 0; }
+.photo-strip img { display: block; border: 3px solid var(--punk-white); }
+
+/* Captions zine: typewriter + rotación + tape de cinta en la esquina (pseudo-elemento estático) */
+.photo-card { position: relative; padding-top: 10px; }
+.photo-card::before {
+  content: ''; position: absolute; top: 0; left: 24px; width: 70px; height: 16px;
+  background: var(--punk-paper); opacity: .75; transform: rotate(-4deg);
+}
+.photo-card figcaption {
+  font-family: var(--font-body); font-size: .9rem; color: var(--punk-paper);
+  transform: rotate(-1deg); margin-top: 6px; max-width: 480px;
+}
