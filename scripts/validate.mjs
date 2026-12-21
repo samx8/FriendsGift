@@ -353,6 +353,289 @@ await check('aria:carousel', ['src/views/slider.js', 'index.html'], () => {
   assert.strictEqual(count(joint, 'setInterval('), 0, `PROHIBIDO setInterval (auto-rotación fuera de alcance) — encontrados: ${count(joint, 'setInterval(')}`);
 });
 
+// ── Phase 3: Tableros — grafiti + notas (PENDING hasta 03-02/03-03) ──
+const boardsJs = () => read('src/views/boards/boards.js');
+
+await check('boardscore:unit', ['src/views/boards/boardsCore.js'], async () => {
+  const { clampSize, sprayDots, normalizePoint, coerceStrokes, debounce, wrapText, composeGrafiti, composeNote, formatNoteDate } =
+    await import('../src/views/boards/boardsCore.js');
+
+  // clampSize (GRAF-03): 1..30, no-numérico → 8
+  assert.strictEqual(clampSize(0), 1, 'clampSize(0) → 1');
+  assert.strictEqual(clampSize(31), 30, 'clampSize(31) → 30');
+  assert.strictEqual(clampSize(8), 8, 'clampSize(8) → 8 (pasa)');
+  assert.strictEqual(clampSize(1), 1, 'clampSize(1) → 1');
+  assert.strictEqual(clampSize(30), 30, 'clampSize(30) → 30');
+  assert.strictEqual(clampSize('x'), 8, "clampSize('x') → 8 (default)");
+  assert.strictEqual(clampSize(null), 8, 'clampSize(null) → 8');
+  assert.strictEqual(clampSize(NaN), 8, 'clampSize(NaN) → 8');
+
+  // normalizePoint: clamp 0..1 (coords del puntero)
+  assert.deepStrictEqual(normalizePoint(50, 100, 200, 400), [0.25, 0.25], 'normalizePoint centro-cuarto');
+  assert.deepStrictEqual(normalizePoint(-10, 500, 200, 400), [0, 1], 'normalizePoint clampea fuera de rango');
+  assert.deepStrictEqual(normalizePoint(0, 0, 200, 400), [0, 0], 'normalizePoint origen');
+  assert.deepStrictEqual(normalizePoint(5, 5, 0, 0), [0, 0], 'normalizePoint con dims 0 → [0,0] (sin NaN)');
+
+  // sprayDots (GRAF-07): rng seeded → determinismo + count + bounds + radio 0
+  const mkRng = () => { let i = 0; return () => ((i++ * 9301 + 49297) % 233280) / 233280; };
+  const dots1 = sprayDots(100, 100, 20, 24, mkRng());
+  const dots2 = sprayDots(100, 100, 20, 24, mkRng());
+  assert.strictEqual(dots1.length, 24, 'sprayDots emite EXACTAMENTE density puntos');
+  assert.deepStrictEqual(dots1, dots2, 'sprayDots con rng seeded es DETERMINISTA (replay idéntico)');
+  for (const [x, y] of dots1) {
+    assert.ok(Math.hypot(x - 100, y - 100) <= 20 + 1e-9, `sprayDots: todo punto dentro del radio (${x},${y})`);
+  }
+  const dots0 = sprayDots(50, 50, 0, 5, mkRng());
+  for (const [x, y] of dots0) {
+    assert.ok(x === 50 && y === 50, 'sprayDots con radio 0 → todos en el centro');
+  }
+
+  // coerceStrokes (GRAF-10): cualquier basura → shape válido + flag changed
+  assert.deepStrictEqual(coerceStrokes(null), { strokes: [], changed: false }, 'null (primer boot) → [] sin re-escritura');
+  assert.deepStrictEqual(coerceStrokes('basura'), { strokes: [], changed: true }, 'string → [] + changed');
+  assert.deepStrictEqual(coerceStrokes(42), { strokes: [], changed: true }, 'número → [] + changed');
+  assert.deepStrictEqual(coerceStrokes({ v: 1, strokes: { a: 1 } }), { strokes: [], changed: true }, 'strokes no-array → [] + changed');
+  const okShape = { v: 1, strokes: [{ mode: 'brush', color: '#e01e1e', size: 8, points: [[0.1, 0.2], [0.3, 0.4]] }] };
+  assert.deepStrictEqual(coerceStrokes(okShape), { strokes: okShape.strokes, changed: false }, 'shape válido pasa INTACTO sin changed');
+  const conBasura = { v: 1, strokes: [
+    { mode: 'marker', color: '#fff', size: 5, points: [[0.1, 0.1]] },            // mode inválido → fuera
+    { mode: 'brush', color: '#fff', size: 99, points: [[0.1, 0.1]] },            // size 99 → 30
+    { mode: 'eraser', color: '#000', size: 5, points: [[0.1], 'x', [0.5, 'y']] }, // points no-pares → stroke fuera
+    { mode: 'brush', color: '#fff', size: 5, points: [[1.5, 0.2], [-0.3, 2]] },   // points clampeados a 0..1
+    { mode: 'spray', color: '#fff', size: 5, density: 'x', points: [[0.5, 0.5]] }, // density no-numérica → 24
+  ] };
+  const coer = coerceStrokes(conBasura);
+  assert.strictEqual(coer.changed, true, 'shape con basura → changed true (re-escribir clave)');
+  assert.strictEqual(coer.strokes.length, 3, 'mode inválido y points inválidos FILTRAN strokes → quedan 3');
+  assert.strictEqual(coer.strokes[0].size, 30, 'size 99 → clamp 30');
+  // tras descartar el eraser inválido, el orden de SALIDA es [brush30, brushClamped, spray] — el stroke
+  // clampeado queda en [1] (jamás reordenar el output: rompería la semántica de replay del eraser)
+  assert.deepStrictEqual(coer.strokes[1].points, [[1, 0.2], [0, 1]], 'points fuera de 0..1 se clampean');
+  assert.strictEqual(coer.strokes[1].density, undefined, 'density SOLO existe en spray');
+  assert.strictEqual(coer.strokes[1].mode, 'brush', 'orden preservado (el brush clampeado queda en [1])');
+  assert.strictEqual(coer.strokes.find((s) => s.mode === 'spray').density, 24, 'spray sin density válida → 24');
+
+  // debounce (NOTE-02): timers INYECTADOS → determinista e instantáneo
+  let pending = null;
+  const timers = {
+    setTimeout: (f) => { pending = f; return 1; },
+    clearTimeout: () => { pending = null; },
+  };
+  const calls = [];
+  const d = debounce((v) => calls.push(v), 500, timers);
+  d('a'); d('b'); d('c'); d('d'); d('e');
+  assert.strictEqual(calls.length, 0, 'debounce: NINGUNA ejecución antes del delay');
+  assert.notStrictEqual(pending, null, 'debounce: hay timer pendiente');
+  pending(); // flush del timer falso
+  assert.deepStrictEqual(calls, ['e'], 'debounce: 5 llamadas → 1 ejecución con el ÚLTIMO valor');
+  d('x');
+  d.cancel();
+  assert.strictEqual(pending, null, 'debounce: cancel() limpia el timer');
+
+  // wrapText (NOTE-04): palabras completas, corte duro, \n, vacío
+  assert.deepStrictEqual(wrapText('hola mundo punk', 10, (s) => s.length), ['hola mundo', 'punk'], 'envuelve por espacios sin partir palabras');
+  assert.deepStrictEqual(wrapText('abcdefghij', 4, (s) => s.length), ['abcd', 'efgh', 'ij'], 'línea sin espacios → corte duro');
+  assert.deepStrictEqual(wrapText('uno\ndos', 10, (s) => s.length), ['uno', 'dos'], 'respeta saltos de línea');
+  assert.deepStrictEqual(wrapText('', 10, (s) => s.length), [], 'texto vacío → sin líneas');
+
+  // composeGrafiti (GRAF-08): ctx-stub grabador — orden fillRect→replay + eraser destination-out
+  const makeCtx = () => {
+    const rec = [];
+    const ctx = {
+      fillStyle: '', strokeStyle: '', lineWidth: 0, lineCap: '', lineJoin: '', font: '',
+      fillRect: (...a) => rec.push(['fillRect', ...a]),
+      beginPath: () => rec.push(['beginPath']),
+      moveTo: (...a) => rec.push(['moveTo', ...a]),
+      lineTo: (...a) => rec.push(['lineTo', ...a]),
+      quadraticCurveTo: (...a) => rec.push(['quadraticCurveTo', ...a]),
+      arc: (...a) => rec.push(['arc', ...a]),
+      fill: () => rec.push(['fill']),
+      stroke: () => rec.push(['stroke']),
+      fillText: (...a) => rec.push(['fillText', ...a]),
+      clearRect: () => rec.push(['clearRect']),
+      measureText: (s) => ({ width: String(s).length }),
+    };
+    const gcoHist = [];
+    Object.defineProperty(ctx, 'globalCompositeOperation', {
+      get: () => gcoHist[gcoHist.length - 1] || 'source-over',
+      set: (v) => gcoHist.push(v),
+    });
+    ctx.__rec = rec;
+    ctx.__gco = gcoHist;
+    return ctx;
+  };
+  const strokesExport = [
+    { mode: 'brush', color: '#e01e1e', size: 8, points: [[0, 0], [0.5, 0.5], [1, 1]] },
+    { mode: 'spray', color: '#f2efe9', size: 10, density: 3, points: [[0.2, 0.2], [0.4, 0.4]] },
+    { mode: 'eraser', color: '#000000', size: 12, points: [[0.5, 0], [0.5, 1]] },
+  ];
+  const c1 = makeCtx();
+  composeGrafiti(c1, strokesExport, { width: 200, height: 100, bg: '#1a1a1a' });
+  assert.strictEqual(c1.__rec[0][0], 'fillRect', 'composeGrafiti: fillRect del fondo es la PRIMERA llamada (PNG jamás transparente)');
+  assert.deepStrictEqual(c1.__rec[0].slice(1), [0, 0, 200, 100], 'composeGrafiti: fillRect cubre TODO el canvas');
+  assert.ok(c1.__rec.some(([m]) => m === 'quadraticCurveTo'), 'composeGrafiti: brush replaya con curvas cuadráticas');
+  assert.ok(c1.__gco.includes('destination-out'), 'composeGrafiti: el eraser activa destination-out');
+  assert.strictEqual(c1.__gco[c1.__gco.length - 1], 'source-over', 'composeGrafiti: destination-out se RESTAURA a source-over');
+  const c2 = makeCtx();
+  composeGrafiti(c2, strokesExport, { width: 200, height: 100, bg: null });
+  assert.strictEqual(c2.__rec.filter(([m]) => m === 'fillRect').length, 0, 'composeGrafiti con bg:null → SIN fillRect (redraw vivo, fondo es CSS)');
+  const c3 = makeCtx();
+  composeGrafiti(c3, [], { width: 200, height: 100, bg: '#1a1a1a' });
+  assert.deepStrictEqual(c3.__rec, [['fillRect', 0, 0, 200, 100]], 'composeGrafiti sin strokes → solo fondo');
+
+  // composeNote (NOTE-04): papel + fecha + ≥1 línea + font seteado
+  const c4 = makeCtx();
+  composeNote(c4, { text: 'hola punk', addedAt: new Date(2026, 11, 21).getTime() }, { width: 480, height: 360, bg: '#d8d3c8', font: '16px "Special Elite"', ink: '#0d0d0d' });
+  assert.strictEqual(c4.__rec[0][0], 'fillRect', 'composeNote: papel PRIMERO');
+  assert.strictEqual(c4.font, '16px "Special Elite"', 'composeNote: setea ctx.font');
+  const textos = c4.__rec.filter(([m]) => m === 'fillText').map(([, t]) => t);
+  assert.ok(textos.length >= 2, 'composeNote: dibuja fecha + al menos una línea');
+  assert.ok(textos.some((t) => t === '21/12/2026'), 'composeNote: dibuja la fecha formateada');
+
+  // formatNoteDate (NOTE-03): dd/mm/yyyy con es-AR (Node full-icu)
+  assert.strictEqual(formatNoteDate(new Date(2026, 11, 21).getTime()), '21/12/2026', 'formatNoteDate → dd/mm/yyyy');
+  assert.strictEqual(formatNoteDate('no-es-fecha'), '', 'formatNoteDate con basura → "" (jamás "Invalid Date")');
+});
+
+// graf:canvas — GRAF-01/09: Pointer Events + dpr setTransform + touch-action en el canvas
+await check('graf:canvas', ['src/views/boards/boards.js', 'src/styles/boards.css', 'index.html'], () => {
+  const js = boardsJs();
+  for (const needle of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'setPointerCapture',
+    'getBoundingClientRect', 'isPrimary', 'devicePixelRatio', 'setTransform', 'ResizeObserver']) {
+    assert.ok(js.includes(needle), `boards.js: falta "${needle}" (GRAF-01/09)`);
+  }
+  assert.strictEqual(count(js, '.scale(dpr'), 0, 'PROHIBIDO ctx.scale(dpr — compone la matriz en cada resize (usar setTransform)');
+  const css = read('src/styles/boards.css');
+  assert.ok(/#board-canvas\s*\{[^}]*touch-action:\s*none/.test(css), 'boards.css: falta touch-action: none EN #board-canvas (GRAF-01 touch)');
+  assert.ok(css.includes('aspect-ratio'), 'boards.css: falta aspect-ratio del board (las coords normalizadas lo exigen)');
+  const html = read('index.html');
+  assert.ok(html.includes('<canvas id="board-canvas" tabindex="0"'), 'index.html: el canvas necesita tabindex="0" (click → foco → guard NAV-03)');
+  assert.ok(/id="board-canvas"[^>]*role="img"/.test(html), 'index.html: canvas con role="img" + aria-label');
+});
+
+// graf:tools — GRAF-02/03: 4 swatches + color libre + range 1-30, colores desde tokens
+await check('graf:tools', ['src/views/boards/boards.js', 'index.html'], () => {
+  const html = read('index.html');
+  const nSw = count(html, 'class="swatch" data-color=');
+  assert.strictEqual(nSw, 4, `index.html: 4 swatches punk con data-color — encontrados: ${nSw}`);
+  assert.ok(html.includes('type="color"'), 'index.html: falta el selector libre <input type="color"> (GRAF-02)');
+  assert.ok(/id="board-size"[^>]*min="1"[^>]*max="30"/.test(html), 'index.html: range de grosor debe ser min="1" max="30" (GRAF-03)');
+  const js = boardsJs();
+  assert.ok(js.includes('getComputedStyle'), 'boards.js: colores leídos de tokens.css via getComputedStyle (EST-01 — el canvas no resuelve var())');
+  assert.ok(js.includes('fillStyle'), 'boards.js: el color llega al canvas via fillStyle');
+});
+
+// graf:eraser — GRAF-04: destination-out + restauración + PROHIBIDO alpha:false
+await check('graf:eraser', ['src/views/boards/boardsCore.js', 'src/views/boards/boards.js'], () => {
+  const joint = read('src/views/boards/boardsCore.js') + '\n' + boardsJs();
+  assert.ok(joint.includes('destination-out'), 'falta destination-out (GRAF-04)');
+  assert.ok(joint.includes('globalCompositeOperation'), 'falta globalCompositeOperation (GRAF-04)');
+  assert.ok(joint.includes("'source-over'"), 'falta restaurar source-over tras borrar (si no, todo lo demás borra)');
+  const all = srcJs().map((f) => f.text).join('\n');
+  assert.strictEqual(count(all, 'alpha:false') + count(all, 'alpha: false'), 0,
+    'PROHIBIDO getContext con alpha:false — el borrador necesita canvas transparente para revelar el fondo CSS');
+});
+
+// graf:overlay — GRAF-05: overlay punk + PROHIBIDO confirm() nativo
+await check('graf:overlay', ['index.html', 'src/views/boards/boards.js'], () => {
+  const html = read('index.html');
+  assert.ok(html.includes('id="clear-overlay"'), 'index.html: falta #clear-overlay (GRAF-05)');
+  assert.ok(/id="clear-overlay"[^>]*role="dialog"/.test(html), '#clear-overlay debe tener role="dialog"');
+  assert.ok(/id="clear-overlay"[^>]*aria-modal="true"/.test(html), '#clear-overlay debe tener aria-modal="true"');
+  assert.ok(html.includes('id="clear-yes"') && html.includes('id="clear-no"'), 'index.html: faltan los botones clear-yes/clear-no');
+  const js = boardsJs();
+  assert.ok(js.includes('clear-yes') && js.includes('clear-no'), 'boards.js: cablear los botones del overlay');
+  assert.ok(js.includes('is-open'), 'boards.js: el overlay se alterna con la clase is-open (+ hidden)');
+  const all = srcJs().map((f) => f.text).join('\n');
+  assert.strictEqual(count(all, 'confirm('), 0, `PROHIBIDO confirm() nativo (GRAF-05 + Out of Scope) — encontrados: ${count(all, 'confirm(')}`);
+});
+
+// graf:undo — GRAF-06: pop + replay + persistir
+await check('graf:undo', ['src/views/boards/boards.js'], () => {
+  const js = boardsJs();
+  assert.ok(js.includes("'board-undo'"), 'boards.js: cablear el botón undo (GRAF-06)');
+  assert.ok(js.includes('.pop('), 'boards.js: undo = strokes.pop() + replay (pila vectorial, sin snapshots PNG)');
+  assert.ok(js.includes("save('strokes'"), 'boards.js: persistir tras undo');
+});
+
+// graf:spray — GRAF-07: sprayDots del core + control de densidad dedicado
+await check('graf:spray', ['src/views/boards/boards.js', 'index.html'], () => {
+  const js = boardsJs();
+  assert.ok(js.includes('sprayDots'), 'boards.js: usar sprayDots del core (GRAF-07)');
+  assert.ok(js.includes("'spray-density'"), 'boards.js: cablear el control de densidad');
+  const html = read('index.html');
+  assert.ok(/id="spray-density"[^>]*min="5"[^>]*max="50"/.test(html), 'index.html: falta #spray-density min="5" max="50" (densidad ajustable)');
+});
+
+// graf:export — GRAF-08: toBlob + objectURL + download + compose con fondo
+await check('graf:export', ['src/views/boards/boardsCore.js', 'src/views/boards/boards.js'], () => {
+  const js = boardsJs();
+  for (const needle of ['toBlob', 'createObjectURL', 'revokeObjectURL', 'download', "createElement('canvas')"]) {
+    assert.ok(js.includes(needle), `boards.js: falta "${needle}" (GRAF-08)`);
+  }
+  assert.ok(read('src/views/boards/boardsCore.js').includes('fillRect'), 'boardsCore.js: composeGrafiti pinta el fondo con fillRect (PNG jamás transparente)');
+});
+
+// graf:persist — GRAF-10: vector JSON via facade + coerce + PROHIBIDO toDataURL + PROHIBIDO localStorage directo
+await check('graf:persist', ['src/views/boards/boards.js'], () => {
+  const js = boardsJs();
+  assert.ok(js.includes("save('strokes'"), "boards.js: persistir via save('strokes', { v: 1, strokes }) (GRAF-10)");
+  assert.ok(js.includes("load('strokes'"), 'boards.js: restaurar los strokes al boot');
+  assert.ok(js.includes('coerceStrokes'), 'boards.js: coerción de shape al boot (la facade cubre JSON roto, NO shapes inválidos-parseables)');
+  const all = srcJs().map((f) => f.text).join('\n');
+  assert.strictEqual(count(all, 'toDataURL'), 0, `PROHIBIDO toDataURL en TODO src/ (vector JSON o nada — cuota ~5MB) — encontrados: ${count(all, 'toDataURL')}`);
+  for (const f of srcJs()) {
+    if (f.rel === 'src/storage.js') continue;
+    const n = count(f.text, 'localStorage.');
+    assert.strictEqual(n, 0, `${f.rel}: localStorage directo PROHIBIDO (usar la facade src/storage.js) — encontrados: ${n}`);
+  }
+});
+
+// notes:board — NOTE-01: textarea estática (needsFiles INCLUYE boards.js: index.html existe HOY y
+// sin este gate el check correría y FALLARÍA desde acá — queda ⏭ hasta que textarea y wiring
+// coexistan en 03-02 Task 2)
+await check('notes:board', ['index.html', 'src/views/boards/boards.js'], () => {
+  const html = read('index.html');
+  assert.ok(html.includes('<textarea id="note-input"'), 'index.html: falta <textarea id="note-input"> en la vista tableros (NOTE-01)');
+});
+
+// notes:debounce — NOTE-02: input + debounce 500 + noteDraft
+await check('notes:debounce', ['src/views/boards/boards.js'], () => {
+  const js = boardsJs();
+  assert.ok(js.includes("'input'"), "boards.js: escuchar el evento 'input' del textarea (NOTE-02)");
+  assert.ok(js.includes('debounce('), 'boards.js: usar debounce del core');
+  assert.ok(js.includes('500'), 'boards.js: debounce de ~500ms');
+  assert.ok(js.includes("save('noteDraft'"), "boards.js: persistir el borrador en 'noteDraft'");
+});
+
+// notes:list — NOTE-03: EXACTAMENTE 8 slots estáticos + textContent + MAX_NOTES
+await check('notes:list', ['index.html', 'src/views/boards/boards.js'], () => {
+  const html = read('index.html');
+  const n = count(html, 'class="note-card"');
+  assert.strictEqual(n, 8, `index.html: EXACTAMENTE 8 slots .note-card (patrón photo-card) — encontrados: ${n}`);
+  const js = boardsJs();
+  assert.ok(js.includes('textContent') && js.includes('hidden'), 'boards.js: slots se llenan con textContent + toggle hidden (el JS NUNCA genera DOM)');
+  assert.ok(js.includes('note-del'), 'boards.js: cablear eliminar nota');
+  assert.ok(js.includes('MAX_NOTES'), 'boards.js: cap del modelo = MAX_NOTES (8)');
+});
+
+// notes:export — NOTE-04: fonts.load + composeNote + toBlob
+await check('notes:export', ['src/views/boards/boardsCore.js', 'src/views/boards/boards.js'], () => {
+  const js = boardsJs();
+  for (const needle of ['document.fonts.load', 'composeNote', 'fillText', 'toBlob', 'download']) {
+    assert.ok(js.includes(needle), `boards.js: falta "${needle}" (NOTE-04)`);
+  }
+});
+
+// reveal:spotify-view — guard de la regresión #1: el reveal se deriva del DOM, jamás de la posición
+await check('reveal:spotify-view', ['src/views/slider.js', 'src/views/boards/boards.js'], () => {
+  const js = read('src/views/slider.js');
+  assert.strictEqual(count(js, 'current === total'), 0,
+    'PROHIBIDO current === total como trigger del reveal (con 6 vistas revelaría el TABLERO — regresión R2/reveal)');
+  assert.ok(js.includes('#playlist-form'), 'slider.js: la vista Spotify se DERIVA del DOM (la .view que contiene #playlist-form)');
+  assert.ok(js.includes('revealPlayer'), 'slider.js: conserva revealPlayer');
+});
+
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
 await check('build:dist', ['dist/index.html'], () => {
   const html = read('dist/index.html');
