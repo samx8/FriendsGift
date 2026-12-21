@@ -19,7 +19,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Spotify / Musica
 
-- [ ] **MUS-01**: Usuario ve el embed de Spotify con portada del album, nombre de la cancion/artista y controles (embed 352px con lista de tracks en el slider)
+- [x] **MUS-01**: Usuario ve el embed de Spotify con portada del album, nombre de la cancion/artista y controles (embed 352px con lista de tracks en el slider)
 - [x] **MUS-02**: La playlist default esta definida como constante claramente editable en un archivo de config (`DEFAULT_PLAYLIST_URL`), pendiente de que el usuario la provea
 - [x] **MUS-03**: Usuario puede pegar la URL de otra playlist de Spotify y el sitio extrae/valida el ID antes de cargarla
 - [x] **MUS-04**: La playlist elegida queda GUARDADA en localStorage junto a la default, con fallback automatico a la default si la guardada es invalida, y boton "volver a la default"
@@ -49,12 +49,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Estetica Punk 2000s
 
-- [ ] **EST-01**: Paleta rojo/negro/gris aplicada via variables CSS en todo el sitio
-- [ ] **EST-02**: Fondos con textura de papel/carton/ruido liviana (CSS layers + blend modes, sin assets pesados)
+- [x] **EST-01**: Paleta rojo/negro/gris aplicada via variables CSS en todo el sitio
+- [x] **EST-02**: Fondos con textura de papel/carton/ruido liviana (CSS layers + blend modes, sin assets pesados)
 - [ ] **EST-03**: Stickers/collage decorativos con rotaciones y "tape" en esquinas (estilo zine)
-- [ ] **EST-04**: Tipografia display estilo Green Day (hand-drawn: `Permanent Marker` / `Sedgwick Ave Display` de Google Fonts)
-- [ ] **EST-05**: Tipografia display estilo Persona 5 (jagged/agresiva: `Rubik Glitch` / `Rubik Distressed` / `Nosifer` de Google Fonts)
-- [ ] **EST-06**: Tipografia de cuerpo legible para contenido (`Special Elite` typewriter zine)
+- [x] **EST-04**: Tipografia display estilo Green Day (hand-drawn: `Permanent Marker` / `Sedgwick Ave Display` de Google Fonts)
+- [x] **EST-05**: Tipografia display estilo Persona 5 (jagged/agresiva: `Rubik Glitch` / `Rubik Distressed` / `Nosifer` de Google Fonts)
+- [x] **EST-06**: Tipografia de cuerpo legible para contenido (`Special Elite` typewriter zine)
 
 ## v2 Requirements
 
@@ -94,18 +94,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MUS-01 | Phase 1 | Pending |
+| MUS-01 | Phase 1 | Complete |
 | MUS-02 | Phase 1 | Complete |
 | MUS-03 | Phase 1 | Complete |
 | MUS-04 | Phase 1 | Complete |
 | MUS-05 | Phase 1 | Complete |
 | MUS-06 | Phase 1 | Complete |
 | MUS-07 | Phase 1 | Complete |
-| EST-01 | Phase 1 | Pending |
-| EST-02 | Phase 1 | Pending |
-| EST-04 | Phase 1 | Pending |
-| EST-05 | Phase 1 | Pending |
-| EST-06 | Phase 1 | Pending |
+| EST-01 | Phase 1 | Complete |
+| EST-02 | Phase 1 | Complete |
+| EST-04 | Phase 1 | Complete |
+| EST-05 | Phase 1 | Complete |
+| EST-06 | Phase 1 | Complete |
 | NAV-01 | Phase 2 | Pending |
 | NAV-02 | Phase 2 | Pending |
 | NAV-03 | Phase 2 | Pending |
@@ -136,4 +136,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-12-21*
-*Last updated: 2026-12-21 after roadmap creation (traceability completa)*
+*Last updated: 2026-12-21 — Phase 1 completa: MUS-01..07 + EST-01/02/04/05/06 Complete (MUS-01 via checkpoint 01-04 auto-aprobado; verificación visual pendiente en dispositivo según 01-04-UAT.md)*

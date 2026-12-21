@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-12-21T21:21:58.293Z"
-last_activity: "2026-12-21 — Plan 01-03 completado (gate MUS-07 + colapso MUS-06 + vistas placeholder; validate 10 ok · 3 pendientes · 0 fallas)"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-12-21T21:30:26.157Z"
+last_activity: 2026-12-21 — Plan 01-04 completado (estética punk: tokens/texturas/fuentes + build file:// + checkpoint auto-aprobado; validate 13 ok · 0 pendientes · 0 fallas)
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
-  completed_plans: 3
-  percent: 75
+  completed_plans: 4
+  percent: 100
 ---
 
 # Project State
@@ -21,32 +21,32 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 1 — Fundaciones Punk (Shell SPA + Audio Persistente)
+**Current focus:** Phase 1 COMPLETA (4/4 planes; UAT manual pendiente en dispositivo) — próximo: /gsd-verify-work 1 → /gsd-plan-phase 2
 
 ## Current Position
 
-Phase: 1 of 4 (Fundaciones Punk — Shell SPA + Audio Persistente)
-Plan: 4 of 4 in current phase
-Status: Executing — 01-04 ready (estética: tokens/texturas/fuentes + checklist de fase)
-Last activity: 2026-12-21 — Plan 01-03 completado (gate MUS-07 + colapso MUS-06 + vistas placeholder; validate 10 ok · 3 pendientes · 0 fallas)
+Phase: 1 of 4 (Fundaciones Punk — Shell SPA + Audio Persistente) — COMPLETA
+Plan: 4 of 4 in current phase (todos completos)
+Status: Phase 1 complete — listo para /gsd-verify-work 1 y /gsd-plan-phase 2; checklist manual (01-04-UAT.md) pendiente de recorrido en dispositivo real
+Last activity: 2026-12-21 — Plan 01-04 completado (estética punk: tokens/texturas/fuentes + build file:// + checkpoint auto-aprobado; validate 13 ok · 0 pendientes · 0 fallas)
 
-Progress: [████████░░] 75%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 3 min
-- Total execution time: 9 min
+- Total plans completed: 4
+- Average duration: 4 min
+- Total execution time: 14 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| Phase 01 | 3/4 | 9 min | 3 min |
+| Phase 01 | 4/4 | 14 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (5 min), 01-02 (2 min), 01-03 (2 min)
+- Last 5 plans: 01-01 (5 min), 01-02 (2 min), 01-03 (2 min), 01-04 (5 min)
 - Trend: —
 
 **Plan metrics:**
@@ -54,6 +54,7 @@ Progress: [████████░░] 75%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P03 | 2 min | 3 tasks | 7 files |
+| Phase 01 P04 | 5 min | 3 tasks | 7 files |
 
 *Updated after each plan completion*
 
@@ -76,6 +77,10 @@ Recent decisions affecting current work:
 - [Phase 01]: Colapso del player = SOLO clase .is-collapsed en .player-layer (translateX/opacity/pointer-events); jamas display:none ni reparenting (el iframe vive) — estado en punk:v1:player con coerce de tipos
 - [Phase 01]: Welcome Gate en CADA carga (el gesto no persiste): click unico {once:true} → requestPlay con cola pendingPlay; gate sale con .is-leaving (opacity/transform) y remove() a 320ms (permitido: no es el iframe)
 - [Phase 01]: Boot de fase fijado: storage → player → initCollapse (persistido bajo el gate, sin FOUC) → initViews → initGate AL FINAL; vistas placeholder = HTML estatico + toggle hidden, el JS nunca genera DOM
+- [Phase 01]: tokens.css :root = unica fuente de verdad de color/fuente (EST-01/04/05/06); shell/player migrados 100% a var(--punk-*)/var(--font-*); el style critico inline de index.html conserva #0d0d0d por contrato mus07
+- [Phase 01]: Texturas 100% CSS estaticas (.noise feTurbulence data-URI + .cardboard repeating-gradient + .paper radial-gradient); .noise agrega position:relative al host para el ::after; gate conserva fixed por especificidad de ID
+- [Phase 01]: Fuentes display varian por vista (.view[data-view=N] h2) con rotacion zine estatica +-1deg; jerarquia por tamano/rotacion/color, todas weight 400
+- [Phase 01]: Checkpoint 01-04 auto-aprobado en auto mode: verificacion manual (audio/doble click/persistencia visual) queda en 01-04-UAT.md como pending-human-device-test para el dispositivo del usuario
 
 ### Pending Todos
 
@@ -89,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-21T21:21:58.283Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-12-21T21:30:26.145Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None
