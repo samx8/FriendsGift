@@ -1,4 +1,4 @@
-/* Shell base: gate + vistas + nav placeholder. Colores/fuentes vía var(--punk-*) y var(--font-*) de tokens.css (EST-01/04/05/06). */
+/* Shell base: gate + nav punk de sliders + modo offline. Colores/fuentes vía var(--punk-*) y var(--font-*) de tokens.css (EST-01/04/05/06). */
 
 /* ── Welcome Gate (MUS-07): overlay fullscreen, ya pintado por los estilos críticos inline ── */
 #welcome-gate {
@@ -19,27 +19,22 @@
 }
 #welcome-gate.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
 
-/* ── Vistas placeholder (R1: HTML estático + toggle hidden; el contenido real llega en Phase 2) ── */
+/* ── Layout de margen del shell (el aside .player-layer mide 440px; las reglas de vistas viven en slides.css) ── */
 #view-container { margin-left: 440px; padding: 24px; min-height: 100vh; }
-.view { max-width: 720px; }
-/* EST-04/05: fuente display VARÍA por vista (rotación zine estática — solo transform/opacity se animan) */
-.view h2 { color: var(--punk-red); font-size: 2rem; margin-top: 0; }
-.view[data-view="1"] h2 { font-family: var(--font-gd); }
-.view[data-view="2"] h2 { font-family: var(--font-p5-alt); transform: rotate(-1deg); }
-.view[data-view="3"] h2 { font-family: var(--font-gd-alt); transform: rotate(1deg); }
-.view[data-view="4"] h2 { font-family: var(--font-p5); }
-.view p { font-family: var(--font-body); color: var(--punk-white); line-height: 1.6; font-size: 1.05rem; }
 
-/* ── Nav placeholder del test de humo (la nav punk definitiva llega en Phase 2) ── */
+/* ── Nav punk de sliders (NAV-01/02): botones hand-drawn con flechas; los dots viven en slides.css ── */
 #view-nav {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 12px; align-items: center; z-index: 60;
 }
-#view-nav button {
+/* Solo los botones DIRECTOS (prev/next): el selector no debe caer sobre los .nav-dot de #nav-dots */
+#view-nav > button {
   background: var(--punk-charcoal); color: var(--punk-white); border: 2px solid var(--punk-red);
-  padding: 8px 14px; cursor: pointer; font-family: inherit; font-size: 15px;
+  padding: 8px 14px; cursor: pointer; font-family: var(--font-gd); font-size: 15px;
+  transform: rotate(-1deg);
 }
-#view-nav button:hover { background: var(--punk-red); }
+#view-nav > button:hover { background: var(--punk-red); transform: rotate(1deg) scale(1.05); }
+#view-nav > button:active { transform: rotate(-2deg) scale(.96); }
 #nav-counter { font-family: var(--font-body); color: var(--punk-gray-light); letter-spacing: 2px; }
 
 /* ── Modo offline (playerLayer agrega .player-offline al body si el embed no cargó en 8s) ── */
