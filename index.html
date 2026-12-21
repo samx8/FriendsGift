@@ -35,8 +35,29 @@
 
   <!-- R1: documento único. Las vistas placeholder se alternan acá con hidden/clases (plan 01-03). -->
   <!-- NUNCA poner el player dentro de este main. -->
-  <main id="view-container"></main>
-  <nav id="view-nav"></nav>
+  <main id="view-container">
+    <section class="view" data-view="1">
+      <h2>VISTA 1 — LOREM PUNK</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+    </section>
+    <section class="view" data-view="2" hidden>
+      <h2>VISTA 2 — DOLOR SIT</h2>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate.</p>
+    </section>
+    <section class="view" data-view="3" hidden>
+      <h2>VISTA 3 — VELIT ESSE</h2>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+    </section>
+    <section class="view" data-view="4" hidden>
+      <h2>VISTA 4 — SUNT CULPA</h2>
+      <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error.</p>
+    </section>
+  </main>
+  <nav id="view-nav">
+    <button id="nav-prev" aria-label="Vista anterior">← PREV</button>
+    <span id="nav-counter">1/4</span>
+    <button id="nav-next" aria-label="Vista siguiente">NEXT →</button>
+  </nav>
 
   <!-- R2: CAPA RAÍZ PERSISTENTE — HERMANA de #view-container (después de </main>), nunca hija.
        Cambiar de vista jamás toca este subárbol. Colapsar = clase CSS, nunca remover/reparentar. -->

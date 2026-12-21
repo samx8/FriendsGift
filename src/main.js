@@ -1,11 +1,23 @@
 import { initPlaylistState, setPlaylist, resetToDefault } from './playlists/service.js';
 import { initPlayerLayer } from './player/playerLayer.js';
+import { initGate } from './player/gate.js';
+import { initCollapse } from './player/collapse.js';
+import { initViews } from './views/placeholder.js';
 import { playlistUri } from './playlists/normalize.js';
 import './styles/player.css';
+import './styles/shell.css';
 
-// ── Boot (orden importa): 1) storage → estado saneado · 2) player raíz (createController único) ──
+// ── Boot (todo síncrono, en este orden) ──
+// 1) storage → estado de playlists saneado (fallback a default si hay basura)
 const state = initPlaylistState();
+// 2) player raíz persistente (createController ÚNICO; null → modo offline sin embed)
 initPlayerLayer(state.activeId ? playlistUri(state.activeId) : null);
+// 3) colapso persistido — aplicar MIENTRAS el gate cubre la pantalla (sin FOUC)
+initCollapse();
+// 4) vistas placeholder (test de humo: play → 5 cambios → la música sigue)
+initViews();
+// 5) Welcome Gate AL FINAL: ya está todo listo detrás; su click → requestPlay()
+initGate();
 
 // ── Selector provisional de playlists (MUS-03/04). UI definitiva: Phase 2. Sin alert/confirm nativos. ──
 const form = document.getElementById('playlist-form');
@@ -19,5 +31,3 @@ form.addEventListener('submit', (e) => {
   input.value = '';
 });
 document.getElementById('playlist-reset').addEventListener('click', () => { resetToDefault(); msg.textContent = ''; });
-
-console.log('⚡ punk boot');
