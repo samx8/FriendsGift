@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 01-04-PLAN.md
-last_updated: "2026-12-21T21:45:15.273Z"
-last_activity: "2026-12-21 — Plan 01-04 completado (estética punk: tokens/texturas/fuentes + build file:// + checkpoint auto-aprobado; validate 13 ok · 0 pendientes · 0 fallas)"
+status: executing
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-12-21T22:26:55.626Z"
+last_activity: "2026-12-21 — Plan 02-01 completado (Wave 0: sliderCore puro + contrato Nyquist 7 checks PENDING + DEFAULT_PHOTOS; validate 14 ok · 7 pendientes · 0 fallas)"
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
-  percent: 100
+  total_plans: 7
+  completed_plans: 5
+  percent: 71
 ---
 
 # Project State
@@ -21,32 +21,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 1 COMPLETA (4/4 planes; UAT manual pendiente en dispositivo) — próximo: /gsd-verify-work 1 → /gsd-plan-phase 2
+**Current focus:** Phase 2 EN CURSO (1/3 planes; Wave 0 completa) — próximo: 02-02 (Wave 1: HTML APG 5 vistas + slider.js wiring)
 
 ## Current Position
 
-Phase: 1 of 4 (Fundaciones Punk — Shell SPA + Audio Persistente) — COMPLETA
-Plan: 4 of 4 in current phase (todos completos)
-Status: Phase 1 complete — listo para /gsd-verify-work 1 y /gsd-plan-phase 2; checklist manual (01-04-UAT.md) pendiente de recorrido en dispositivo real
-Last activity: 2026-12-21 — Plan 01-04 completado (estética punk: tokens/texturas/fuentes + build file:// + checkpoint auto-aprobado; validate 13 ok · 0 pendientes · 0 fallas)
+Phase: 2 of 4 (Sliders de Contenido Punk) — EN CURSO (Wave 0 completa)
+Plan: 1 of 3 in current phase (02-01 completo; restan 02-02, 02-03)
+Status: Wave 0 lista — contrato Nyquist fijado (slidercore:unit ✅ + 7 checks ⏭ PENDING); 02-02/02-03 implementan PARA PASAR esos checks; NAV-02/03/04/07 se marcan completos al cerrar esos planes
+Last activity: 2026-12-21 — Plan 02-01 completado (sliderCore.js puro [nextIndex/classifySwipe/isTypingTarget] + 8 checks nuevos en validate.mjs + DEFAULT_PHOTOS; validate 14 ok · 7 pendientes · 0 fallas)
 
-Progress: [██████████] 100%
+Progress: [███████░░░] 71%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 4 min
-- Total execution time: 14 min
+- Total plans completed: 5
+- Average duration: 3 min
+- Total execution time: 17 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | Phase 01 | 4/4 | 14 min | 4 min |
+| Phase 02 | 1/3 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (5 min), 01-02 (2 min), 01-03 (2 min), 01-04 (5 min)
+- Last 5 plans: 01-01 (5 min), 01-02 (2 min), 01-03 (2 min), 01-04 (5 min), 02-01 (3 min)
 - Trend: —
 
 **Plan metrics:**
@@ -55,6 +56,7 @@ Progress: [██████████] 100%
 |------|----------|-------|-------|
 | Phase 01 P03 | 2 min | 3 tasks | 7 files |
 | Phase 01 P04 | 5 min | 3 tasks | 7 files |
+| Phase 02 P01 | 3 min | 3 tasks | 3 files |
 
 *Updated after each plan completion*
 
@@ -81,6 +83,9 @@ Recent decisions affecting current work:
 - [Phase 01]: Texturas 100% CSS estaticas (.noise feTurbulence data-URI + .cardboard repeating-gradient + .paper radial-gradient); .noise agrega position:relative al host para el ::after; gate conserva fixed por especificidad de ID
 - [Phase 01]: Fuentes display varian por vista (.view[data-view=N] h2) con rotacion zine estatica +-1deg; jerarquia por tamano/rotacion/color, todas weight 400
 - [Phase 01]: Checkpoint 01-04 auto-aprobado en auto mode: verificacion manual (audio/doble click/persistencia visual) queda en 01-04-UAT.md como pending-human-device-test para el dispositivo del usuario
+- [Phase 02]: TDD RED/GREEN con needsFiles: RED = check slidercore:unit anclado PENDING (suite verde), GREEN = modulo puro. 2 commits atomicos (test a7daec8, feat baffce4)
+- [Phase 02]: NAV-02/03/04/07 NO marcados completos: Wave 0 fija el contrato (unit + 7 checks PENDING); features de usuario las entrega 02-02/02-03 y ahi se hace mark-complete
+- [Phase 02]: DEFAULT_PHOTOS = 6 entradas exactas data-URI SVG punk (offline-proof, cero assets, est02 sigue en verde) con comentario PEGÁ ACÁ TUS FOTOS, patron DEFAULT_PLAYLIST_URL
 
 ### Pending Todos
 
@@ -94,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-21T21:30:26.145Z
-Stopped at: Completed 01-04-PLAN.md
+Last session: 2026-12-21T22:26:49.961Z
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None
