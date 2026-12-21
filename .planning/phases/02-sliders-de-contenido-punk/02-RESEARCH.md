@@ -157,7 +157,7 @@ scripts/
 **Qué:** Toda la lógica de decisión del slider en funciones puras sin DOM, para unit-test en validate.mjs (mismo patrón que `mus03:normalize` con 10 asserts).
 
 ```js
-// src/views/sliderCore.js — puro: importable en Node, sin window/document
+// src/views/sliderCore.js — puro: importable en Node, top-level libre de DOM/storage
 export function nextIndex(current, total, delta) {
   // circular 1..total (mantiene el comportamiento del placeholder de Phase 1)
   return ((current - 1 + delta % total + total) % total) + 1;
@@ -177,7 +177,7 @@ export function isTypingTarget(tagName, isContentEditable = false) {
 }
 ```
 
-**Casos de test obligatorios** (van en validate.mjs): `nextIndex` circular adelante/atrás con delta>total; swipe dx=49→null, dx=50→'next', dx=-50→'prev', dx=120 dy=200→null, dy dominante→null; guard: 'INPUT'→true, 'TEXTAREA'→true, 'CANVAS'→true, 'BUTTON'→false, contentEditable→true.
+**Casos de test obligatorios** (van en validate.mjs): `nextIndex` circular adelante/atrás con delta>total; swipe dx=49→null, dx=50→'prev', dx=-50→'next', dx=120 dy=200→null, dy dominante→null; guard: 'INPUT'→true, 'TEXTAREA'→true, 'CANVAS'→true, 'BUTTON'→false, contentEditable→true.
 
 ### Patrón 3: slider.js — wiring DOM (toggle-only, contrato mus05)
 
@@ -505,7 +505,7 @@ el.addEventListener('pointercancel', () => { start = null; });
 | NAV-01 | Prev/next punk navegan (botones nativos, wiring) | static-grep | check `views:slider`: `id="nav-prev"`/`id="nav-next"` en index.html + slider.js los cablea (mismo patrón del check viejo, con el archivo nuevo) | ❌ Wave 0 (reemplaza al viejo) |
 | NAV-02 | Dots clicables saltan al slide + contador "N/5" | static-grep + unit | check `nav02:dots`: `#nav-dots` con `aria-label`, 5 `.nav-dot` en HTML, `aria-disabled` presente; unit sliderCore: `nextIndex` circular (adelante/atrás/delta>total, 5+ asserts) | ❌ Wave 0 |
 | NAV-03 | ←/→ navegan; guard no roba foco a inputs/textarea/canvas | static-grep + unit | check `nav03:keyboard`: slider.js contiene `keydown`, `ArrowLeft`, `ArrowRight` Y el guard (`activeElement` + `isTypingTarget`); unit: `isTypingTarget` ('INPUT'→true, 'TEXTAREA'→true, 'CANVAS'→true, 'BUTTON'→false, contentEditable→true) | ❌ Wave 0 |
-| NAV-04 | Swipe con umbral ~50px (Pointer Events) | static-grep + unit | check `nav04:swipe`: slider.js contiene `pointerdown`+`pointerup`+`pointercancel` y slides.css `touch-action`; unit: `classifySwipe` (dx=49→null, dx=50→'next', dx=-50→'prev', dy dominante→null, dx=120/dy=200→null) | ❌ Wave 0 |
+| NAV-04 | Swipe con umbral ~50px (Pointer Events) | static-grep + unit | check `nav04:swipe`: slider.js contiene `pointerdown`+`pointerup`+`pointercancel` y slides.css `touch-action`; unit: `classifySwipe` (dx=49→null, dx=50→'prev', dx=-50→'next', dy dominante→null, dx=120/dy=200→null) | ❌ Wave 0 |
 | NAV-05 | Transición glitch steps(), NO fade | static-grep | check `nav05:transition`: slides.css contiene `@keyframes` + `steps(` + solo transform/opacity animados; `transition: all` AUSENTE en slides.css; keyframes sin background-position | ❌ Wave 0 |
 | NAV-06 | 3 sliders de texto en 3 fuentes distintas via tokens | static-grep | check `nav06:fonts-slides`: slides.css usa `var(--font-gd)` Y `var(--font-p5)` Y un 3er token display distinto por `data-view` (≥3 selectores `.view[data-view=N]` con font-family distinta); index.html con contenido lorem en las vistas 1-3 | ❌ Wave 0 |
 | NAV-07 | Carrusel fotos: lazy + captions zine + scroll-snap | static-grep | check `nav07:photos`: slides.css contiene `scroll-snap-type` + `figcaption`; index.html vista 4 contiene `loading="lazy"` y `<img` con `width=`/`height=`; config.js exporta `DEFAULT_PHOTOS` con comentario "PEGÁ ACÁ" | ❌ Wave 0 |
