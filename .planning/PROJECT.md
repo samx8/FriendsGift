@@ -14,26 +14,23 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 
 <!-- Shipped and confirmed valuable. -->
 
-(None yet — ship to validate)
+- ✓ Shell SPA de un solo HTML abrible por doble click (file://) con estetica punk base (paleta/texturas/tipografias) — Phase 1
+- ✓ Reproductor Spotify persistente: suena tras primer gesto, musica no se corta al navegar, colapsable vertical con persistencia — Phase 1
+- ✓ Playlist default como constante editable + selector con normalizacion/persistencia/fallback — Phase 1
+- ✓ Vistas placeholder navegables para el test de humo — Phase 1
+- ✓ Suite de validacion Nyquist (validate.mjs, 13 checks) + build singlefile verificado — Phase 1
 
 ### Active
 
 <!-- Current scope. Building toward these. -->
 
-- [ ] Sliders navegables con botones (navegacion entre sliders)
-- [ ] Tres sliders de contenido con lorem ipsum, cada uno con fuente distinta inspirada en Green Day / Persona 5
-- [ ] Slider de imagenes (carrusel de fotos)
-- [ ] Slider de Spotify: playlist embebida con portada de album, nombre de cancion y detalle del track
-- [ ] Playlist default configurable como constante facil de cambiar (el usuario la dara despues)
-- [ ] Poder elegir otra playlist y que quede GUARDADA junto a la default (persistencia localStorage)
-- [ ] La musica sigue sonando al cambiar de slider (reproductor persistente)
-- [ ] Reproductor colapsable a la izquierda, vertical y compacto, transparente, con boton para reabrir la playlist
-- [ ] Tablero de notas: escribir texto libre
-- [ ] Tablero de grafiti: dibujar con el mouse con efecto graffiti
-- [ ] Selector de colores para el dibujo
-- [ ] Guardar notas como imagenes (export/download)
-- [ ] Estetica punk 2000s: rojo, negro y gris; collage, texturas, stickers, zine/DIY
-- [ ] Tipografias inspiradas en Green Day y Persona 5 (jagged/distorted/display agresivo)
+- [ ] Sliders navegables con botones (navegacion entre sliders) — Phase 2
+- [ ] Tres sliders de contenido con lorem ipsum, cada uno con fuente distinta inspirada en Green Day / Persona 5 — Phase 2
+- [ ] Slider de imagenes (carrusel de fotos) — Phase 2
+- [ ] Slider de Spotify que REVELA el reproductor persistente (marco definitivo del selector) — Phase 2
+- [ ] Tablero de grafiti: dibujar con el mouse con efecto graffiti, colores, undo, export PNG, persistencia — Phase 3
+- [ ] Tablero de notas: texto libre, auto-guardado, lista, export imagen — Phase 3
+- [ ] Stickers/collage zine + verificacion del flujo real de entrega + README del regalo — Phase 4
 
 ### Out of Scope
 
@@ -70,4 +67,4 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 | Reproductor de musica fuera del ciclo de vida de los sliders | La musica debe seguir sonando al cambiar de slider | — Pending |
 
 ---
-*Last updated: 2026-12-21 after initialization*
+*Last updated: 2026-12-21 after Phase 1*
