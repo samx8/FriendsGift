@@ -19,15 +19,13 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 - ✓ Playlist default como constante editable + selector con normalizacion/persistencia/fallback — Phase 1
 - ✓ Vistas placeholder navegables para el test de humo — Phase 1
 - ✓ Suite de validacion Nyquist (validate.mjs, 13 checks) + build singlefile verificado — Phase 1
+- ✓ Sliders navegables: carrusel APG de 5 vistas (3 texto con fuentes GD/P5, carrusel fotos lazy, slide Spotify que revela el player), botones punk + dots + teclado + swipe + glitch steps() — Phase 2
+- ✓ Navegacion accesible W3C APG (aria-live, dots aria-disabled, guard de foco isTypingTarget) — Phase 2
 
 ### Active
 
 <!-- Current scope. Building toward these. -->
 
-- [ ] Sliders navegables con botones (navegacion entre sliders) — Phase 2
-- [ ] Tres sliders de contenido con lorem ipsum, cada uno con fuente distinta inspirada en Green Day / Persona 5 — Phase 2
-- [ ] Slider de imagenes (carrusel de fotos) — Phase 2
-- [ ] Slider de Spotify que REVELA el reproductor persistente (marco definitivo del selector) — Phase 2
 - [ ] Tablero de grafiti: dibujar con el mouse con efecto graffiti, colores, undo, export PNG, persistencia — Phase 3
 - [ ] Tablero de notas: texto libre, auto-guardado, lista, export imagen — Phase 3
 - [ ] Stickers/collage zine + verificacion del flujo real de entrega + README del regalo — Phase 4
@@ -67,4 +65,4 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 | Reproductor de musica fuera del ciclo de vida de los sliders | La musica debe seguir sonando al cambiar de slider | — Pending |
 
 ---
-*Last updated: 2026-12-21 after Phase 1*
+*Last updated: 2026-12-21 after Phase 2*
