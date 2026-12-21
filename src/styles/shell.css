@@ -1,20 +1,20 @@
-/* Shell base: gate + vistas + nav placeholder. Literales → var(--punk-*) en plan 01-04. */
+/* Shell base: gate + vistas + nav placeholder. Colores/fuentes vía var(--punk-*) y var(--font-*) de tokens.css (EST-01/04/05/06). */
 
 /* ── Welcome Gate (MUS-07): overlay fullscreen, ya pintado por los estilos críticos inline ── */
 #welcome-gate {
   transition: opacity .3s ease, transform .3s ease; /* SOLO transform/opacity (presupuesto perf) */
 }
 #welcome-gate h1 {
-  font-family: 'Rubik Glitch', sans-serif;
+  font-family: var(--font-p5);
   font-size: clamp(2rem, 8vw, 5rem);
-  color: #e01e1e;
+  color: var(--punk-red);
   text-transform: uppercase;
   letter-spacing: 2px;
   margin: 0 16px;
 }
 #welcome-gate p {
-  font-family: 'Special Elite', 'Courier New', monospace;
-  color: #b5b5b5;
+  font-family: var(--font-body);
+  color: var(--punk-gray-light);
   margin-top: 12px;
 }
 #welcome-gate.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
@@ -22,8 +22,13 @@
 /* ── Vistas placeholder (R1: HTML estático + toggle hidden; el contenido real llega en Phase 2) ── */
 #view-container { margin-left: 440px; padding: 24px; min-height: 100vh; }
 .view { max-width: 720px; }
-.view h2 { font-family: 'Permanent Marker', cursive; color: #e01e1e; font-size: 2rem; margin-top: 0; }
-.view p { font-family: 'Special Elite', 'Courier New', monospace; color: #f2efe9; line-height: 1.6; font-size: 1.05rem; }
+/* EST-04/05: fuente display VARÍA por vista (rotación zine estática — solo transform/opacity se animan) */
+.view h2 { color: var(--punk-red); font-size: 2rem; margin-top: 0; }
+.view[data-view="1"] h2 { font-family: var(--font-gd); }
+.view[data-view="2"] h2 { font-family: var(--font-p5-alt); transform: rotate(-1deg); }
+.view[data-view="3"] h2 { font-family: var(--font-gd-alt); transform: rotate(1deg); }
+.view[data-view="4"] h2 { font-family: var(--font-p5); }
+.view p { font-family: var(--font-body); color: var(--punk-white); line-height: 1.6; font-size: 1.05rem; }
 
 /* ── Nav placeholder del test de humo (la nav punk definitiva llega en Phase 2) ── */
 #view-nav {
@@ -31,16 +36,16 @@
   display: flex; gap: 12px; align-items: center; z-index: 60;
 }
 #view-nav button {
-  background: #1a1a1a; color: #f2efe9; border: 2px solid #e01e1e;
+  background: var(--punk-charcoal); color: var(--punk-white); border: 2px solid var(--punk-red);
   padding: 8px 14px; cursor: pointer; font-family: inherit; font-size: 15px;
 }
-#view-nav button:hover { background: #e01e1e; }
-#nav-counter { font-family: 'Special Elite', monospace; color: #b5b5b5; letter-spacing: 2px; }
+#view-nav button:hover { background: var(--punk-red); }
+#nav-counter { font-family: var(--font-body); color: var(--punk-gray-light); letter-spacing: 2px; }
 
 /* ── Modo offline (playerLayer agrega .player-offline al body si el embed no cargó en 8s) ── */
 body.player-offline::after {
   content: 'sin conexión pa la música 🎸 — recargá con internet';
   position: fixed; left: 12px; bottom: 12px; z-index: 70;
-  background: #cc0000; color: #f2efe9; padding: 8px 12px;
+  background: var(--punk-red-dark); color: var(--punk-white); padding: 8px 12px;
   font-family: monospace; font-size: 13px;
 }

@@ -1,22 +1,26 @@
-/* Player raíz persistente (R2) — layout base. Literales → var(--punk-*) en plan 01-04. */
+/* Player raíz persistente (R2) — layout base. Colores vía var(--punk-*) de tokens.css (EST-01). */
 .player-layer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; display: flex; align-items: stretch; gap: 8px; }
-.player-panel { width: 380px; padding: 12px; background: #1a1a1a; border: 3px solid #e01e1e; }
+.player-panel { width: 380px; padding: 12px; background: var(--punk-charcoal); border: 3px solid var(--punk-red); }
 .player-embed-slot { width: 352px; height: 352px; }
 #embed-iframe { width: 352px; height: 352px; }
 .player-toggle {
   align-self: flex-start; width: 36px; padding: 12px 4px;
-  background: rgba(13, 13, 13, .7); color: #f2efe9;
-  border: 2px solid #6b6b6b; cursor: pointer; font-size: 18px;
+  background: rgba(13, 13, 13, .7); color: var(--punk-white);
+  border: 2px solid var(--punk-gray); cursor: pointer; font-size: 18px;
   font-family: inherit;
 }
 
 /* Form provisional de playlists (MUS-03/04) — UI definitiva en Phase 2. */
 #playlist-form { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
-#playlist-input { background: #0d0d0d; color: #f2efe9; border: 2px solid #6b6b6b; padding: 8px; font-family: inherit; font-size: 13px; }
+#playlist-input { background: var(--punk-black); color: var(--punk-white); border: 2px solid var(--punk-gray); padding: 8px; font-family: inherit; font-size: 13px; }
 .playlist-actions { display: flex; gap: 6px; }
-#playlist-form button { background: #e01e1e; color: #f2efe9; border: none; padding: 8px 10px; cursor: pointer; font-family: inherit; font-size: 13px; }
-#playlist-reset { background: #6b6b6b; }
-#playlist-msg { min-height: 1em; color: #e01e1e; font-size: 12px; font-family: inherit; }
+#playlist-form button { background: var(--punk-red); color: var(--punk-white); border: none; padding: 8px 10px; cursor: pointer; font-family: inherit; font-size: 13px; }
+#playlist-reset { background: var(--punk-gray); }
+#playlist-msg { min-height: 1em; color: var(--punk-red); font-size: 12px; font-family: inherit; }
+
+/* Textura papel sobre el form (EST-02): clase .paper aplicada junto al id en index.html (id intacto — lo usa getElementById del boot) */
+#playlist-form.paper { padding: 10px; border: 2px solid var(--punk-black); color: var(--punk-charcoal); }
+#playlist-form.paper button { color: var(--punk-white); } /* el botón rojo conserva contraste sobre papel */
 
 /* ── Colapso (MUS-06): clase sobre .player-layer; el panel sale de pantalla pero SIGUE VIVO ── */
 .player-panel {

@@ -1,0 +1,24 @@
+/* EST-02 — texturas 100% CSS (cero assets, cero bytes de red). Clases modificadoras: aplicar junto al elemento. */
+
+/* Ruido: feTurbulence en data-URI, tileado, estático. Requiere que el host tenga position relative/fixed/absolute. */
+.noise { position: relative; }
+.noise::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cartón: capas de repeating-linear-gradient con variación sutil sobre el charcoal */
+.cardboard {
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 3px, transparent 3px 11px),
+    var(--punk-charcoal);
+}
+
+/* Papel: base clara + manchas radiales suaves */
+.paper {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.5), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(0,0,0,.12), transparent 55%),
+    var(--punk-paper);
+}

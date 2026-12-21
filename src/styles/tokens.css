@@ -1,0 +1,17 @@
+/* EST-01 + EST-04/05/06 — paleta punk y tipografías. Única fuente de verdad de color/fuente. */
+:root {
+  --punk-black: #0d0d0d;
+  --punk-charcoal: #1a1a1a;
+  --punk-gray: #6b6b6b;
+  --punk-gray-light: #b5b5b5;
+  --punk-paper: #d8d3c8;
+  --punk-white: #f2efe9;
+  --punk-red: #e01e1e;
+  --punk-red-dark: #cc0000;
+  /* fuentes (todas weight 400 — jerarquía por tamaño/rotación/color) */
+  --font-gd: 'Permanent Marker', cursive;                /* EST-04 Green Day */
+  --font-gd-alt: 'Sedgwick Ave Display', cursive;
+  --font-p5: 'Rubik Glitch', sans-serif;                 /* EST-05 Persona 5 */
+  --font-p5-alt: 'Rubik Distressed', sans-serif;
+  --font-body: 'Special Elite', 'Courier New', monospace; /* EST-06 typewriter zine */
+}

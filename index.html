@@ -28,7 +28,7 @@
 </head>
 <body>
   <!-- MUS-07: gate estático, aparece en CADA carga (el click = gesto que desbloquea autoplay) -->
-  <div id="welcome-gate">
+  <div id="welcome-gate" class="noise">
     <h1>TOCÁ PARA ABRIR TU REGALO</h1>
     <p>prendé las zarzas 🎸</p>
   </div>
@@ -36,19 +36,19 @@
   <!-- R1: documento único. Las vistas placeholder se alternan acá con hidden/clases (plan 01-03). -->
   <!-- NUNCA poner el player dentro de este main. -->
   <main id="view-container">
-    <section class="view" data-view="1">
+    <section class="view noise" data-view="1">
       <h2>VISTA 1 — LOREM PUNK</h2>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
     </section>
-    <section class="view" data-view="2" hidden>
+    <section class="view noise" data-view="2" hidden>
       <h2>VISTA 2 — DOLOR SIT</h2>
       <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate.</p>
     </section>
-    <section class="view" data-view="3" hidden>
+    <section class="view noise" data-view="3" hidden>
       <h2>VISTA 3 — VELIT ESSE</h2>
       <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
     </section>
-    <section class="view" data-view="4" hidden>
+    <section class="view noise" data-view="4" hidden>
       <h2>VISTA 4 — SUNT CULPA</h2>
       <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error.</p>
     </section>
@@ -62,12 +62,12 @@
   <!-- R2: CAPA RAÍZ PERSISTENTE — HERMANA de #view-container (después de </main>), nunca hija.
        Cambiar de vista jamás toca este subárbol. Colapsar = clase CSS, nunca remover/reparentar. -->
   <aside class="player-layer">
-    <div class="player-panel">
+    <div class="player-panel cardboard">
       <div class="player-embed-slot">
         <!-- El SDK REEMPLAZA este div por el iframe real (mismo id). El CSS de colapso apunta al WRAPPER. -->
         <div id="embed-iframe"></div>
       </div>
-      <form id="playlist-form" autocomplete="off">
+      <form id="playlist-form" class="paper" autocomplete="off">
         <input id="playlist-input" type="text" placeholder="Pegá URL de playlist pública">
         <div class="playlist-actions">
           <button type="submit" id="playlist-load">cargar</button>

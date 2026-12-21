@@ -1,3 +1,5 @@
+import './styles/tokens.css';    // PRIMERO (define las variables EST-01/04/05/06)
+import './styles/textures.css';  // texturas .noise/.cardboard/.paper (EST-02)
 import { initPlaylistState, setPlaylist, resetToDefault } from './playlists/service.js';
 import { initPlayerLayer } from './player/playerLayer.js';
 import { initGate } from './player/gate.js';
