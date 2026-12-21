@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-12-21T22:26:55.626Z"
-last_activity: "2026-12-21 — Plan 02-01 completado (Wave 0: sliderCore puro + contrato Nyquist 7 checks PENDING + DEFAULT_PHOTOS; validate 14 ok · 7 pendientes · 0 fallas)"
+status: "Wave 1 completa — carrusel APG de 5 vistas + wiring del slider en verde (17 ok · 4 pendientes); resta 02-03 (slides.css punk) para cerrar Phase 2"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-12-21T22:33:13.396Z"
+last_activity: 2026-12-21 — Plan 02-02 completado (HTML APG 5 vistas + dots + slider.js wiring toggle-only + revealPlayer + baja placeholder.js; validate 17 ok · 4 pendientes · 0 fallas)
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 7
-  completed_plans: 5
-  percent: 71
+  completed_plans: 6
+  percent: 86
 ---
 
 # Project State
@@ -21,33 +21,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 2 EN CURSO (1/3 planes; Wave 0 completa) — próximo: 02-02 (Wave 1: HTML APG 5 vistas + slider.js wiring)
+**Current focus:** Phase 2 EN CURSO (2/3 planes; Wave 1 completa) — próximo: 02-03 (Wave 2: slides.css punk para los 4 checks ⏭)
 
 ## Current Position
 
-Phase: 2 of 4 (Sliders de Contenido Punk) — EN CURSO (Wave 0 completa)
-Plan: 1 of 3 in current phase (02-01 completo; restan 02-02, 02-03)
-Status: Wave 0 lista — contrato Nyquist fijado (slidercore:unit ✅ + 7 checks ⏭ PENDING); 02-02/02-03 implementan PARA PASAR esos checks; NAV-02/03/04/07 se marcan completos al cerrar esos planes
-Last activity: 2026-12-21 — Plan 02-01 completado (sliderCore.js puro [nextIndex/classifySwipe/isTypingTarget] + 8 checks nuevos en validate.mjs + DEFAULT_PHOTOS; validate 14 ok · 7 pendientes · 0 fallas)
+Phase: 2 of 4 (Sliders de Contenido Punk) — EN CURSO (Wave 1 completa)
+Plan: 2 of 3 in current phase (02-01 y 02-02 completos; resta 02-03)
+Status: Carrusel APG + wiring del slider en verde (17 ok · 4 pendientes · 0 fallas) — los 4 ⏭ (nav04/05/06/07) esperan slides.css de 02-03; NAV-01..07 se marcan completos al cerrar ese plan
+Last activity: 2026-12-21 — Plan 02-02 completado (HTML APG 5 vistas + dots + slider.js wiring toggle-only + revealPlayer + baja placeholder.js; validate 17 ok · 4 pendientes · 0 fallas)
 
-Progress: [███████░░░] 71%
+Progress: [█████████░] 86%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
+- Total plans completed: 6
 - Average duration: 3 min
-- Total execution time: 17 min
+- Total execution time: 19 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | Phase 01 | 4/4 | 14 min | 4 min |
-| Phase 02 | 1/3 | 3 min | 3 min |
+| Phase 02 | 2/3 | 5 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (5 min), 01-02 (2 min), 01-03 (2 min), 01-04 (5 min), 02-01 (3 min)
+- Last 5 plans: 01-02 (2 min), 01-03 (2 min), 01-04 (5 min), 02-01 (3 min), 02-02 (2 min)
 - Trend: —
 
 **Plan metrics:**
@@ -57,6 +57,7 @@ Progress: [███████░░░] 71%
 | Phase 01 P03 | 2 min | 3 tasks | 7 files |
 | Phase 01 P04 | 5 min | 3 tasks | 7 files |
 | Phase 02 P01 | 3 min | 3 tasks | 3 files |
+| Phase 02 P02 | 2 min | 2 tasks | 5 files |
 
 *Updated after each plan completion*
 
@@ -86,6 +87,9 @@ Recent decisions affecting current work:
 - [Phase 02]: TDD RED/GREEN con needsFiles: RED = check slidercore:unit anclado PENDING (suite verde), GREEN = modulo puro. 2 commits atomicos (test a7daec8, feat baffce4)
 - [Phase 02]: NAV-02/03/04/07 NO marcados completos: Wave 0 fija el contrato (unit + 7 checks PENDING); features de usuario las entrega 02-02/02-03 y ahi se hace mark-complete
 - [Phase 02]: DEFAULT_PHOTOS = 6 entradas exactas data-URI SVG punk (offline-proof, cero assets, est02 sigue en verde) con comentario PEGÁ ACÁ TUS FOTOS, patron DEFAULT_PLAYLIST_URL
+- [Phase 02]: Swap views:placeholder→views:slider EN LA MISMA tarea que el HTML APG (suite jamas roja: 14/7→13/8→17/4); el check nuevo exige MAS (5 vistas + dots + wiring slider.js)
+- [Phase 02]: revealPlayer replica el contrato del toggle (una clase .is-collapsed + save persistente), no-op sin write de storage si ya visible, jamas auto-colapsa al salir del slide 5
+- [Phase 02]: NAV-01..07 SIN mark-complete aun: views:slider/nav02/nav03/aria ya en verde pero nav04/05/06/07 siguen pendiendo slides.css (02-03); mark-complete al cerrar ese plan
 
 ### Pending Todos
 
@@ -99,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-21T22:26:49.961Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-12-21T22:33:06.850Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
