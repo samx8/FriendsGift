@@ -16,7 +16,11 @@ export function initSlider() {
   const cont = document.getElementById('view-container');
   if (!views.length || !prevBtn || !nextBtn || !counter || !cont) return;
 
-  const total = views.length; // derivado del DOM: 5 — sin constante que olvidar
+  const total = views.length; // derivado del DOM — sin constante ni número congelado que se queden viejos
+  // La vista Spotify se DERIVA DEL DOM (la .view que contiene #playlist-form) — jamás de la posición:
+  // con 6 vistas el trigger posicional apuntaría al TABLERO y revelaría el player al entrar a dibujar
+  // (regresión de R2/reveal). spotifyPos = 0 si el form no existe → el trigger nunca dispara.
+  const spotifyPos = views.findIndex((v) => v.querySelector('#playlist-form')) + 1;
   let current = 1;
 
   // NAV-07: poblar el strip de fotos desde DEFAULT_PHOTOS. Los <figure class="photo-card"> son
@@ -57,8 +61,8 @@ export function initSlider() {
     // APG: el dot ACTUAL con aria-disabled="true" (los 5 quedan en el tab sequence — jamás disabled HTML)
     dots.forEach((d, i) => d.setAttribute('aria-disabled', i === current - 1 ? 'true' : 'false'));
     counter.textContent = `${current}/${total}`;
-    // Slide Spotify REVELA el player persistente — una clase CSS, el iframe ni se entera (R2-safe)
-    if (current === total && prev !== total) revealPlayer();
+    // Slide Spotify (derivado del DOM) REVELA el player persistente — una clase CSS, el iframe ni se entera (R2-safe)
+    if (current === spotifyPos && prev !== spotifyPos) revealPlayer();
   };
 
   // NAV-01: botones nativos — la activación NO mueve el foco (regla APG; sin .focus() tras navegar)

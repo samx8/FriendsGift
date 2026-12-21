@@ -33,23 +33,23 @@
     <p>prendé las zarzas 🎸</p>
   </div>
 
-  <!-- R1: documento único. El carrusel APG de 5 vistas se alterna acá con hidden/clases (plan 02-02). -->
+  <!-- R1: documento único. El carrusel APG de 6 vistas se alterna acá con hidden/clases (plan 02-02). -->
   <!-- NUNCA poner el player dentro de este main. -->
   <main id="view-container" role="region" aria-roledescription="carousel"
         aria-label="Contenido del regalo" aria-live="polite" aria-atomic="false">
-    <section class="view noise" data-view="1" role="group" aria-roledescription="slide" aria-label="1 de 5">
+    <section class="view noise" data-view="1" role="group" aria-roledescription="slide" aria-label="1 de 6">
       <h2>SIDE A — CÓMO EMPEZÓ</h2>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
     </section>
-    <section class="view noise" data-view="2" role="group" aria-roledescription="slide" aria-label="2 de 5" hidden>
+    <section class="view noise" data-view="2" role="group" aria-roledescription="slide" aria-label="2 de 6" hidden>
       <h2>SIDE B — EL RUIDO</h2>
       <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
     </section>
-    <section class="view noise" data-view="3" role="group" aria-roledescription="slide" aria-label="3 de 5" hidden>
+    <section class="view noise" data-view="3" role="group" aria-roledescription="slide" aria-label="3 de 6" hidden>
       <h2>NOTAS AL MARGEN</h2>
       <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
     </section>
-    <section class="view noise" data-view="4" role="group" aria-roledescription="slide" aria-label="4 de 5" hidden>
+    <section class="view noise" data-view="4" role="group" aria-roledescription="slide" aria-label="4 de 6" hidden>
       <h2>FOTOS DEL DESASTRE</h2>
       <div class="photo-strip">
         <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
@@ -60,7 +60,7 @@
         <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
       </div>
     </section>
-    <section class="view noise" data-view="5" role="group" aria-roledescription="slide" aria-label="5 de 5" hidden>
+    <section class="view noise" data-view="5" role="group" aria-roledescription="slide" aria-label="5 de 6" hidden>
       <h2>LA BANDA SONORA 🎸</h2>
       <p>Este slide revela el reproductor de la izquierda — la música sigue sonando mientras navegás todo el regalo.</p>
       <form id="playlist-form" class="paper" autocomplete="off">
@@ -72,6 +72,53 @@
         <span id="playlist-msg" role="status"></span>
       </form>
     </section>
+    <section class="view noise" data-view="6" role="group" aria-roledescription="slide" aria-label="6 de 6" hidden>
+      <h2>TABLEROS</h2>
+      <div class="board-tabs">
+        <button id="tab-grafiti" aria-pressed="true">GRAFITI</button>
+        <button id="tab-notas" aria-pressed="false">NOTAS</button>
+      </div>
+      <div id="panel-grafiti">
+        <div class="board-toolbar">
+          <button class="swatch" data-color="--punk-red" aria-label="Rojo punk"></button>
+          <button class="swatch" data-color="--punk-black" aria-label="Negro"></button>
+          <button class="swatch" data-color="--punk-white" aria-label="Blanco hueso"></button>
+          <button class="swatch" data-color="--punk-gray-light" aria-label="Gris claro"></button>
+          <input id="board-color-free" type="color" value="#e01e1e" aria-label="Color libre">
+          <label for="board-size">grosor</label>
+          <input id="board-size" type="range" min="1" max="30" value="8">
+          <span id="board-size-val">8</span>
+          <label for="spray-density">densidad</label>
+          <input id="spray-density" type="range" min="5" max="50" value="24">
+          <span id="spray-density-val">24</span>
+          <button id="tool-brush" aria-pressed="true">pincel</button>
+          <button id="tool-spray" aria-pressed="false">spray</button>
+          <button id="tool-eraser" aria-pressed="false">borrador</button>
+          <button id="board-undo">undo</button>
+          <button id="board-clear">limpiar todo</button>
+          <button id="board-export">exportar PNG</button>
+        </div>
+        <canvas id="board-canvas" tabindex="0" role="img" aria-label="Tablero de grafiti — dibujá con el mouse o el dedo"></canvas>
+      </div>
+      <div id="panel-notas" hidden>
+        <textarea id="note-input" placeholder="escribí tu nota acá…"></textarea>
+        <div class="note-actions">
+          <button id="note-add">agregar al muro</button>
+          <button id="note-export">guardar como imagen</button>
+        </div>
+        <span id="note-msg" role="status"></span>
+        <ul id="note-list">
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+          <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
+        </ul>
+      </div>
+    </section>
   </main>
   <nav id="view-nav">
     <button id="nav-prev" aria-label="Slide anterior">← PREV</button>
@@ -81,8 +128,9 @@
       <button class="nav-dot" aria-label="Ir al slide 3"></button>
       <button class="nav-dot" aria-label="Ir al slide 4"></button>
       <button class="nav-dot" aria-label="Ir al slide 5"></button>
+      <button class="nav-dot" aria-label="Ir al slide 6"></button>
     </div>
-    <span id="nav-counter" aria-hidden="true">1/5</span>
+    <span id="nav-counter" aria-hidden="true">1/6</span>
     <button id="nav-next" aria-label="Slide siguiente">NEXT →</button>
   </nav>
 
@@ -97,6 +145,19 @@
     </div>
     <button class="player-toggle" aria-label="Abrir/cerrar música">♪</button>
   </aside>
+
+  <!-- GRAF-05: overlay punk de confirmación (a nivel body: los position:fixed dentro de .view
+       se comportan mal mientras la animación glitch aplica transform al ancestro) -->
+  <div id="clear-overlay" role="dialog" aria-modal="true" aria-labelledby="clear-title" hidden>
+    <div class="clear-box cardboard">
+      <h3 id="clear-title">¿BORRÁS TODO EL MURO?</h3>
+      <p>no hay vuelta atrás pa esta</p>
+      <div class="clear-actions">
+        <button id="clear-yes">sí, borrá todo</button>
+        <button id="clear-no">no, me arrepiento</button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
   <script type="module" src="/src/main.js"></script>

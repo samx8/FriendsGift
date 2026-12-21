@@ -223,11 +223,11 @@ await check('est0456:fonts', ['index.html', 'src/styles/tokens.css', 'src/styles
 await check('views:slider', ['src/views/slider.js', 'index.html'], () => {
   const html = read('index.html');
   const nViews = count(html, '<section class="view');
-  assert.strictEqual(nViews, 5, `index.html debe tener 5 secciones de vista — encontradas: ${nViews}`);
+  assert.strictEqual(nViews, 6, `index.html debe tener 6 secciones de vista — encontradas: ${nViews}`);
   for (const id of ['id="nav-prev"', 'id="nav-next"', 'id="nav-counter"', 'id="nav-dots"']) {
     assert.ok(html.includes(id), `index.html: falta ${id}`);
   }
-  assert.strictEqual(count(html, 'class="nav-dot"'), 5, `deben existir exactamente 5 dots — encontrados: ${count(html, 'class="nav-dot"')}`);
+  assert.strictEqual(count(html, 'class="nav-dot"'), 6, `deben existir exactamente 6 dots — encontrados: ${count(html, 'class="nav-dot"')}`);
   const js = read('src/views/slider.js');
   assert.ok(js.includes('nav-prev') && js.includes('nav-next'), 'slider.js: debe cablear nav-prev y nav-next');
   assert.ok(js.includes('nav-dot'), 'slider.js: debe cablear los dots');
@@ -268,7 +268,7 @@ await check('nav02:dots', ['src/views/slider.js', 'src/views/sliderCore.js', 'in
   const html = read('index.html');
   assert.ok(html.includes('id="nav-dots"'), 'index.html: falta id="nav-dots"');
   assert.ok(html.includes('role="group" aria-label="Elegir slide"'), 'index.html: #nav-dots debe tener role="group" aria-label="Elegir slide" (APG Grouped)');
-  assert.strictEqual(count(html, 'aria-label="Ir al slide'), 5, `cada dot necesita aria-label="Ir al slide N" — encontrados: ${count(html, 'aria-label="Ir al slide')}`);
+  assert.strictEqual(count(html, 'aria-label="Ir al slide'), 6, `cada dot necesita aria-label="Ir al slide N" — encontrados: ${count(html, 'aria-label="Ir al slide')}`);
   const js = read('src/views/slider.js');
   assert.ok(js.includes('aria-disabled'), 'slider.js: el dot actual se marca con aria-disabled (APG: NO disabled HTML)');
   assert.strictEqual(count(js, '.disabled'), 0, 'slider.js: prohibido el atributo/propiedad disabled en dots (APG pide aria-disabled)');
@@ -341,9 +341,9 @@ await check('nav07:photos', ['src/styles/slides.css', 'index.html', 'src/config.
 await check('aria:carousel', ['src/views/slider.js', 'index.html'], () => {
   const html = read('index.html');
   assert.ok(html.includes('aria-roledescription="carousel"'), 'index.html: #view-container debe tener aria-roledescription="carousel" (APG)');
-  assert.strictEqual(count(html, 'aria-roledescription="slide"'), 5, `cada una de las 5 vistas debe tener aria-roledescription="slide" — encontradas: ${count(html, 'aria-roledescription="slide"')}`);
-  for (const n of [1, 2, 3, 4, 5]) {
-    assert.ok(html.includes(`aria-label="${n} de 5"`), `index.html: la vista ${n} debe tener aria-label="${n} de 5"`);
+  assert.strictEqual(count(html, 'aria-roledescription="slide"'), 6, `cada una de las 6 vistas debe tener aria-roledescription="slide" — encontradas: ${count(html, 'aria-roledescription="slide"')}`);
+  for (const n of [1, 2, 3, 4, 5, 6]) {
+    assert.ok(html.includes(`aria-label="${n} de 6"`), `index.html: la vista ${n} debe tener aria-label="${n} de 6"`);
   }
   assert.ok(html.includes('aria-live="polite"'), 'index.html: falta aria-live="polite" (obligatorio SOLO por ser carrusel MANUAL)');
   assert.ok(html.includes('aria-atomic="false"'), 'index.html: falta aria-atomic="false"');
