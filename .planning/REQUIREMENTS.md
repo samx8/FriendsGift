@@ -24,8 +24,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **MUS-03**: Usuario puede pegar la URL de otra playlist de Spotify y el sitio extrae/valida el ID antes de cargarla
 - [x] **MUS-04**: La playlist elegida queda GUARDADA en localStorage junto a la default, con fallback automatico a la default si la guardada es invalida, y boton "volver a la default"
 - [x] **MUS-05**: La musica SIGUE sonando cuando el usuario cambia de slider (reproductor fuera del ciclo de vida del DOM de los sliders; un solo `createController`, nunca remount del iframe)
-- [ ] **MUS-06**: El reproductor se colapsa a la izquierda de forma vertical, compacta y transparente, con un boton para reabrirlo en cualquier momento; el estado colapsado persiste en localStorage
-- [ ] **MUS-07**: Al cargar, el reproductor muestra una indicacion clara de "toca para escuchar" (autoplay bloqueado por navegador; primer play = gesto)
+- [x] **MUS-06**: El reproductor se colapsa a la izquierda de forma vertical, compacta y transparente, con un boton para reabrirlo en cualquier momento; el estado colapsado persiste en localStorage
+- [x] **MUS-07**: Al cargar, el reproductor muestra una indicacion clara de "toca para escuchar" (autoplay bloqueado por navegador; primer play = gesto)
 
 ### Tablero de Grafiti
 
@@ -99,8 +99,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MUS-03 | Phase 1 | Complete |
 | MUS-04 | Phase 1 | Complete |
 | MUS-05 | Phase 1 | Complete |
-| MUS-06 | Phase 1 | Pending |
-| MUS-07 | Phase 1 | Pending |
+| MUS-06 | Phase 1 | Complete |
+| MUS-07 | Phase 1 | Complete |
 | EST-01 | Phase 1 | Pending |
 | EST-02 | Phase 1 | Pending |
 | EST-04 | Phase 1 | Pending |
