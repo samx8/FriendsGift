@@ -1,0 +1,100 @@
+// src/views/slider.js — navegación del carrusel (NAV-01..05). HTML estático + toggles: el JS SOLO
+// alterna hidden/clases/atributos/textContent — NUNCA genera marcado ni toca el subárbol .player-layer
+// (R1-R3: el slide Spotify REVELA el player con revealPlayer, jamás monta embed propio).
+import { nextIndex, classifySwipe, isTypingTarget } from './sliderCore.js';
+import { revealPlayer } from '../player/collapse.js';
+import { DEFAULT_PHOTOS } from '../config.js';
+
+const DURACION_ANIM = 350; // ms — timeout de seguridad si animationend no llega (pestaña en background)
+
+export function initSlider() {
+  const views = Array.from(document.querySelectorAll('.view'));
+  const dots = Array.from(document.querySelectorAll('.nav-dot'));
+  const prevBtn = document.getElementById('nav-prev');
+  const nextBtn = document.getElementById('nav-next');
+  const counter = document.getElementById('nav-counter');
+  const cont = document.getElementById('view-container');
+  if (!views.length || !prevBtn || !nextBtn || !counter || !cont) return;
+
+  const total = views.length; // derivado del DOM: 5 — sin constante que olvidar
+  let current = 1;
+
+  // NAV-07: poblar el strip de fotos desde DEFAULT_PHOTOS. Los <figure class="photo-card"> son
+  // estáticos y van vacíos en el HTML; acá solo se SETEA atributos/texto (jamás marcado generado).
+  const cards = document.querySelectorAll('.photo-card');
+  if (cards.length === DEFAULT_PHOTOS.length) {
+    cards.forEach((card, i) => {
+      const foto = DEFAULT_PHOTOS[i];
+      const img = card.querySelector('img');
+      const cap = card.querySelector('figcaption');
+      if (img) { img.setAttribute('src', foto.src); img.setAttribute('alt', foto.alt); }
+      if (cap) cap.textContent = foto.caption;
+    });
+  }
+
+  const limpiarClase = (v) => {
+    v.classList.remove('enter-left', 'enter-right');
+  };
+
+  const show = (n, dir) => {
+    const prev = current;
+    current = nextIndex(n, total, 0); // normaliza circular 1..total (toda la matemática está testeada)
+    views.forEach((v, i) => {
+      const activo = i === current - 1;
+      if (activo && v.hidden) {
+        // solo la ENTRANTE anima: corte seco de salida + glitch de entrada (NAV-05, CSS en slides.css)
+        v.hidden = false;
+        limpiarClase(v);
+        void v.offsetWidth; // reflow: garantiza reinicio de la animación (Pitfall 3 — clase zombi)
+        v.classList.add(dir === 'prev' ? 'enter-right' : 'enter-left');
+        v.addEventListener('animationend', () => limpiarClase(v), { once: true });
+        setTimeout(() => limpiarClase(v), DURACION_ANIM); // seguridad si el evento no llega
+      } else if (!activo) {
+        limpiarClase(v);
+        v.hidden = true; // salida = corte seco INSTANTÁNEO (gramática de edición punk, sin overlap)
+      }
+    });
+    // APG: el dot ACTUAL con aria-disabled="true" (los 5 quedan en el tab sequence — jamás disabled HTML)
+    dots.forEach((d, i) => d.setAttribute('aria-disabled', i === current - 1 ? 'true' : 'false'));
+    counter.textContent = `${current}/${total}`;
+    // Slide Spotify REVELA el player persistente — una clase CSS, el iframe ni se entera (R2-safe)
+    if (current === total && prev !== total) revealPlayer();
+  };
+
+  // NAV-01: botones nativos — la activación NO mueve el foco (regla APG; sin .focus() tras navegar)
+  prevBtn.addEventListener('click', () => show(current - 1, 'prev'));
+  nextBtn.addEventListener('click', () => show(current + 1, 'next'));
+
+  // NAV-02: salto directo al slide clicado; la dirección elige el lado de entrada del glitch
+  dots.forEach((d, i) => d.addEventListener('click', () => show(i + 1, i + 1 > current ? 'next' : 'prev')));
+
+  // NAV-03: teclado GLOBAL con guard de foco (desviación consciente del APG — el requisito pide
+  // global; los botones siguen operables por tab para AT). El iframe de Spotify consume sus propias
+  // teclas: cuando el foco está adentro, el keydown ni llega al documento (correcto gratis).
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const activo = document.activeElement;
+    if (activo && isTypingTarget(activo.tagName, activo.isContentEditable)) return; // no robar flechas
+    if (e.key === 'ArrowLeft') show(current - 1, 'prev');
+    else show(current + 1, 'next');
+  });
+
+  // NAV-04: swipe horizontal con Pointer Events (una API para mouse+touch). Sin setPointerCapture:
+  // el swipe es down→up con clasificación al final; pointercancel limpia (scroll del SO/multi-touch).
+  let swipe = null;
+  cont.addEventListener('pointerdown', (e) => {
+    // no robar gestos a elementos interactivos (Pitfall 4): el form del slide 5, dots, botones
+    if (e.target.closest('button, a, input, textarea, select, canvas')) return;
+    swipe = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  cont.addEventListener('pointerup', (e) => {
+    if (!swipe || e.pointerId !== swipe.id) { swipe = null; return; } // multi-touch: solo el pointer que empezó
+    const dir = classifySwipe({ dx: e.clientX - swipe.x, dy: e.clientY - swipe.y, threshold: 50 });
+    swipe = null;
+    if (dir === 'next') show(current + 1, 'next');
+    if (dir === 'prev') show(current - 1, 'prev');
+  });
+  cont.addEventListener('pointercancel', () => { swipe = null; });
+
+  show(1); // estado inicial idempotente con el HTML (vista 1 visible, dot 1 aria-disabled)
+}

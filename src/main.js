@@ -4,7 +4,7 @@ import { initPlaylistState, setPlaylist, resetToDefault } from './playlists/serv
 import { initPlayerLayer } from './player/playerLayer.js';
 import { initGate } from './player/gate.js';
 import { initCollapse } from './player/collapse.js';
-import { initViews } from './views/placeholder.js';
+import { initSlider } from './views/slider.js';
 import { playlistUri } from './playlists/normalize.js';
 import './styles/player.css';
 import './styles/shell.css';
@@ -16,8 +16,8 @@ const state = initPlaylistState();
 initPlayerLayer(state.activeId ? playlistUri(state.activeId) : null);
 // 3) colapso persistido — aplicar MIENTRAS el gate cubre la pantalla (sin FOUC)
 initCollapse();
-// 4) vistas placeholder (test de humo: play → 5 cambios → la música sigue)
-initViews();
+// 4) sliders de contenido (nav botones/dots/teclado/swipe + fotos + reveal del player en la vista 5)
+initSlider();
 // 5) Welcome Gate AL FINAL: ya está todo listo detrás; su click → requestPlay()
 initGate();
 

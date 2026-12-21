@@ -21,3 +21,12 @@ export function initCollapse() {
     save(KEY, { collapsed });
   });
 }
+
+// El slide Spotify (vista 5) REVELA el player (Phase 2): mismo contrato que el toggle del ♪ —
+// SOLO clase CSS + persistencia. NUNCA auto-colapsar al salir del slide (pelea con la intención del usuario).
+export function revealPlayer() {
+  const layer = document.querySelector('.player-layer');
+  if (!layer || !layer.classList.contains('is-collapsed')) return; // ya visible → no-op (sin write de storage)
+  layer.classList.remove('is-collapsed');
+  save(KEY, { collapsed: false });
+}
