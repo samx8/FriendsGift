@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-12-21T23:44:49.046Z"
-last_activity: 2026-12-21 — Plan 03-01 completado (Wave 0: boardsCore puro 9 exports GREEN + 14 checks Nyquist en validate.mjs; suite 22 ok · 13 pendientes · 0 fallas)
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-12-21T23:50:56.878Z"
+last_activity: "2026-12-21 — Plan 03-02 completado (Wave 1: HTML vista 6 TABLEROS + swap atómico 5→6 + reveal derivado del DOM + boards.js grafiti/notas completo + boot; suite 34 ok · 1 pendiente · 0 fallas)"
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 10
-  completed_plans: 8
-  percent: 80
+  completed_plans: 9
+  percent: 90
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 3 EN EJECUCIÓN (1/3 planes; suite 22 ok · 13 pendientes · 0 fallas) — Wave 0 completa: contrato del tablero fijado ANTES del draw loop; próximo: 03-02 (Wave 1: HTML vista 6 + swap atómico 5→6 + fix revealPlayer + wiring boards.js)
+**Current focus:** Phase 3 EN EJECUCIÓN (2/3 planes; suite 34 ok · 1 pendiente · 0 fallas) — Wave 1 completa: el tablero existe y funciona (HTML vista 6 + swap atómico 5→6 + reveal derivado del DOM + wiring grafiti/notas + boot); próximo: 03-03 (Wave 2: boards.css — única ⏭ de la suite graf:canvas — + checkpoint humano de fase)
 
 ## Current Position
 
-Phase: 3 of 4 (Tableros — Grafiti + Notas) — 1/3 planes ejecutados
-Plan: 1 of 3 in current phase (03-01 completo; siguen 03-02 y 03-03)
-Status: Suite en verde con andamiaje Nyquist anclado (22 ok · 13 pendientes · 0 fallas) — boardsCore.js puro GREEN (9 exports, modelo de trazos normalizados) + boardscore:unit ✅ + 13 checks estáticos ⏭ PENDING esperando artefactos de 03-02/03-03; los 21 checks existentes intactos; GRAF/NOTE SIN mark-complete aún (features de usuario las entrega 03-02/03-03)
-Last activity: 2026-12-21 — Plan 03-01 completado (Wave 0: boardsCore puro 9 exports GREEN + 14 checks Nyquist en validate.mjs; suite 22 ok · 13 pendientes · 0 fallas)
+Phase: 3 of 4 (Tableros — Grafiti + Notas) — 2/3 planes ejecutados
+Plan: 2 of 3 in current phase (03-01 y 03-02 completos; sigue 03-03)
+Status: Suite en verde con el tablero VIVO (34 ok · 1 pendiente · 0 fallas) — sexta vista TABLEROS con grafiti+notas cableados (boards.js: Pointer Events + dpr/ResizeObserver + undo + overlay + export + persistencia coercida + draft debounced + 8 slots), swap atómico 5→6 (views:slider + nav02:dots + aria:carousel fortalecidos a 6 EXACTO), reveal del player derivado del DOM (#playlist-form, guard reveal:spotify-view ✅) y boot en main.js; única ⏭ = graf:canvas (espera boards.css de 03-03); GRAF/NOTE SIN mark-complete aún (lo cierra 03-03 con el checkpoint)
+Last activity: 2026-12-21 — Plan 03-02 completado (Wave 1: HTML vista 6 TABLEROS + swap atómico 5→6 + reveal derivado del DOM + boards.js grafiti/notas completo + boot; suite 34 ok · 1 pendiente · 0 fallas)
 
-Progress: [████████░░] 80%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 3 min
-- Total execution time: 23 min
+- Total execution time: 25 min
 
 **By Phase:**
 
@@ -45,10 +45,10 @@ Progress: [████████░░] 80%
 |-------|-------|-------|----------|
 | Phase 01 | 4/4 | 14 min | 4 min |
 | Phase 02 | 3/3 | 7 min | 2 min |
-| Phase 03 | 1/3 | 2 min | 2 min |
+| Phase 03 | 2/3 | 4 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (5 min), 02-01 (3 min), 02-02 (2 min), 02-03 (2 min), 03-01 (2 min)
+- Last 5 plans: 02-01 (3 min), 02-02 (2 min), 02-03 (2 min), 03-01 (2 min), 03-02 (2 min)
 - Trend: —
 
 **Plan metrics:**
@@ -61,6 +61,7 @@ Progress: [████████░░] 80%
 | Phase 02 P02 | 2 min | 2 tasks | 5 files |
 | Phase 02 P03 | 2 min | 3 tasks | 4 files |
 | Phase 03 P01 | 2 min | 2 tasks | 2 files |
+| Phase 03 P02 | 2 min | 3 tasks | 5 files |
 
 *Updated after each plan completion*
 
@@ -99,6 +100,9 @@ Recent decisions affecting current work:
 - [Phase 03]: Modelo de trazos fijado como codigo testeado en Wave 0 (requisito literal del ROADMAP, ANTES del draw loop): { v: 1, strokes: [{ mode: brush|spray|eraser, color, size, density?, points: [[nx,ny]…] }] } normalizado 0..1; spray persiste dots EMITIDOS (replay determinista); eraser es un stroke mas (undo = replay en orden, jamas reordenar el output de coerceStrokes)
 - [Phase 03]: clampSize con guard nullish PRIMERO (null/undefined→8 ANTES de Number(), que convertiría null en 0 y daría clamp 1); density SOLO en spray (clamp 5..50, default 24)
 - [Phase 03]: GRAF-03/06/07/08/10 + NOTE-02/03/04 SIN mark-complete tras 03-01: Wave 0 fija el contrato (unit GREEN + 13 checks estaticos ⏭ PENDING incl. negativos toDataURL/confirm()/alpha:false y guard reveal:spotify-view); mark-complete al cerrar 03-02/03-03 (anti false-completion, patron 02-01)
+- [Phase 03]: Swap 5→6 atómico en UN commit con el HTML (f2cfcee): views:slider + nav02:dots + aria:carousel fortalecidos a 6 EXACTO — suite jamás roja (22·13 en el borde de Task 1, mismo conteo que al arrancar)
+- [Phase 03]: Trigger del revealPlayer derivado del DOM (findIndex de #playlist-form, spotifyPos=0 si no existe) — entrar al TABLERO ya no puede revelar el player (riesgo #1 de la fase eliminado; guard reveal:spotify-view ✅)
+- [Phase 03]: initNotas nace COMPLETO en la misma tarea que boards.js (regla needsFiles: los checks notes:*/reveal corren al existir el archivo) — 12 checks ✅ al primer corrida; graf:canvas única ⏭ esperando boards.css de 03-03
 
 ### Pending Todos
 
@@ -112,6 +116,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-21T23:44:49.034Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-12-21T23:50:55.620Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
