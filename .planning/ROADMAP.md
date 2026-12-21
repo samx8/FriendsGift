@@ -47,7 +47,12 @@ Plans:
   3. Un swipe horizontal con umbral ~50px cambia de slide con gesto tactil (Pointer Events).
   4. La transicion entre slides tiene estilo punk (corte seco/glitch/tachon), visiblemente NO un fade corporativo.
   5. Se ven los 3 sliders de texto con lorem ipsum en 3 fuentes distintas (familia Green Day / Persona 5) y el carrusel de imagenes placeholder con lazy loading y captions estilo zine; navegando todo, la musica sigue sonando.
-**Plans**: TBD
+**Plans**: 3 planes en 3 waves (0→2)
+
+Plans:
+- [ ] 02-01-PLAN.md — Wave 0: núcleo puro sliderCore (nextIndex/classifySwipe/isTypingTarget) + check unit + 7 checks estáticos nuevos en validate.mjs (needsFiles → PENDING) + DEFAULT_PHOTOS en config.js (NAV-02/03/04/07)
+- [ ] 02-02-PLAN.md — Wave 1: HTML de 5 vistas APG + dots + form a la vista 5 con swap views:placeholder→views:slider EN LA MISMA TAREA, revealPlayer en collapse.js, slider.js toggle-only (nav/dots/teclado/swipe/fotos/reveal), boot (NAV-01/02/03/04/06/07)
+- [ ] 02-03-PLAN.md — Wave 2: slides.css punk (glitch steps + tachón ::before + tipografía por-slide + scroll-snap + captions zine + touch-action), migración shell.css + nav punk, CHECKPOINT de los 5 criterios + humo MUS-05 con navegación real (NAV-01/02/05/06/07)
 
 **Notas**: sliders hand-rolled (~60 lineas, W3C APG Carousel Pattern). El slider Spotify de esta fase no monta embed propio: revela el reproductor persistente de la Fase 1 y sirve de marco definitivo para el selector de playlists. Sin auto-rotacion (decision de alcance en REQUIREMENTS.md).
 
@@ -103,7 +108,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 (Phase 3 es paralelizable c
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | 4/4 | Complete    | 2026-12-21 |
-| 2. Sliders de Contenido Punk | 0/TBD | Not started | - |
+| 2. Sliders de Contenido Punk | 0/3 | Not started | - |
 | 3. Tableros — Grafiti + Notas | 0/TBD | Not started | - |
 | 4. Pulido Punk + Entrega | 0/TBD | Not started | - |
 
