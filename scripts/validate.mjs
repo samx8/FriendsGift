@@ -234,7 +234,9 @@ await check('views:placeholder', ['src/views/placeholder.js', 'index.html'], () 
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
 await check('build:dist', ['dist/index.html'], () => {
   const html = read('dist/index.html');
-  assert.ok(html.includes('<script type="module">'), 'dist/index.html: falta el módulo inlineado');
+  // Vite 8 emite <script type="module" crossorigin> → anclar en el prefijo (attributes-agnostic);
+  // el inlineo REAL lo garantiza el assert de abajo (ausencia de src="/src/main.js").
+  assert.ok(html.includes('<script type="module"'), 'dist/index.html: falta el módulo inlineado');
   assert.ok(!html.includes('src="/src/main.js"'), 'dist/index.html: sigue referenciando /src/main.js externo → singlefile no corrió');
   assert.ok(html.length > 2500, `dist/index.html demasiado chico (${html.length} chars)`);
   assert.ok(html.includes('id="embed-iframe"'), 'dist/index.html: la estructura (#embed-iframe) no sobrevivió el build');

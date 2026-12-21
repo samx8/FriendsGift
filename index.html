@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>⚽⚡ REGALO PUNK ⚡⚽</title>
+  <style>
+    /* CRÍTICO INLINE: el primer paint YA es punk (sin flash blanco — Pitfall 6). */
+    html { background: #0d0d0d; color: #f2efe9; }
+    body { margin: 0; font-family: 'Special Elite', 'Courier New', monospace; }
+    #welcome-gate {
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; place-items: center;
+      background: #0d0d0d; color: #f2efe9; cursor: pointer;
+      text-align: center;
+    }
+    .player-layer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Sedgwick+Ave+Display&family=Rubik+Glitch&family=Rubik+Distressed&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- MUS-07: gate estático, aparece en CADA carga (el click = gesto que desbloquea autoplay) -->
+  <div id="welcome-gate">
+    <h1>TOCÁ PARA ABRIR TU REGALO</h1>
+    <p>prendé las zarzas 🎸</p>
+  </div>
+
+  <!-- R1: documento único. Las vistas placeholder se alternan acá con hidden/clases (plan 01-03). -->
+  <!-- NUNCA poner el player dentro de este main. -->
+  <main id="view-container"></main>
+  <nav id="view-nav"></nav>
+
+  <!-- R2: CAPA RAÍZ PERSISTENTE — HERMANA de #view-container (después de </main>), nunca hija.
+       Cambiar de vista jamás toca este subárbol. Colapsar = clase CSS, nunca remover/reparentar. -->
+  <aside class="player-layer">
+    <div class="player-panel">
+      <div class="player-embed-slot">
+        <!-- El SDK REEMPLAZA este div por el iframe real (mismo id). El CSS de colapso apunta al WRAPPER. -->
+        <div id="embed-iframe"></div>
+      </div>
+      <!-- el form provisional de playlists lo agrega el plan 01-02 acá -->
+    </div>
+    <button class="player-toggle" aria-label="Abrir/cerrar música">♪</button>
+  </aside>
+
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
