@@ -3,17 +3,17 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-12-22T20:36:12.653Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-12-22T20:45:41.533Z"
 last_activity: 2026-12-22
 progress:
   total_phases: 1
   completed_phases: 0
   total_plans: 5
-  completed_plans: 1
-  percent: 20
+  completed_plans: 2
+  percent: 40
 ---
 
 # Project State
@@ -23,24 +23,24 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** FASE v2 (Responsive + PWA + rejigue UI/UX idea v2, 5 planes) — Plan 01-01 completo: contrato Nyquist v2 declarado ANTES de los artefactos (4ta aplicación del patrón Wave 0; suite 48 checks = 38 ok · 10 pendientes · 0 fallas, jamás roja). Los 10 checks nuevos nacen ⏭ PENDING needsFiles-gated sobre los artefactos de 01-02..01-05 (anti false-completion); mus02:config afirma el ID exacto de la playlist → V2-PLST es el único requirement con check ✅ HOY; build:dist con allowlist PWA (Pitfall 1 blindado antes de instalar vite-plugin-pwa). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos, UAT sensorial pendiente del dispositivo)
+**Current focus:** FASE v2 (Responsive + PWA + rejigue UI/UX idea v2, 5 planes) — Plan 01-02 completo: PWA instalable coexistiendo con file:// (vite-plugin-pwa 2.0.0 en TAREA ATOMICA: install + config + swRegister con guard file:// en UN commit; dist = index.html singlefile INTACTO + manifest.webmanifest + sw.js precacheAndRoute 10 entries + workbox-*.js + 3 iconos punk generados por script sin deps; LEEME con seccion Dos modos de entrega, audio honesto). Suite 48 checks = 43 ok · 5 pendientes · 0 fallas, jamás roja (fronteras 39·9·0 → 43·5·0 → 43·5·0). Pendientes: embed:css-only + player:card + trackmeta:unit (01-03), resp:responsive (01-04), uiux:polish (01-05). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos, UAT sensorial pendiente del dispositivo)
 
 ## Current Position
 
 Current Phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
 Total Plans in Phase: 5
-Current Plan: 2
-Status: Ready to execute (01-01 completo → sigue 01-02: PWA)
+Current Plan: 3
+Status: Ready to execute (01-02 completo → sigue 01-03: playerCard/trackMeta)
 Last activity: 2026-12-22
 
-Progress: [██░░░░░░░░] 20%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 3 min
-- Total execution time: 40 min
+- Total execution time: 44 min
 
 **By Phase:**
 
@@ -50,10 +50,10 @@ Progress: [██░░░░░░░░] 20%
 | Phase 02 | 3/3 | 7 min | 2 min |
 | Phase 03 | 3/3 | 7 min | 2 min |
 | Phase 04 | 3/3 | 9 min | 3 min |
-| Phase 01 v2 | 1/5 | 3 min | 3 min |
+| Phase 01 v2 | 2/5 | 7 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-03 (3 min), 04-01 (2 min), 04-02 (3 min), 04-03 (4 min), 01-01v2 (3 min)
+- Last 5 plans: 04-01 (2 min), 04-02 (3 min), 04-03 (4 min), 01-01v2 (3 min), 01-02v2 (4 min)
 - Trend: —
 
 **Plan metrics:**
@@ -72,6 +72,7 @@ Progress: [██░░░░░░░░] 20%
 | Phase 04 P02 | 3 min | 2 tasks | 3 files |
 | Phase 04 P03 | 4 min | 3 tasks | 3 files |
 | Phase 01v2 P01 | 3 min | 2 tasks | 1 file |
+| Phase 01v2 P02 | 4 min | 3 tasks | 10 files |
 
 *Updated after each plan completion*
 
@@ -127,6 +128,10 @@ Recent decisions affecting current work:
 - [Phase 01 v2]: Los cuerpos de los 10 checks nuevos son CONTRATO verbatim para los planes 01-02..01-05: esos planes implementan los artefactos EXACTAMENTE para pasar sus checks al primer corrida (patron v1: boards.css verbatim = 35/35 sin auto-fixes)
 - [Phase 01 v2]: Extensiones count-NEUTRO que pasan HOY: mus02:config afirma el ID exacto 3ireYkOVjK08uKwmUKOo8p de la playlist default (V2-PLST verificable, unico requirement con check OK en este plan) y build:dist con allowlist PWA (dist/sw.js + workbox-*.js) — aritmetica de suite sin cambios en 01-01: 38 ok · 10 pendientes · 0 fallas
 - [Phase 01 v2]: build:dist blindado contra Pitfall 1 del research ANTES de instalar vite-plugin-pwa: cuando 01-02 instale el plugin, el build emitira sw.js/workbox sin poner la suite roja
+- [Phase 01]: injectRegister: null + registro manual SW bajo guard de protocolo https/localhost/127.0.0.1 (el auto-inject del plugin lanza TypeError bajo file://) — El registro manual garantiza que el doble click file:// corra sin errores de consola de serviceWorker — constraint bloqueado del PRD (V2-PWA).
+- [Phase 01]: TAREA ATOMICA del plugin PWA: npm install + vite.config.js + swRegister.js + import en main.js en UN solo commit — la suite jamas vio estado intermedio — Regla de oro del proyecto: aritmetica de suite jamas roja (39·9·0 tras T1 → 43·5·0 tras T2/T3).
+- [Phase 01]: workbox globPatterns SIN js/css (singlefile ya los inlinó) y SIN includeAssets — precache limpio de 10 entries sin duplicados — Pitfall 7 del research: includeAssets ∩ globPatterns duplica entradas del precache; js/css sueltos ya no existen en dist/ tras el inlineo.
+- [Phase 01]: Iconos punk PWA como script commiteado (encoder PNG node:zlib + CRC32 manual) — cero deps, regenerable, arte desde tokens.css — PRD pide "assets simples coherentes con la estetica rojo/negro (no imagenes externas)"; el generador npm agregaria devDep + paso de build.
 
 ### Roadmap Evolution
 
@@ -144,6 +149,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-22T20:36:12.641Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-12-22T20:45:41.519Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
