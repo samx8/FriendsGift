@@ -148,6 +148,7 @@ Recent decisions affecting current work:
 ### Roadmap Evolution
 
 - Phase 1 added: Responsive + PWA + rejigue UI/UX (idea v2) — fase de apertura del milestone post-v1.0 con los 7 requerimientos de .planning/idea-v2.md (responsive, tooling ampliado, PWA con constraint file://, polish UI/UX bordes/hovers/focus, embed Spotify solo en su slider, reproductor personalizado vertical izquierdo, playlist default ya conectada)
+- Phase 2 added: Rejigue P5 + ventanas XP + player flotante (idea v3) — fase con los 5 requerimientos de .planning/idea-v3.md (inspiración UI/UX P5 de .planning/references/p5-portfolio/, sliders como ventanas Windows XP vía XP.css/98.css de .planning/references/calzonie/, player flotante en ventana XP arrastrable con posición persistida, mejoras del player: track actual + seek + shuffle con constraints IFrame API verificadas, slider banda sonora con playlist activa + guardadas bajo el embed)
 
 ### Pending Todos
 

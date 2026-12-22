@@ -1,0 +1,185 @@
+@font-face {
+        font-family: "pixel";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/pixelfont.ttf") format("truetype");
+        }
+      @font-face{
+        font-family: "basic";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/basicfont.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "onepunk";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/1%20Punk.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "punkbabe";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/PUNKBABE%20TRIAL.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "drpunk";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/doctor%20punk.otf") format("opentype")
+      }
+      @font-face{
+        font-family: "chicago";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Chicago%20Punk.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "shonen";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/ShonenPunk%20custom.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "shonenb";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/ShonenPunk%20custom%20bold.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "rat";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Black%20Rat%20Punk%20Band.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "riotact";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Riot%20Act%202.otf") format("opentype")
+      }
+      @font-face{
+        font-family: "punktype";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Punk%20Typewriter.otf") format("opentype")
+      }
+      @font-face{
+        font-family: "oldlondon";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/OldLondon.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "oldlondonalt";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/OldLondonAlternate.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "olondon";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Olondon_.otf") format("opentype")
+      }
+      @font-face{
+        font-family: "gothicwar";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/GothicWar.otf") format("opentype")
+      }
+      @font-face{
+        font-family: "comic";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/ComicRelief-Regular.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "kingjola";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/kingjola.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "dirtycursive";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/DirtyCursive.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "romfatl";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Rom_Fatl%20_Gth_Prm.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "romfatlvrsl";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Rom_Ftl%20_Gth_Vrsl.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "poti";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/poti.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "buttons";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Buttons.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "mieszkanie";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/mieszkanie9.otf") format("opentype")
+      }
+      @font-face{
+        font-family: "kellyanngothic";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/KellyAnnGothic.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "vcr";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/VCR_OSD_MONO_1.001.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "headingnow";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/HeadingNowTrial-18HeavyItalic.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "miserable";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/MISERABLE.TTF") format("truetype")
+      }
+      @font-face{
+        font-family: "momstypewriter";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Mom.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "keposhka";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/KeposhkaRegular-Regular.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "tulihuuma";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Tulihuuma.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "tulikuume";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Tulikuume.ttf") format("truetype")
+      }
+       @font-face{
+        font-family: "inertiacreeps";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Inertia%20Creeps.ttf") format("truetype")
+      }
+       @font-face{
+        font-family: "drawrite";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Drawrite.otf") format("opentype")
+      }
+      @font-face{
+        font-family: "damsterdam";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Damsterdam.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "impacted";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/IMPACTED.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "raw-notice";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Raw%20Notice.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "quality-control";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/QualityControl.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "aifragme";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/AIFRAGME.TTF") format("truetype")
+      }
+       @font-face{
+        font-family: "heart-stripe";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/HeartStripe.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "twisty-pixel";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/TwistyPixel.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "zou";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Zou.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "terrieri";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/Terrieri.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "babel-sans";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/BabelSans.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "babel-sans-oblique";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/BabelSans-Oblique.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "babel-sans-bold-oblique";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/BabelSans-BoldOblique.ttf") format("truetype")
+      }
+      @font-face{
+        font-family: "babel-sans-bold";
+        src: url("https://file.garden/Z79xk6Elunno9B45/fonts/BabelSans-Bold.ttf") format("truetype")
+      }
+    

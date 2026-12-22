@@ -49,5 +49,15 @@ Plans:
 - [x] 01-04-PLAN.md - Responsive móvil/tablet (responsive.css: breakpoint ≤768px + stickers ≤480px + note-grid 2 col ≥768px; canvas touch-action INTOCABLE)
 - [x] 01-05-PLAN.md - UI/UX polish transversal (uiux.css: focus-visible + hovers transform/opacity + reduced-motion) + verificación final 48·0·0 ×2 + checkpoint
 
+### Phase 2: Rejigue P5 + ventanas XP + player flotante (idea v3)
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 1
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 2 to break down)
+
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*

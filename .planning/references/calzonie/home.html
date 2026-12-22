@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALZONE | home</title>
+    <link rel="icon" type="image/GIF" href="https://file.garden/Z79xk6Elunno9B45/favicons/skullfavi2.gif">
+    <link rel="stylesheet" href="https://unpkg.com/98.css">
+    <link rel="stylesheet" href="https://calzonie.neocities.org/fonts.css">
+    
+    <style>
+    body{
+      background-image: url("https://file.garden/Z79xk6Elunno9B45/v5/home2/bgv2.png");
+      background-repeat: no-repeat;
+      background-position: left top;
+      background-attachment: fixed;
+      background-size: cover;
+    }
+    html { scrollbar-width: none; } /* Firefox */
+    body { -ms-overflow-style: none; } /* IE and Edge */
+    body::-webkit-scrollbar, body::-webkit-scrollbar-button { display: none; } /* Chrome */
+       
+      hr{
+        display:block;
+        border:0px;
+        height:9px;
+        width: 350px;
+        background-image:url('https://file.garden/Z79xk6Elunno9B45/dividers/wiggly.gif');
+      }
+      
+      .new-butt::after{
+      content: url("https://file.garden/Z79xk6Elunno9B45/favicons/new.gif");
+      position: relative;
+      top: -10px;
+      right: -15px;
+      background-color: yellow;
+      border-radius: 10px;
+      animation: jerky 0.5s infinite;
+    }
+      #skeleton{
+        position: absolute;
+        top: 0px;
+        left: 15px;
+        width: 200px;
+        
+      }
+      #circles{
+        width: 250px;
+        position: absolute;
+        top: 350px;
+        left: 40px;
+        rotate: -45deg;
+      }
+      #musicflourish{
+        width:500px;
+        position: absolute;
+        top: -25px;
+        left: 600px;
+      }
+      #sonoheader{
+        width: 450px;
+        position: absolute;
+        top: 75px;
+        left: 640px;
+      }
+      
+      #dawg{
+        width: 135px;
+        -webkit-transform: scaleX(-1);
+        transform: scaleX(-1);
+      }
+      .marquee {
+        z-index: 100;
+        position: absolute;
+        top: 225px;
+        left: 425px;
+        height: 100px;
+        width: 700px;
+      }
+      #gbook{
+        text-shadow: -3px -3px 0 black, 3px -3px 0 black, -3px 3px 0 black, 3px 3px 0 black;
+        font-family: impacted;
+        color: white;
+        font-size: 35px;
+        position: relative;
+        top: -45px;
+      }
+      
+      #bodytea{
+        background-color: white;
+        border: 2px solid #003399;
+        height: 840px;
+        width: 700px;
+       position: absolute;
+        left: 425px;
+        top: 200px;
+        display: grid;
+        align-content: start;
+        grid-template-areas: 
+        'header-1 header-1'
+        'header-2 header-2'
+        'profile network'
+        'contact news'
+        'sotw blurb'
+        'amp amp';
+        gap: 0px;
+      }
+      #header-1{
+        background-color: #003399;
+        height: 90px;
+        padding: 5px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        grid-area: header-1;
+      }
+      .header-1-links>a{
+        color: inherit;
+        text-decoration: none;
+        margin-left: 5px;
+        margin-right: 5px;
+      }
+      .header-1-links>a:hover{
+        text-decoration: underline;
+      }
+      #header-2{
+        background-color: #6699cc;
+        height: 35px;
+        color: #042e82;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        grid-area: header-2;
+      }
+      #header-2>a{
+        color: white;
+        text-decoration: none;
+        margin-left: 5px;
+        margin-right: 5px;
+      }
+      #header-2>a:hover{
+        text-decoration: underline;
+        color: #003399;
+      }
+      #profile{
+        display: flex;
+        width: 315px;
+        /*border: 1px solid red;*/
+        grid-area: profile;
+      }
+     #profile-1>h4{
+        margin-left: 25px;
+        margin-top: 15px;
+        margin-bottom: -15px;
+      }
+      #pfp{
+        width: 150px;
+        margin-left: 25px;
+        margin-top: 20px;
+      }
+      #profile-2{
+        margin-top: 20px;
+        margin-left: 25px;
+        line-height: 17px;
+      }
+      #network{
+        border: 2px solid black;
+        width: 350px;
+        height: 75px;
+        margin-top: 15px;
+        margin-right: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;    
+        grid-area: network;
+      }
+      #contact{
+        width: 275px;
+        margin-left: 25px;
+        margin-top: 10px;
+        border: 2px solid #6699cc;
+        grid-area: contact;
+        padding: 6px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        height: 150px;
+        background-image: linear-gradient(to right, #de2100, #940000);
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+      }
+      #contact::-webkit-scrollbar, #contact::-webkit-scrollbar-button { display: none; } /* Chrome */
+      #contact-title{
+        background: linear-gradient(to bottom, red, black);
+        -webkit-background-clip: text;
+        font-size: 1.75em;
+      }
+      #contact-grid{
+        background-color: white;
+        row-gap: 4px;
+        column-gap: 2px;
+        display: grid;
+        grid-template-areas: 
+        'email phone'
+        'post stars'
+        'sand shout';
+      }
+      #contact-grid>div{
+        background-color: #D2E2F1;
+        color: black;
+        border: 1px solid black;
+        font-size: .85em;
+      }
+      #email{grid-area: email; width: 150px;}
+      #phone{grid-area: phone; width: 120px; margin-left: -74px;}
+      #post{grid-area: post; width: 135px;}
+      #stars{grid-area: stars; width: 135px; height: 85px; margin-left: -89px;}
+      #sand{grid-area: sand; height: 50px; width: 225px;}
+      #shout{grid-area: shout; width: 45px;}
+      
+      #news{
+        /*border: 1px solid red;*/
+        grid-area: news;
+        width: 365px;
+        height: 175px;
+        margin-top: -100px;
+      }
+      #news-header>a{
+        color:#003399;
+        text-decoration: none;
+      }
+      #news-header>a:hover{
+        color: red;
+        text-decoration: underline;
+      }
+      #news-frame{
+        border: none;
+        width: 100%;
+        height: 140px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+       }
+       #news-frame::-webkit-scrollbar, #news-frame::-webkit-scrollbar-button { display: none; }
+     
+      #sotw{
+        grid-area: sotw;
+        border: 2px solid red;
+        margin-top: 15px;
+        margin-left: 25px;
+        width: 285px;
+        height: 175px;
+      }
+      #sotw-flex2{
+        margin-left: 50px;
+        width: 100px; 
+        padding-top: 15px; 
+        height: 100px
+      }
+      #blurb{
+        margin-top: -90px;
+        grid-area: blurb;
+      }
+      #blurbb{
+        width: 360px;
+        height: 150px;
+      }
+      #blurbb>h4{
+        background-color: #ffcc99;
+        color: #ff6804;
+        font-size: 1em;
+        margin-top: 0px;
+        font-weight: bold;
+      }
+      #blurbb>p{
+        margin-left: 10px;
+        margin-top: -10px;
+      }
+      #whatsup{
+        border: 1px solid blue;
+        width: 360px;
+        height: 250px;
+        background-color: #235afc;
+      }
+      #whatsup>h4{
+        font-family:drawrite;
+        font-size: 3em;
+        position: relative;
+        top: -50px;
+        color: white;
+      }
+      #whatsup-frame{
+        border: 4px solid;
+        border-image-slice: 1;
+        border-image-source: linear-gradient(to bottom right, #b827fc 0%, #2c90fc 25%, #b8fd33 50%, #fec837 75%, #fd1892 100%);
+        width: 350px;
+        height: 200px;
+        position: relative;
+        top: -95px;
+        background-image: url('https://file.garden/Z79xk6Elunno9B45/v5/home2/corkboard.jpg');
+      }
+      /*spinning vinyl music player from scripted.neocities.org !!!*/
+      lol {}
+      lol,
+      .img2 {
+        cursor: pointer;
+        position: relative;
+        left: 25px;
+        width: 125px;
+        height: 125px;
+        background-color: black;
+        color: black;
+        z-index: 999;
+        transition: .2s;
+      }
+      .img2:hover ~ .img1{
+        left: 75px;
+      }
+      .img2:hover{
+        left: 0px;
+        rotate: -4deg
+      }
+      .img1 {
+        transition: .2s;
+        position: absolute;
+        width:auto;
+        height:115px;
+        left: 60px;
+        z-index: 800;
+        -webkit-animation: spin 2s linear infinite;
+        -webkit-animation: spin 4s linear infinite;
+        -moz-animation: spin 4s linear infinite;
+        animation: spin 4s linear infinite;
+      }
+     
+      @-moz-keyframes spin {
+        100% {
+          -moz-transform: rotate(360deg);
+        }
+      }
+      @-webkit-keyframes spin {
+        100% {
+          -webkit-transform: rotate(360deg);
+        }
+      }
+      @keyframes spin {
+        100% {
+          -webkit-transform: rotate(360deg);
+          transform: rotate(360deg);
+        }
+      }
+      .img1:hover {
+        /* this makes the cd stop spinning when hovering! */
+        -webkit-animation: pop 0.3s ease;
+      }
+      #title{
+        position: absolute;
+        top: 90px;
+        left: 305px;
+        rotate: -3deg;
+        font-family: terrieri;
+        font-size: 3em;
+        background-size: 300vw 300vw;
+        text-align: -webkit-center;
+        background: repeating-linear-gradient(-45deg, red 0%, yellow 7.14%, #0f0 14.28%, #0ff 21.42%, cyan 28.56%, blue 35.7%, magenta 42.84%, red 50%);
+        -webkit-animation: 'slide' 25s infinite linear forwards;
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
+      }
+       @keyframes slide {
+    0% {
+    background-position-x: 0%;
+    }
+    100% {
+    background-position-x: 300vw;
+    }
+    }
+     #sub-title{
+        position: absolute;
+        top: 75px;
+        left: 315px;
+        font-family: tulikuume;
+        font-size: 1.5em;
+        color: white;
+        background-color: black;
+      }
+    #amp{
+      grid-area: amp;
+      width: 280px;
+      position: relative;
+      left: 27px;
+      top: -100px;
+      border: 3px solid red;
+    }
+    #green{
+      background-color: #62fc03;
+      width: 300px;
+      height: 100px;
+      position: absolute;
+      top: 175px;
+      left: 200px;
+      z-index: -99;
+      display: flex;
+      flex-direction: column;
+      justify-content: center !important; 
+    }
+    #status-window{
+      position: absolute;
+      top: 300px;
+      left: 175px;
+    }
+    #status-window-body{
+      font-size: 1.25em;
+    }
+    #chat{
+      position: absolute;
+      top: 555px;
+      left: 100px;
+    }
+    #fish-charm{
+      height: 315px;
+      position: absolute;
+      top: 580px;
+      left: 325px;
+    }
+    #krabz{
+      position: absolute;
+      top: 140px;
+      left: 1150px;
+    }
+    #ad{
+      position: absolute;
+      top: 940px;
+      left: 1150px;
+    }
+    #tube{
+      z-index: 100;
+      position: absolute;
+      top: 960px;
+      left: 185px;
+    }
+    #doggie{
+      position: absolute;
+      width: 100px;
+      top: 200px;
+      left: 275px;
+    }
+    #nav{
+      background: rgba(255, 255, 255, 0.47);
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(4.5px);
+      -webkit-backdrop-filter: blur(4.5px);
+      border: 1px solid rgba(255, 255, 255, 1);
+      width: 200px;
+      height: 460px;
+      position: absolute;
+      top: 410px;
+      left: 1150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    #nav>a{
+      text-decoration: none;
+    }
+    .nav-butt{
+      margin-top: 15px;
+      width: 150px;
+      height: 40px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 
+      inset 0 -28px 20px rgb(255 43 159/ 90%),
+      3px 3px 10px #1c000f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: vcr;
+      font-size: 1.25em;
+      color: black;
+      text-shadow: 2px 2px 5px rgb(0 0 0/50%);
+      text-decoration: none;
+      transition: 0.4s ease;
+    }
+    .nav-butt:hover{
+      box-shadow:
+      inset 0 -28px 20px rgb(180 235 52/ 90%),
+      5px 5px 5px black inset;
+    }
+    .nav-butt>img{
+      width: 25px;
+      margin-right: 10px;
+    }
+    #nav-flourish{
+      width: 350px;
+      position: absolute;
+      top: 610px;
+      left: 1075px;
+      -webkit-transform: scaleX(-1);
+      transform: scaleX(-1);
+      z-index: -100;
+    }
+    @keyframes jerky {
+      0% {
+        transform: rotate(5deg);
+      }
+
+      50% {
+        transform: rotate(5deg);
+      }
+
+      51% {
+        transform: rotate(-5deg);
+      }
+
+      100% {
+        transform: rotate(-5deg);
+      }
+    }
+    #clippy{
+      position: absolute;
+      top: 1000px;
+      left: 435px;
+    }
+    #clippy img{
+      width: 300px;
+    }
+    #clippy p{
+      
+      width: 150px;
+      position: relative;
+      top: -190px;
+      left: 130px;
+    }
+    #clippy>p>a{
+      color: black;
+      border: 1px solid grey;
+      border-radius: 4px;
+      padding: 3px;
+      position: relative;
+      top: 3px;
+      left: 55px;
+      text-decoration: none;
+    }
+    #buttons{
+      width: 365px;
+      height: 100px;
+      position: absolute;
+      top: 1065px;
+      left: 750px;
+    }
+    /*#buttons marquee{
+      margin-bottom: 25px;
+    }*/
+    
+    #epic{
+      width: 125px;
+      position: absolute;
+      top: 885px;
+      left: 55px;
+      animation-name: spin;
+      animation-duration: 4000ms;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear; 
+    }
+    #epic-txt{
+      font-family: impacted;
+      position: absolute;
+      top: 865px;
+      left: 215px;
+      text-shadow: -3px -3px 0 black, 3px -3px 0 black, -3px 3px 0 black, 3px 3px 0 black;
+      color: white;
+      font-size: 30px;
+    }
+   
+    @keyframes spin {
+          from {
+              transform:rotate(0deg);
+          }
+          to {
+              transform:rotate(360deg);
+          }
+    
+    </style>
+  </head>
+  
+  <body>
+    <script src="/isthisthingon/clickfx.js"></script>
+    <!--<div id="">
+          <div class="window" style="width: px">
+            <div class="title-bar">
+              <div class="title-bar-text"></div>
+              <div class="title-bar-controls">
+                <button aria-label="Minimize"></button>
+                <button aria-label="Maximize"></button>
+                <button aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="window-body">
+                
+            </div>
+          </div> 
+        </div>-->
+       
+    <div id="titleshit">
+      <p id="sub-title">welcome 2 the</p>
+      <h1 id="title">calzone!!!</h1>      
+    </div>
+    
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/skeleton.gif" id="skeleton">
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/circlesnshit.png" id="circles">
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/musicflourish.png" id="musicflourish">
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/holyshit.png" id="sonoheader">
+      
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/epic-PRIDE.png" id="epic">
+      <h2 id="epic-txt"><center>HAPPY <br>HOLIDAYS!!!</center></h2>
+    
+   <marquee class="marquee" direction="left" scrollamount="10">
+        <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/doggiex2.gif" id="dawg">
+        <a href="https://calzonie.atabook.org/" id="gbook">SIGN MY GUESTBOOK NEEOOWWWW!!!</a>
+    </marquee>
+    
+    <div id="bodytea">
+      <div id="header-1">
+        <div class="header-1-links"><a>calzonie dot neocities dot org</a><b>|</b> <a href="https://neocities.org/site/calzonie">site profile</a></div>
+        <div class="header-1-links"><a href="">sitemap</a> | <a href="">sign up</a></div>
+      </div>
+      <div id="header-2">
+        <a href="">Home</a>|<a href="">Browse</a>|<a href="">Search</a>|<a href="">Invite</a>|<a href="">Film</a>|<a href="">Mail</a>|<a href="">Blog</a>|<a href="">Favorites</a>|<a href="">Forum</a>|<a href="">Groups</a>|<a href="">Events</a>|<a href="">Videos</a>|<a href="">Music</a>|<a href="">Classifieds</a>
+      </div>
+      
+      <div id="profile">
+          <div id="profile-1">
+                <h4>calzonie</h4>
+                <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/charlie.png" id="pfp"></div>
+              <div id="profile-2">
+                  <p><b>"bleghh :P"</b></p>
+                  <p>Male<br>15 years old<br>Bumfuck Nowhere,<br>MIDWEST<br>United States</p>
+                  <p>Last Login:<br><script>document.write(document.lastModified);</script></p>
+              </div>
+      </div> <!--end of profile-->
+      
+      <div id="network">
+          <center><b style="font-size: 1.25em">Caleb is in your VERY extended network</b></center>
+      </div><!--end of network-->
+      
+      <div id="contact">
+        <div style="background-color: white;">
+          <center><b id="contact-title">how to contact me</b></center>
+          <div id="contact-grid">
+            <div id="email"><b>EMAIL:</b><br>You can email me. This is like letters but you can't touch them, unless your device has a touchscreen. I will not reply.</div>
+            <div id="phone"><b>PHONE:</b><br>I do not have a phone. I send my site updates to neocities and they post them for me. Do not attempt to phone me.</div>
+            <div id="post"><b>POST:</b><br>If you wish to send me a letter, simply leave it beneath a rock in the woods and I will find it. This is more of a threat than a promise.</div>
+            <div id="stars"><b>STARS:</b><br>Speak your troubles unto the night, and the moon and stars shall pass on your messages to me. Charges may apply.</div>
+            <div id="sand"><b>SAND:</b><br>Spell out your message in the sand, and when the sea washes over it, the words will travel upon the waves to wherever I am.</div>
+            <div id="shout"><b>SHOUT:</b><br>Really loud</div>
+          </div>
+        </div>
+        <br>
+        <center><i style="color:white">...djkranjis@gmail.com is my only means of contact shhh...</i></center>
+      </div><!--end of contact-->
+      
+      <div id="news">
+        <div id="news-header"><b>Caleb's Latest Site Updates</b> 
+        <a href="https://neocities.org/site/calzonie">[<b>Subscribe to this Feed</b>]</a></div><br>
+        <iframe src="/updates" id="news-frame"></iframe>
+      </div><!--end of news-->
+      
+      <div id="sotw">
+         <iframe src="/music/sotw/frame" style="border:none; height: 175px; width: 295px; overflow: hidden"></iframe>
+      </div><!--end of sotw-->
+      
+      <div id="blurb">
+            <div id="blurbb"><!--blurbb-->
+              <h4>Cal's Blurbs</h4>
+              <p><span style="color: #ff6804; font-weight: bold">About The Calzone</span><br>Hello!!! Welcome to my evil lair... I love an ongoing project, thus I gave gruesome birth to this shithole. Every week or so I tilt my head to the side and let the sentient goop plop out of my ears and into a bucket and I upload it directly to my puter don't ask how. It's my beating heart on a platter, my brainwaves in real time, and the blood in my veins poured into a glass for your enjoyment. Careful where you step please! :)</p>
+              <!--<p><span style="color: #ff6804; font-weight: bold">something else idk</span><br>lalala</p>-->
+            </div><!--end of blurbb-->
+            
+            <div id="whatsup"><!--whatsuppp-->
+              <h4><img src="https://file.garden/Z79xk6Elunno9B45/favicons/huhfavi.gif" style="margin-right: 10px; margin-left: 10px;">What's up?</h4>
+              <iframe id="whatsup-frame" src="/isthisthingon/whatsup"></iframe>
+            </div><!--end of whatsuppp-->
+            
+      </div><!--end of blurb-->
+      
+      <img id="amp" src="https://file.garden/Z79xk6Elunno9B45/v5/home2/musicthingidk.gif">
+      
+    </div> <!--end of body tea-->
+    
+    <div id="green">
+      <center><marquee behavior="scroll" direction="left" style="border: 2px dashed red; width: 275px">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/buycds.PNG">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/robloxstamp.WEBP">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/uranus.PNG">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/barbedwire.jpg">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/jonarbucklebus.png">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/iloverain.webp">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/greendaystamp.png">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/shark.webp">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/tetris.webp">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/balloons.webp">
+        <img src="https://file.garden/Z79xk6Elunno9B45/stamps/stampeater.webp">
+      </marquee>
+      <img src="https://file.garden/Z79xk6Elunno9B45/dividers/flames.WEBP" style="width: 90%;"></center>
+    </div>
+
+    
+    <div class="window" id="status-window">
+        <div class="title-bar">
+          <div class="title-bar-text">my brainwaves in real time</div>
+          <div class="title-bar-controls">
+            <button aria-label="Minimize"></button>
+            <button aria-label="Maximize"></button>
+            <button aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="window-body" id="status-window-body" style="width: 200px; height: 250px;">
+          
+          <div style="display: flex;align-items: center;">
+            I'm feeling:
+            <div class="sunken-panel" style="padding: 5px; width: 140px"><a href="https://www.imood.com/users/calzonie"><img src="https://moods.imood.com/display/uname-calzonie/trans-1/imood.gif" alt="The current mood of calzonie at www.imood.com" border="0"></a></div>
+          </div>
+            
+            
+            <p>Current status:</p>
+            <div class="sunken-panel" style="padding: 5px;"><iframe src="https://petrapixel.neocities.org/widgets/statuscafe?center=0&font=Verdana&fontSize=14px&color=000357&linkColor=000357&username=calzonie&hideUsername=0" frameborder="0" height="160px" width="175px"></iframe></iframe></div>
+        </div>
+      </div>
+      
+      <div id="chat">
+          <div class="window" style="width: 225px">
+            <div class="title-bar">
+              <div class="title-bar-text">Chat</div>
+              <div class="title-bar-controls">
+                <button aria-label="Minimize"></button>
+                <button aria-label="Maximize"></button>
+                <button aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="window-body">
+                <div><iframe id="chatbox" src="https://www3.cbox.ws/box/?boxid=3544692&boxtag=N4wzA6" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto" style="width: 210px; height: 280px;"></iframe></div>
+            </div>
+          </div> 
+        </div>
+      
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/fish-charm.gif" id="fish-charm">
+      
+      <div id="krabz">
+          <div class="window" style="width: auto">
+            <div class="title-bar">
+              <div class="title-bar-text">don't forget</div>
+              <div class="title-bar-controls">
+                <button aria-label="Minimize"></button>
+                <button aria-label="Maximize"></button>
+                <button aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="window-body">
+                  <script type="text/javascript"><!--
+                  var imlocation = "../../images/";
+                   function ImageArray (n) {
+                     this.length = n;
+                     for (var i =1; i <= n; i++) {
+                       this[i] = ' '
+                     }
+                   }
+                  image = new ImageArray(7);
+                  image[0] = 'sparkle-sunday.jpg';
+                  image[1] = 'sparkle-monday.jpg';
+                  image[2] = 'sparkle-tuesday.jpg';
+                  image[3] = 'sparkle-wednesday.jpg';
+                  image[4] = 'sparkle-thursday.jpg';
+                  image[5] = 'sparkle-friday.jpg';
+                  image[6] = 'sparkle-saturday.jpg';
+                  var currentdate = new Date();
+                  var imagenumber = currentdate.getDay();
+                  document.write('<img src="' + imlocation + image[imagenumber] + '">');
+                //--></script>
+            </div>
+          </div> 
+        </div>
+        
+        <div id="nav">
+          <a href="https://calzonie.neocities.org/abtme"><div class="nav-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/snail2.gif">About Me</div></a>
+          <a href="https://calzonie.neocities.org/blog"><div class="nav-butt new-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/blawgfavi.gif">Blog</div></a>
+          <a href="/art/index"><div class="nav-butt new-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/artfavi.gif">Art</div></a>
+          <a href="/not_found"><div class="nav-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/camerafavi.gif">Gallery</div></a>
+          <a href="/music/index"><div class="nav-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/ipodfavi.gif">Music</div></a>
+          <a href="https://calzonie.neocities.org/shrines/"><div class="nav-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/luckyfavi.gif">Shrines</div></a>
+          <a href="/not_found"><div class="nav-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/ufofavi.gif">Links</div></a>
+          <a href="/not_found"><div class="nav-butt"><img src="https://file.garden/Z79xk6Elunno9B45/favicons/note-favi.gif">Sitemap</div></a>
+        </div>
+      
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/flourish-corner.png" id="nav-flourish">
+      <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/doggie" id="doggie">
+      
+      <div id="ad">
+          <div class="window" style="width: 220px">
+            <div class="title-bar">
+              <div class="title-bar-text">FREE virus installation!</div>
+              <div class="title-bar-controls">
+                <button aria-label="Minimize"></button>
+                <button aria-label="Maximize"></button>
+                <button aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="window-body">
+                <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/ads/heading-out.gif" style="width: 200px">
+            </div>
+          </div> 
+        </div>
+        
+        
+        <div id="tube">
+          <div class="window" style="width: 243px">
+            <div class="title-bar">
+              <div class="title-bar-text">wats on tha tube?!?!?</div>
+              <div class="title-bar-controls">
+                <button aria-label="Minimize"></button>
+                <button aria-label="Maximize"></button>
+                <button aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="window-body">
+                <iframe width="225px" src="https://www.youtube-nocookie.com/embed/IRHMWnVG3uI?si=OrMI_kQT5Jp7pyxy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p>check out my <a>links page</a> for other youtube recs!!!</p>
+            </div>
+          </div> 
+        </div>
+        
+        <div id="clippy">
+          <img src="https://file.garden/Z79xk6Elunno9B45/v5/home2/clippy.png">
+          <p>it's dangerous to go alone... take my <b>awesome sotw ipod</b> with you while you browse!!!<br><a href="/music/sotw/ipod" target="_blank">Sure!</a></p>
+        </div>
+        
+        <div id="buttons">
+          <marquee direction="right">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/neo.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/nyancat.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/murderscene.webp">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/straight2hell.webp">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/no-ai.webp">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/worldsbest.jpg">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/piss.webp">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/internet-archive.webp">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/br.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/proa03.png">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/yeehawNOW.jpg">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/no.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/tf.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/rainbow_bev.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/killmenow.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/web3.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/myspace.gif">
+          </marquee>
+          <img src="https://file.garden/Z79xk6Elunno9B45/dividers/greenstars.WEBP" width="365px">
+          <marquee direction="left">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/wikipedia.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/m-lol.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/learn_html.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/ngs_88x31_logo.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/nft.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/ilovehorror.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/fckfb.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/omfg.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/acab.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/onionlink1098.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/webpassion.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/b4j.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/robocats.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/weezer4.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/hasmile.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/h-free-anim.gif">
+            <img src="https://file.garden/Z79xk6Elunno9B45/88x31%20buttons/konko.gif">
+          </marquee>
+        </div>
+          
+  
+  </body>
+</html>
