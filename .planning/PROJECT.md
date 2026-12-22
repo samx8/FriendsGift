@@ -19,15 +19,15 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 - ✓ Playlist default como constante editable + selector con normalizacion/persistencia/fallback — Phase 1
 - ✓ Vistas placeholder navegables para el test de humo — Phase 1
 - ✓ Suite de validacion Nyquist (validate.mjs, 13 checks) + build singlefile verificado — Phase 1
-- ✓ Sliders navegables: carrusel APG de 5 vistas (3 texto con fuentes GD/P5, carrusel fotos lazy, slide Spotify que revela el player), botones punk + dots + teclado + swipe + glitch steps() — Phase 2
+- ✓ Sliders navegables: carrusel APG de 6 vistas (3 texto con fuentes GD/P5, carrusel fotos lazy, slide Spotify que revela el player, vista TABLEROS con tabs), botones punk + dots + teclado + swipe + glitch steps() — Phase 2
 - ✓ Navegacion accesible W3C APG (aria-live, dots aria-disabled, guard de foco isTypingTarget) — Phase 2
+- ✓ Tablero de grafiti: trazos vectoriales normalizados, brush/spray/eraser, undo LIFO mixto, overlay punk, export PNG con fondo, persistencia con coerción corrupto — Phase 3
+- ✓ Tablero de notas: draft debounced 500ms, 8 slots con fecha, export imagen con fuente zine — Phase 3
 
 ### Active
 
 <!-- Current scope. Building toward these. -->
 
-- [ ] Tablero de grafiti: dibujar con el mouse con efecto graffiti, colores, undo, export PNG, persistencia — Phase 3
-- [ ] Tablero de notas: texto libre, auto-guardado, lista, export imagen — Phase 3
 - [ ] Stickers/collage zine + verificacion del flujo real de entrega + README del regalo — Phase 4
 
 ### Out of Scope
@@ -65,4 +65,4 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 | Reproductor de musica fuera del ciclo de vida de los sliders | La musica debe seguir sonando al cambiar de slider | — Pending |
 
 ---
-*Last updated: 2026-12-21 after Phase 2*
+*Last updated: 2026-12-22 after Phase 3*
