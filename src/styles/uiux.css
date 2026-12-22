@@ -1,0 +1,47 @@
+/* uiux.css — V2-UIUX: bordes, hovers, focus y micro-detalles en TODOS los componentes.
+   ÚLTIMA capa de la cascada (importada después de responsive.css en main.js).
+   Disciplina: cero hex (todo var(--punk-*) / var(--font-*) — tokens.css única fuente de verdad),
+   micro-interacciones SOLO transform/opacity, opt-out prefers-reduced-motion.
+   NO re-declara foco/hover que ya existen (dots, board-tabs, board-toolbar, swatches, note-del). */
+
+/* ── :focus-visible punk (teclado) — los componentes SIN foco hoy (inventario research V2-UIUX) ── */
+#view-nav > button:focus-visible { outline: 2px solid var(--punk-red); outline-offset: 3px; }
+#playlist-form input:focus-visible,
+#playlist-form button:focus-visible,
+#playlist-reset:focus-visible { outline: 2px dashed var(--punk-red); outline-offset: 2px; }
+.player-toggle:focus-visible { outline: 2px solid var(--punk-red); outline-offset: 2px; }
+.player-btn:focus-visible { outline: 2px solid var(--punk-red); outline-offset: 2px; }
+#clear-yes:focus-visible,
+#clear-no:focus-visible { outline: 2px solid var(--punk-red); outline-offset: 2px; }
+
+/* ── Hover/micro-interacciones (SOLO transform/opacity — los hovers de color ya existen) ── */
+#view-nav > button { transition: transform .15s ease; }
+#playlist-form button { transition: transform .15s ease, opacity .15s ease; }
+#playlist-form button:hover { transform: scale(1.04); }
+#playlist-form button:active { transform: scale(.95); }
+.photo-card { transition: transform .18s ease, opacity .18s ease; }
+.photo-card:hover { transform: translateY(-3px); }
+.note-card { transition: transform .18s ease, opacity .18s ease; }
+.note-card:hover { transform: scale(1.02); }   /* las pares pierden su rotate(1deg) durante el hover: snap de 1° imperceptible */
+.player-toggle { transition: opacity .2s ease; }
+.player-toggle:hover { opacity: 1; }
+.clear-actions button { transition: transform .15s ease; }
+.clear-actions button:hover { transform: scale(1.05); }
+
+/* ── Micro-detalles de bordes punk ── */
+.photo-card { border: 2px solid var(--punk-gray); }
+.photo-card:hover { border-color: var(--punk-red); }
+#note-input:focus { border-color: var(--punk-red); }
+
+/* ── Micro-detalle del gate (pantalla completa: no es focusable — su click ES el gesto) ── */
+#welcome-gate h1 { transition: transform .2s ease; }
+#welcome-gate:hover h1 { transform: scale(1.03) rotate(-1deg); }
+
+/* ── Opt-out reduced-motion (obligatorio: hay transitions acá arriba) ── */
+@media (prefers-reduced-motion: reduce) {
+  #view-nav > button, #playlist-form button, .photo-card, .note-card,
+  .player-toggle, .clear-actions button, #welcome-gate h1 { transition: none; }
+  #view-nav > button:hover, #playlist-form button:hover, #playlist-form button:active,
+  .photo-card:hover, .note-card:hover, .clear-actions button:hover,
+  #welcome-gate:hover h1 { transform: none; }
+}
