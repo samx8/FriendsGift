@@ -18,3 +18,15 @@
   .player-btn { min-height: 44px; min-width: 44px; }
   .player-toggle { min-width: 44px; }
 }
+
+/* ── Chico (≤480px): stickers de esquina no pisan el contenido ── */
+@media (max-width: 480px) {
+  .sticker { font-size: 10px; }
+  .st-pos-bl, .st-pos-br { bottom: 60px; }
+  #note-list { gap: 8px; }
+}
+
+/* ── Grilla de notas: 2 columnas cuando hay ancho para dos ── */
+@media (min-width: 768px) {
+  #note-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
