@@ -5,6 +5,7 @@
   "main": "vite.config.js",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/sync-tracks.mjs",
     "build": "vite build",
     "validate": "vite build && node scripts/validate.mjs"
   },
