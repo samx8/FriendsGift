@@ -51,7 +51,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **EST-01**: Paleta rojo/negro/gris aplicada via variables CSS en todo el sitio
 - [x] **EST-02**: Fondos con textura de papel/carton/ruido liviana (CSS layers + blend modes, sin assets pesados)
-- [ ] **EST-03**: Stickers/collage decorativos con rotaciones y "tape" en esquinas (estilo zine)
+- [x] **EST-03**: Stickers/collage decorativos con rotaciones y "tape" en esquinas (estilo zine)
 - [x] **EST-04**: Tipografia display estilo Green Day (hand-drawn: `Permanent Marker` / `Sedgwick Ave Display` de Google Fonts)
 - [x] **EST-05**: Tipografia display estilo Persona 5 (jagged/agresiva: `Rubik Glitch` / `Rubik Distressed` / `Nosifer` de Google Fonts)
 - [x] **EST-06**: Tipografia de cuerpo legible para contenido (`Special Elite` typewriter zine)
@@ -127,7 +127,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NOTE-02 | Phase 3 | Complete |
 | NOTE-03 | Phase 3 | Complete |
 | NOTE-04 | Phase 3 | Complete |
-| EST-03 | Phase 4 | Pending |
+| EST-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 34 total *(conteo corregido: decia 33, hay 34 IDs — 7 NAV + 7 MUS + 10 GRAF + 4 NOTE + 6 EST)*
@@ -136,4 +136,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-12-21*
-*Last updated: 2026-12-21 — Phase 1 completa: MUS-01..07 + EST-01/02/04/05/06 Complete (MUS-01 via checkpoint 01-04 auto-aprobado; verificación visual pendiente en dispositivo según 01-04-UAT.md)*
+*Last updated: 2026-12-22 — Phase 4 completa: EST-03 Complete (34/34 v1 — milestone cerrado en lo automatizable; sensorial en 04-03-UAT.md)*
