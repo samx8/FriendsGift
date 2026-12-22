@@ -11,6 +11,7 @@ import './styles/player.css';
 import './styles/shell.css';
 import './styles/slides.css';  // sliders punk: glitch/tipografía por-slide/dots/carrusel (NAV-01..07)
 import './styles/boards.css';  // tableros punk: canvas touch-action/toolbar/notas/overlay (GRAF/NOTE)
+import './styles/stickers.css';  // EST-03: stickers/collage zine (última capa de cascada)
 
 // ── Boot (todo síncrono, en este orden) ──
 // 1) storage → estado de playlists saneado (fallback a default si hay basura)

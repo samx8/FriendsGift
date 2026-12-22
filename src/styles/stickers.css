@@ -1,0 +1,97 @@
+/* stickers.css — EST-03: stickers/collage zine (Phase 4).
+   100% CSS + SVG data-URI inline (guard est02: cero imágenes en src/; en data-URI,
+   %23 para cada numeral — hex jamás literal).
+   Disciplina en la clase base .sticker: pointer-events:none SIEMPRE (jamás robar
+   clicks/swipe/foco a botones, dots, canvas, textarea, form), SIN z-index (orden de
+   DOM; jamás pisar player 50 / nav 60 / overlay 90 / gate 100), rotación ESTÁTICA
+   (costo cero tras paint).
+   Colores/fuentes SOLO var(--punk-*)/var(--font-*) — cero hex.
+   Única animación: wobble SOLO-transform de 8s en 1 pieza, con opt-out reduced-motion.
+   Importado DESPUÉS de boards.css (cascada por orden, última capa del milestone). */
+
+/* ── Clase base: TODA la disciplina vive acá; las variantes solo decoran ── */
+.sticker {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-gd);
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--punk-white);
+  background: var(--punk-red);
+  padding: 6px 12px 5px;
+  transform: rotate(-6deg);
+}
+
+/* ── Posición: esquinas de la vista (.view ya es position:relative vía .noise).
+   Los "bottom" van a 70px para flotar sobre el nav fijo inferior (#view-nav, bottom 16px). ── */
+.st-pos-tl { top: 16px; left: 18px; }
+.st-pos-tr { top: 16px; right: 18px; }
+.st-pos-bl { bottom: 70px; left: 18px; }
+.st-pos-br { bottom: 70px; right: 18px; }
+
+/* ── Rotaciones estáticas (variantes; la base trae -6deg) — costo cero tras paint ── */
+.st-rot-l { transform: rotate(-8deg); }
+.st-rot-r { transform: rotate(5deg); }
+
+/* ── Tape en esquina: pseudo-elemento PROPIO del sticker (los de .view están OCUPADOS:
+   .noise::after = textura de textures.css, .view.enter-*::before = tachón glitch) ── */
+.st-tape::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  width: 46px;
+  height: 12px;
+  background: var(--punk-paper);
+  opacity: .75;
+  transform: rotate(-3deg);
+}
+
+/* ── Estrella zine: clip-path polygon ESTÁTICO (jamás animado — presupuesto perf) ── */
+.st-star {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: var(--punk-paper);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.st-star-red { background: var(--punk-red); }
+
+/* ── Pin de solapa: óvalo typewriter con borde punteado ── */
+.st-pin {
+  background: var(--punk-charcoal);
+  color: var(--punk-gray-light);
+  border: 2px dashed var(--punk-gray);
+  font-family: var(--font-body);
+  font-size: 12px;
+  transform: rotate(3deg);
+}
+
+/* ── Sticker-ilustración (rayo): SVG data-URI inline, mismo mecanismo que la textura
+   feTurbulence y punkFoto — offline-proof, cero assets. %23 para cada numeral del hex. ── */
+.st-ray {
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M58 6 L26 54 L46 54 L38 94 L76 40 L54 40 Z' fill='%23e01e1e' stroke='%23f2efe9' stroke-width='4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ── Gate: stickers alrededor del "TOCÁ PARA ABRIR" (primera impresión zine; el gate es
+   display:grid pero los hijos absolute salen del flujo — el h1/p quedan idénticos) ── */
+#welcome-gate .sticker { font-size: 18px; }
+.st-gate-l { top: 24%; left: 14%; }
+.st-gate-r { top: 22%; right: 16%; }
+
+/* ── Wobble OPCIONAL (solo el sticker del gate): SOLO transform, 8s (imperceptible
+   como carga), acorde a la rotación -8deg del portador (st-rot-l del keyframe) ── */
+@keyframes sticker-wobble {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50%      { transform: rotate(-6deg) translateY(-3px); }
+}
+.sticker.st-wobble { animation: sticker-wobble 8s ease-in-out infinite; }
+
+/* ── Accesibilidad de movimiento (política vigente en slides.css/boards.css) ── */
+@media (prefers-reduced-motion: reduce) {
+  .sticker.st-wobble { animation: none; }
+}
