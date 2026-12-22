@@ -12,6 +12,7 @@ import './styles/shell.css';
 import './styles/slides.css';  // sliders punk: glitch/tipografía por-slide/dots/carrusel (NAV-01..07)
 import './styles/boards.css';  // tableros punk: canvas touch-action/toolbar/notas/overlay (GRAF/NOTE)
 import './styles/stickers.css';  // EST-03: stickers/collage zine (última capa de cascada)
+import './player/swRegister.js';  // V2-PWA: registro SW con guard file:// (bajo file:// ni se intenta)
 
 // ── Boot (todo síncrono, en este orden) ──
 // 1) storage → estado de playlists saneado (fallback a default si hay basura)
