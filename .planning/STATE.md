@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-12-22T00:47:02.000Z"
-last_activity: "2026-12-22 — Plan 04-02 completado (Wave 1: EST-03 stickers zine en código — 13 stickers HTML + stickers.css verbatim + import cascada; est03:stickers ✅; suite 36 ok · 2 pendientes · 0 fallas)"
+status: completed
+stopped_at: Completed 04-03-PLAN.md
+last_updated: "2026-12-22T00:55:37.362Z"
+last_activity: "2026-12-22 — Plan 04-03 completado (cierre del milestone v1.0 en lo automatizable: public/LEEME.md viaja a dist/ en cada build; suite 38 ok · 0 pendientes · 0 fallas; EST-03 marked-complete → 34/34 requisitos v1; checkpoint UAT auto-aprobado con 14 pasos pending-human-device-test)"
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 13
-  completed_plans: 12
-  percent: 92
+  completed_plans: 13
+  percent: 100
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 4 Wave 1 COMPLETA (2/3 planes; suite 36 ok · 2 pendientes · 0 fallas) — EST-03 stickers zine entregado en código: 13 stickers aria-hidden (2 gate + 11 vistas) con clases .st-* propias + stickers.css verbatim del contrato (pointer-events:none/absolute/rotate estático/sin z-index/cero hex/wobble transform-only + reduced-motion) importado tras boards.css; est03:stickers ✅ (readme:gift y delivery:readme-dist siguen ⏭); sigue: 04-03 (Wave 2 LEEME + mark-complete EST-03 + checkpoint entrega) → suite 38·0·0 y cierre del milestone v1.0
+**Current focus:** MILESTONE v1.0 COMPLETO en lo automatizable (13/13 planes; suite 38 ok · 0 pendientes · 0 fallas): public/LEEME.md (README del regalo) viaja a dist/ en cada build (readme:gift ✅ + delivery:readme-dist ✅), EST-03 marked-complete con la suite en verde → 34/34 requisitos v1 Complete; checkpoint 04-03 auto-aprobado en auto mode con el flujo de entrega real (copiar dist/ → doble click → música/sliders/tableros/persistencia file://) registrado como 14 pasos pending-human-device-test en 04-03-UAT.md — sigue: /gsd-verify-work 4 + /gsd-complete-milestone (y el usuario recorre la UAT en su dispositivo)
 
 ## Current Position
 
-Phase: 4 of 4 (Pulido Punk + Entrega) — 2/3 planes ejecutados
-Plan: 2 of 3 in current phase (04-02 completo; sigue 04-03 — Wave 2 LEEME + checkpoint entrega)
-Status: Wave 1 cerrada con suite SIN ROJO (36 ok · 2 pendientes · 0 fallas): 13 stickers <span class="sticker st-*" aria-hidden="true"> en los 7 puntos de anclaje (gate + 6 vistas; TABLEROS solo esquina superior lejos del canvas) + stickers.css con la disciplina completa del check (pointer-events:none, position:absolute, rotate estático, tape en ::before propio, clip-path estático, SVG data-URI con %23, wobble SOLO-transform 8s en 1 pieza con opt-out reduced-motion, cero hex/cero z-index/cero transition:all) + import en cascada tras boards.css; orden HTML→CSS respetado (Task 1: 35·3·0 con el check aún ⏭ gated; Task 2: check corre completo → ✅); conteos exactos intactos (6 .view · 6 dots · 6 aria-slide · 6 photo-card · 8 note-card, diff solo adiciones +17); EST-03 SIN mark-complete hasta 04-03 (cierre de fase con LEEME + checkpoint UAT — instrucción del orquestador)
-Last activity: 2026-12-22 — Plan 04-02 completado (Wave 1: EST-03 stickers zine en código — 13 stickers HTML + stickers.css verbatim + import cascada; est03:stickers ✅; suite 36 ok · 2 pendientes · 0 fallas)
+Phase: 4 of 4 (Pulido Punk + Entrega) — 3/3 planes ejecutados
+Plan: 3 of 3 in current phase (04-03 completo — fase y milestone cerrados en lo automatizable; sigue /gsd-complete-milestone)
+Status: CIERRE DEL MILESTONE con suite COMPLETA (38 ok · 0 pendientes · 0 fallas, exit 0 — primera vez 38/38): public/LEEME.md verbatim del contrato (9 needles de readme:gift: doble click, previews, 30 seg, DEFAULT_PLAYLIST_URL línea 6, DEFAULT_PHOTOS línea 20, PEGÁ ACÁ ×3, npm install, npm run build, localStorage) + checklist de entrega con inventario DECIDIDO (playlist/fotos pendientes documentadas, lorem = decisión de diseño); Vite 8 copia public/ → dist/LEEME.md byte-idéntico (build fresco: index.html 40.31 kB + LEEME.md 2.67 kB, 13 stickers sobreviven el inline); EST-03 marked-complete con doble verificación de suite (npm run validate + node scripts/validate.mjs) → REQUIREMENTS.md 34/34 v1 Complete, 0 checkboxes abiertos; checkpoint UAT auto-aprobado (auto mode): lo dispositivo (look zine, doble click file://, persistencia bajo file:// — implementation-defined WHATWG, playback con sesión real del receptor, LEEME con ojos de receptor) queda en 04-03-UAT.md
+Last activity: 2026-12-22 — Plan 04-03 completado (cierre del milestone v1.0 en lo automatizable: public/LEEME.md viaja a dist/ en cada build; suite 38 ok · 0 pendientes · 0 fallas; EST-03 marked-complete → 34/34 requisitos v1; checkpoint UAT auto-aprobado con 14 pasos pending-human-device-test)
 
-Progress: [█████████░] 92%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
+- Total plans completed: 13
 - Average duration: 3 min
-- Total execution time: 33 min
+- Total execution time: 37 min
 
 **By Phase:**
 
@@ -46,10 +46,10 @@ Progress: [█████████░] 92%
 | Phase 01 | 4/4 | 14 min | 4 min |
 | Phase 02 | 3/3 | 7 min | 2 min |
 | Phase 03 | 3/3 | 7 min | 2 min |
-| Phase 04 | 2/3 | 5 min | 3 min |
+| Phase 04 | 3/3 | 9 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (2 min), 03-02 (2 min), 03-03 (3 min), 04-01 (2 min), 04-02 (3 min)
+- Last 5 plans: 03-02 (2 min), 03-03 (3 min), 04-01 (2 min), 04-02 (3 min), 04-03 (4 min)
 - Trend: —
 
 **Plan metrics:**
@@ -66,6 +66,7 @@ Progress: [█████████░] 92%
 | Phase 03 P03 | 3 min | 2 tasks | 4 files |
 | Phase 04 P01 | 2 min | 2 tasks | 1 file |
 | Phase 04 P02 | 3 min | 2 tasks | 3 files |
+| Phase 04 P03 | 4 min | 3 tasks | 3 files |
 
 *Updated after each plan completion*
 
@@ -114,6 +115,9 @@ Recent decisions affecting current work:
 - [Phase 04]: 04-02 ejecutado sin auto-fixes: 13 stickers HTML como spans aria-hidden con clases .st-* propias (diff solo adiciones +17, conteos exactos intactos) y stickers.css VERBATIM del plan (9 var(--punk-, 0 hex, 0 z-index, wobble transform-only) — est03:stickers ✅ al primer corrida tras Task 2 (36·2·0)
 - [Phase 04]: stickers.css = ultima capa de cascada (import DESPUES de boards.css en main.js); stickers 'bottom' a 70px flotan SOBRE #view-nav; TABLEROS solo esquina superior (zona del canvas intocable); la 1 ocurrencia textual de 'z-index' en el comentario de cabecera es del verbatim del plan — declaraciones z-index: = 0 (assert c del check en verde)
 - [Phase 04]: EST-03 sigue SIN mark-complete tras 04-02 (est03:stickers ya ✅): el requisito se cierra formalmente en 04-03 con LEEME + checkpoint UAT de entrega — instruccion explicita del orquestador (anti false-completion hasta el cierre de fase)
+- [Phase 04]: LEEME del regalo vive en public/ y VIAJA a dist/ en cada build (Vite copia public/ as-is; delivery:readme-dist audita dist fresco) — jamas escribir directo en dist/ (emptyOutDir lo borra)
+- [Phase 04]: EST-03 marked-complete SOLO con la suite 38/0/0 verificada dos veces (anti false-completion) — milestone v1.0 cerrado en lo automatizable: 34/34 requisitos v1 Complete; sensorial queda en 04-03-UAT.md (14 pasos pending-human-device-test)
+- [Phase 04]: Checkpoint 04-03 auto-aprobado en auto mode: suite 38/38 + build fresco con dist/LEEME.md verificados en vivo por el agente; doble click file://, persistencia localStorage file:// (implementation-defined) y playback con sesion real quedan para el dispositivo del receptor
 
 ### Pending Todos
 
@@ -121,12 +125,12 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Usuario]: Playlist default de Spotify aun no provista → constante `DEFAULT_PLAYLIST_URL` editable + checklist de entrega (Phase 4).
-- [Phase 1]: Validar politica de previews (~30s sin sesion logueada) con la playlist/cuenta real del receptor; verificar que la playlist sea publica/embebible.
+- [Usuario]: Playlist default de Spotify aun no provista → DOCUMENTADA en public/LEEME.md (checklist de entrega + UAT paso 12): reemplazar `DEFAULT_PLAYLIST_URL` en src/config.js línea 6 (comentario PEGÁ ACÁ intacto) + rebuild.
+- [Phase 1→4]: Validar politica de previews (~30s sin sesion logueada) con la playlist/cuenta real del receptor — la verificación es el paso 9 de 04-03-UAT.md (pending-human-device-test); verificar que la playlist sea publica/embebible.
 - [v2 only]: oEmbed para playlists no garantizado por docs — irrelevante en v1 (el embed nativo muestra portada/titulo); relevante para NOWP-01.
 
 ## Session Continuity
 
-Last session: 2026-12-22T00:47:02.000Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-12-22T00:55:25.845Z
+Stopped at: Completed 04-03-PLAN.md
 Resume file: None
