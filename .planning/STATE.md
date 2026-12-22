@@ -3,17 +3,17 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
-current_plan: 4
+current_plan: 5
 status: executing
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-12-22T20:51:54.040Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-12-22T20:57:38.731Z"
 last_activity: 2026-12-22
 progress:
   total_phases: 1
   completed_phases: 0
   total_plans: 5
-  completed_plans: 3
-  percent: 40
+  completed_plans: 4
+  percent: 80
 ---
 
 # Project State
@@ -23,24 +23,24 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** FASE v2 (Responsive + PWA + rejigue UI/UX idea v2, 5 planes) — Plan 01-02 completo: PWA instalable coexistiendo con file:// (vite-plugin-pwa 2.0.0 en TAREA ATOMICA: install + config + swRegister con guard file:// en UN commit; dist = index.html singlefile INTACTO + manifest.webmanifest + sw.js precacheAndRoute 10 entries + workbox-*.js + 3 iconos punk generados por script sin deps; LEEME con seccion Dos modos de entrega, audio honesto). Suite 48 checks = 43 ok · 5 pendientes · 0 fallas, jamás roja (fronteras 39·9·0 → 43·5·0 → 43·5·0). Pendientes: embed:css-only + player:card + trackmeta:unit (01-03), resp:responsive (01-04), uiux:polish (01-05). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos, UAT sensorial pendiente del dispositivo)
+**Current focus:** FASE v2 (Responsive + PWA + rejigue UI/UX idea v2, 5 planes) — Plan 01-04 completo: capa responsive.css VERBATIM (breakpoint móvil ≤768px: shell sin margen 440px, player-panel 300px, embed fluido 100% + aspect-ratio 1/1, .view h2 clamp(1.4rem, 6vw, 2rem), nav/player touch targets ≥44px WCAG 2.5.5; stickers ≤480px reducidos/reposicionados; note-grid 2 col ≥768px) importada en la cascada entre stickers.css y swRegister.js — #board-canvas INTOCABLE (0 touch-action en responsive.css, Pitfall 8). Suite 48 checks = 47 ok · 1 pendiente · 0 fallas, jamás roja (fronteras 46·2·0 → 47·1·0 → 47·1·0). Pendiente: uiux:polish (01-05, uiux.css será la ÚLTIMA capa). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos, UAT sensorial pendiente del dispositivo)
 
 ## Current Position
 
 Current Phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
 Total Plans in Phase: 5
-Current Plan: 4
-Status: Ready to execute (01-02 completo → sigue 01-03: playerCard/trackMeta)
+Current Plan: 5
+Status: Ready to execute (01-04 completo → sigue 01-05: uiux.css V2-UIUX, última capa de cascada)
 Last activity: 2026-12-22
 
-Progress: [████░░░░░░] 40%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
+- Total plans completed: 16
 - Average duration: 3 min
-- Total execution time: 44 min
+- Total execution time: 47 min
 
 **By Phase:**
 
@@ -50,10 +50,10 @@ Progress: [████░░░░░░] 40%
 | Phase 02 | 3/3 | 7 min | 2 min |
 | Phase 03 | 3/3 | 7 min | 2 min |
 | Phase 04 | 3/3 | 9 min | 3 min |
-| Phase 01 v2 | 2/5 | 7 min | 4 min |
+| Phase 01 v2 | 4/5 | 12 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (2 min), 04-02 (3 min), 04-03 (4 min), 01-01v2 (3 min), 01-02v2 (4 min)
+- Last 5 plans: 04-03 (4 min), 01-01v2 (3 min), 01-02v2 (4 min), 01-03v2 (2 min), 01-04v2 (3 min)
 - Trend: —
 
 **Plan metrics:**
@@ -73,9 +73,10 @@ Progress: [████░░░░░░] 40%
 | Phase 04 P03 | 4 min | 3 tasks | 3 files |
 | Phase 01v2 P01 | 3 min | 2 tasks | 1 file |
 | Phase 01v2 P02 | 4 min | 3 tasks | 10 files |
+| Phase 01v2 P03 | 2 min | 3 tasks | 7 files |
+| Phase 01v2 P04 | 3 min | 2 tasks | 2 files |
 
 *Updated after each plan completion*
-| Phase 01 P03 | 2 min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -136,6 +137,8 @@ Recent decisions affecting current work:
 - [Phase 01]: [Phase 01 v2]: Superficie REAL de la IFrame API en el card: SOLO listeners playback_started/playback_update + metodos togglePlay/restart — sweep del check player:card hace count===0 de track_changed/play_state/.next(/.previous(/setVolume( sobre TODO src/ (la premise track_changed del PRD era falsa, research la corrigio)
 - [Phase 01]: [Phase 01 v2]: V2-EMBED con clase ORTOGONAL .embed-hidden sobre .player-layer (hecho de NAVEGACION) separada de .is-collapsed (intencion persistida) — toggle SIMETRICO classList.toggle('embed-hidden', !esSpotify) dentro de show(); slot y card COMPARTEN celda de grid y el swap es transform/opacity/visibility/pointer-events; JAMAS display:none (0 ocurrencias en player.css, el iframe vive)
 - [Phase 01]: [Phase 01 v2]: Metadata de track NO existe en la IFrame API → playingURI → oEmbed publico (Pitfall 5: URI bare devuelve vacio, se transforma a URL completa) con fallback CARATULA_PUNK data-URI (patron punkFoto); trackMeta.js es modulo PURO con fetch inyectable (unit en Node, patron slidercore:unit); card con dedupe por URI porque playback_update dispara ~1/seg
+- [Phase 01]: [Phase 01 v2]: responsive.css VERBATIM del plan = overrides quirúrgicos SOLO de los anchors verificados (misma especificidad, cascada después) — resp:responsive ✅ al primer corrida; 0 ocurrencias de touch-action en TODO el archivo: el canvas #board-canvas queda INTOCABLE (Pitfall 8) y el swipe/grafiti no se pelea con el scroll; cascada queda tokens>textures>player>shell>slides>boards>stickers>responsive>swRegister (responsive = penúltima capa, uiux.css será la última en 01-05)
+- [Phase 01]: [Phase 01 v2]: Móvil ≤768px: margen del shell 440px→0 (el 360px entra sin overflow), player-panel 380px→300px, embed de 352px fijo a width 100% + aspect-ratio 1/1 (fluido), .view h2 clamp(1.4rem, 6vw, 2rem), touch targets ≥44px en #view-nav>button/.player-btn/.player-toggle (WCAG 2.5.5); ≤480px stickers de esquina (bottom 70→60px, font 10px, pointer-events/aria-hidden intactos); ≥768px #note-list a 2 col; tablet ≥769px SIN override (440px de margen entra); diff de main.js = SOLO la línea de import (boot intacto)
 
 ### Roadmap Evolution
 
@@ -153,6 +156,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-22T20:51:54.031Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-12-22T20:57:23.664Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None
