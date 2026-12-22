@@ -34,10 +34,14 @@
 **Goal:** Evolucionar el regalo punk v1.0 a v2: responsive móvil/tablet, PWA instalable coexistiendo con el modo file:// (LEEME documenta ambos), UI/UX con bordes/hovers/focus en todos los componentes, embed de Spotify visible SOLO en su slider (CSS only), reproductor personalizado vertical izquierdo con carátula/botones/metadata (superficie REAL de la IFrame API), playlist default preservada — suite Nyquist siempre verde y reglas de oro intactas (mus05, player en capa raíz, toBlob, sin confirm()).
 **Requirements**: V2-RESP, V2-TOOL, V2-PWA, V2-UIUX, V2-EMBED, V2-PLAYER, V2-PLST
 **Depends on:** None (apertura del milestone post-v1.0)
-**Plans:** 0 plans
+**Plans:** 5 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 1 to break down)
+- [ ] 01-01-PLAN.md — Wave 0: contrato Nyquist v2 (10 checks PENDING needsFiles-gated + mus02:config extendido con el ID de la playlist + allowlist PWA en build:dist) — suite 38 ok · 10 pendientes · 0 fallas
+- [ ] 01-02-PLAN.md — PWA instalable coexistiendo con file:// (iconos punk por script zero-dep + tarea atómica del plugin: npm install + vite.config + swRegister.js con guard file:// + LEEME dos modos de entrega)
+- [ ] 01-03-PLAN.md — Reproductor compacto izquierdo + embed solo en su slider (trackMeta.js oEmbed + playerCard.js con la superficie REAL de la API + slots estáticos + toggle simétrico .embed-hidden)
+- [ ] 01-04-PLAN.md — Responsive móvil/tablet (responsive.css: breakpoint ≤768px + stickers ≤480px + note-grid 2 col ≥768px; canvas touch-action INTOCABLE)
+- [ ] 01-05-PLAN.md — UI/UX polish transversal (uiux.css: focus-visible + hovers transform/opacity + reduced-motion) + verificación final 48·0·0 ×2 + checkpoint
 
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
