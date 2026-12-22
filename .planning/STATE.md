@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-12-22T00:42:12.190Z"
-last_activity: "2026-12-21 — Plan 04-01 completado (Wave 0: contrato Nyquist de Phase 4 declarado en la suite — est03:stickers + readme:gift + delivery:readme-dist ⏭ gated; suite 35 ok · 3 pendientes · 0 fallas)"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-12-22T00:47:02.000Z"
+last_activity: "2026-12-22 — Plan 04-02 completado (Wave 1: EST-03 stickers zine en código — 13 stickers HTML + stickers.css verbatim + import cascada; est03:stickers ✅; suite 36 ok · 2 pendientes · 0 fallas)"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 13
-  completed_plans: 11
-  percent: 85
+  completed_plans: 12
+  percent: 92
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 4 Wave 0 COMPLETA (1/3 planes; suite 35 ok · 3 pendientes · 0 fallas) — contrato Nyquist de la fase declarado en validate.mjs: est03:stickers (EST-03 completo + guard drawImage===0 en src/), readme:gift y delivery:readme-dist (criterio 3) nacen ⏭ needsFiles-gated, cero rojo; sigue: 04-02 (Wave 1 stickers — HTML PRIMERO, CSS después) → 04-03 (Wave 2 LEEME + checkpoint entrega) → suite 38·0·0 y cierre del milestone v1.0
+**Current focus:** Phase 4 Wave 1 COMPLETA (2/3 planes; suite 36 ok · 2 pendientes · 0 fallas) — EST-03 stickers zine entregado en código: 13 stickers aria-hidden (2 gate + 11 vistas) con clases .st-* propias + stickers.css verbatim del contrato (pointer-events:none/absolute/rotate estático/sin z-index/cero hex/wobble transform-only + reduced-motion) importado tras boards.css; est03:stickers ✅ (readme:gift y delivery:readme-dist siguen ⏭); sigue: 04-03 (Wave 2 LEEME + mark-complete EST-03 + checkpoint entrega) → suite 38·0·0 y cierre del milestone v1.0
 
 ## Current Position
 
-Phase: 4 of 4 (Pulido Punk + Entrega) — 1/3 planes ejecutados
-Plan: 1 of 3 in current phase (04-01 completo; sigue 04-02 — Wave 1 stickers EST-03)
-Status: Wave 0 cerrada con suite SIN ROJO (35 ok · 3 pendientes · 0 fallas): los 3 checks nuevos needsFiles-gated declaran el contrato completo de la fase ANTES de los artefactos — est03:stickers (≥6 stickers aria-hidden, disciplina pointer-events/absolute/rotate/::before tape, z-index ≤40, keyframes solo transform/opacity, 0 transition:all, 0 hex, reduced-motion, guard drawImage===0 en TODO src/), readme:gift (9 needles sobre public/LEEME.md) y delivery:readme-dist (dist/LEEME.md tras build fresco); los 35 checks previos byte a byte intactos (git diff solo adiciones); EST-03 SIN mark-complete hasta que 04-02/04-03 pongan los checks en ✅ (anti false-completion)
-Last activity: 2026-12-21 — Plan 04-01 completado (Wave 0: contrato Nyquist de Phase 4 declarado en la suite — est03:stickers + readme:gift + delivery:readme-dist ⏭ gated; suite 35 ok · 3 pendientes · 0 fallas)
+Phase: 4 of 4 (Pulido Punk + Entrega) — 2/3 planes ejecutados
+Plan: 2 of 3 in current phase (04-02 completo; sigue 04-03 — Wave 2 LEEME + checkpoint entrega)
+Status: Wave 1 cerrada con suite SIN ROJO (36 ok · 2 pendientes · 0 fallas): 13 stickers <span class="sticker st-*" aria-hidden="true"> en los 7 puntos de anclaje (gate + 6 vistas; TABLEROS solo esquina superior lejos del canvas) + stickers.css con la disciplina completa del check (pointer-events:none, position:absolute, rotate estático, tape en ::before propio, clip-path estático, SVG data-URI con %23, wobble SOLO-transform 8s en 1 pieza con opt-out reduced-motion, cero hex/cero z-index/cero transition:all) + import en cascada tras boards.css; orden HTML→CSS respetado (Task 1: 35·3·0 con el check aún ⏭ gated; Task 2: check corre completo → ✅); conteos exactos intactos (6 .view · 6 dots · 6 aria-slide · 6 photo-card · 8 note-card, diff solo adiciones +17); EST-03 SIN mark-complete hasta 04-03 (cierre de fase con LEEME + checkpoint UAT — instrucción del orquestador)
+Last activity: 2026-12-22 — Plan 04-02 completado (Wave 1: EST-03 stickers zine en código — 13 stickers HTML + stickers.css verbatim + import cascada; est03:stickers ✅; suite 36 ok · 2 pendientes · 0 fallas)
 
-Progress: [████████░░] 85%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 3 min
-- Total execution time: 30 min
+- Total execution time: 33 min
 
 **By Phase:**
 
@@ -46,10 +46,10 @@ Progress: [████████░░] 85%
 | Phase 01 | 4/4 | 14 min | 4 min |
 | Phase 02 | 3/3 | 7 min | 2 min |
 | Phase 03 | 3/3 | 7 min | 2 min |
-| Phase 04 | 1/3 | 2 min | 2 min |
+| Phase 04 | 2/3 | 5 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-03 (2 min), 03-01 (2 min), 03-02 (2 min), 03-03 (3 min), 04-01 (2 min)
+- Last 5 plans: 03-01 (2 min), 03-02 (2 min), 03-03 (3 min), 04-01 (2 min), 04-02 (3 min)
 - Trend: —
 
 **Plan metrics:**
@@ -65,6 +65,7 @@ Progress: [████████░░] 85%
 | Phase 03 P02 | 2 min | 3 tasks | 5 files |
 | Phase 03 P03 | 3 min | 2 tasks | 4 files |
 | Phase 04 P01 | 2 min | 2 tasks | 1 file |
+| Phase 04 P02 | 3 min | 2 tasks | 3 files |
 
 *Updated after each plan completion*
 
@@ -110,6 +111,9 @@ Recent decisions affecting current work:
 - [Phase 03]: Checkpoint 03-03 auto-aprobado en auto mode: verificación automatizada real registrada (35/35 + build 38.13 kB + invariants grep) y 16 pasos sensoriales en 03-03-UAT.md como pending-human-device-test (mismo patrón que 01-04/02-03)
 - [Phase 04]: Wave 0 (4ta vez): est03:stickers + readme:gift + delivery:readme-dist nacen PENDING needsFiles-gated — suite 35·3·0 sin rojo; el contrato Nyquist de la fase se declara ANTES del artefacto
 - [Phase 04]: Gate de est03:stickers ES stickers.css (index.html ya existe): 04-02 agrega PRIMERO el HTML y DESPUES el CSS — suite jamas roja; guard drawImage===0 sobre TODO src/ entra como defensa permanente canvas-taint (auditoria Mia)
+- [Phase 04]: 04-02 ejecutado sin auto-fixes: 13 stickers HTML como spans aria-hidden con clases .st-* propias (diff solo adiciones +17, conteos exactos intactos) y stickers.css VERBATIM del plan (9 var(--punk-, 0 hex, 0 z-index, wobble transform-only) — est03:stickers ✅ al primer corrida tras Task 2 (36·2·0)
+- [Phase 04]: stickers.css = ultima capa de cascada (import DESPUES de boards.css en main.js); stickers 'bottom' a 70px flotan SOBRE #view-nav; TABLEROS solo esquina superior (zona del canvas intocable); la 1 ocurrencia textual de 'z-index' en el comentario de cabecera es del verbatim del plan — declaraciones z-index: = 0 (assert c del check en verde)
+- [Phase 04]: EST-03 sigue SIN mark-complete tras 04-02 (est03:stickers ya ✅): el requisito se cierra formalmente en 04-03 con LEEME + checkpoint UAT de entrega — instruccion explicita del orquestador (anti false-completion hasta el cierre de fase)
 
 ### Pending Todos
 
@@ -123,6 +127,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-22T00:42:12.177Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-12-22T00:47:02.000Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
