@@ -119,6 +119,10 @@ Recent decisions affecting current work:
 - [Phase 04]: EST-03 marked-complete SOLO con la suite 38/0/0 verificada dos veces (anti false-completion) — milestone v1.0 cerrado en lo automatizable: 34/34 requisitos v1 Complete; sensorial queda en 04-03-UAT.md (14 pasos pending-human-device-test)
 - [Phase 04]: Checkpoint 04-03 auto-aprobado en auto mode: suite 38/38 + build fresco con dist/LEEME.md verificados en vivo por el agente; doble click file://, persistencia localStorage file:// (implementation-defined) y playback con sesion real quedan para el dispositivo del receptor
 
+### Roadmap Evolution
+
+- Phase 1 added: Responsive + PWA + rejigue UI/UX (idea v2) — fase de apertura del milestone post-v1.0 con los 7 requerimientos de .planning/idea-v2.md (responsive, tooling ampliado, PWA con constraint file://, polish UI/UX bordes/hovers/focus, embed Spotify solo en su slider, reproductor personalizado vertical izquierdo, playlist default ya conectada)
+
 ### Pending Todos
 
 None yet.

@@ -29,5 +29,15 @@
 | 3. Tableros — Grafiti + Notas | v1.0 | 3/3 | Complete | 2026-12-22 |
 | 4. Pulido Punk + Entrega | v1.0 | 3/3 | Complete | 2026-12-22 |
 
+### Phase 1: Responsive + PWA + rejigue UI/UX (idea v2)
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** None (apertura del milestone post-v1.0)
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 1 to break down)
+
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
