@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-12-22T20:45:41.533Z"
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-12-22T20:51:54.040Z"
 last_activity: 2026-12-22
 progress:
   total_phases: 1
   completed_phases: 0
   total_plans: 5
-  completed_plans: 2
+  completed_plans: 3
   percent: 40
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-12-21)
 
 Current Phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
 Total Plans in Phase: 5
-Current Plan: 3
+Current Plan: 4
 Status: Ready to execute (01-02 completo → sigue 01-03: playerCard/trackMeta)
 Last activity: 2026-12-22
 
@@ -75,6 +75,7 @@ Progress: [████░░░░░░] 40%
 | Phase 01v2 P02 | 4 min | 3 tasks | 10 files |
 
 *Updated after each plan completion*
+| Phase 01 P03 | 2 min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -132,6 +133,9 @@ Recent decisions affecting current work:
 - [Phase 01]: TAREA ATOMICA del plugin PWA: npm install + vite.config.js + swRegister.js + import en main.js en UN solo commit — la suite jamas vio estado intermedio — Regla de oro del proyecto: aritmetica de suite jamas roja (39·9·0 tras T1 → 43·5·0 tras T2/T3).
 - [Phase 01]: workbox globPatterns SIN js/css (singlefile ya los inlinó) y SIN includeAssets — precache limpio de 10 entries sin duplicados — Pitfall 7 del research: includeAssets ∩ globPatterns duplica entradas del precache; js/css sueltos ya no existen en dist/ tras el inlineo.
 - [Phase 01]: Iconos punk PWA como script commiteado (encoder PNG node:zlib + CRC32 manual) — cero deps, regenerable, arte desde tokens.css — PRD pide "assets simples coherentes con la estetica rojo/negro (no imagenes externas)"; el generador npm agregaria devDep + paso de build.
+- [Phase 01]: [Phase 01 v2]: Superficie REAL de la IFrame API en el card: SOLO listeners playback_started/playback_update + metodos togglePlay/restart — sweep del check player:card hace count===0 de track_changed/play_state/.next(/.previous(/setVolume( sobre TODO src/ (la premise track_changed del PRD era falsa, research la corrigio)
+- [Phase 01]: [Phase 01 v2]: V2-EMBED con clase ORTOGONAL .embed-hidden sobre .player-layer (hecho de NAVEGACION) separada de .is-collapsed (intencion persistida) — toggle SIMETRICO classList.toggle('embed-hidden', !esSpotify) dentro de show(); slot y card COMPARTEN celda de grid y el swap es transform/opacity/visibility/pointer-events; JAMAS display:none (0 ocurrencias en player.css, el iframe vive)
+- [Phase 01]: [Phase 01 v2]: Metadata de track NO existe en la IFrame API → playingURI → oEmbed publico (Pitfall 5: URI bare devuelve vacio, se transforma a URL completa) con fallback CARATULA_PUNK data-URI (patron punkFoto); trackMeta.js es modulo PURO con fetch inyectable (unit en Node, patron slidercore:unit); card con dedupe por URI porque playback_update dispara ~1/seg
 
 ### Roadmap Evolution
 
@@ -149,6 +153,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-22T20:45:41.519Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-12-22T20:51:54.031Z
+Stopped at: Completed 01-03-PLAN.md
 Resume file: None
