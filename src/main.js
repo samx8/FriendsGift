@@ -4,6 +4,7 @@ import { initPlaylistState, setPlaylist, resetToDefault } from './playlists/serv
 import { initPlayerLayer } from './player/playerLayer.js';
 import { initGate } from './player/gate.js';
 import { initCollapse } from './player/collapse.js';
+import { initPlayerDrag } from './player/drag.js';
 import { initSlider } from './views/slider.js';
 import { initBoards } from './views/boards/boards.js';
 import { playlistUri } from './playlists/normalize.js';
@@ -25,6 +26,7 @@ const state = initPlaylistState();
 initPlayerLayer(state.activeId ? playlistUri(state.activeId) : null);
 // 3) colapso persistido — aplicar MIENTRAS el gate cubre la pantalla (sin FOUC)
 initCollapse();
+initPlayerDrag(); // V3-DRAG: clamp de boot del player (posición persistida punk:v1:playerPos)
 // 4) sliders de contenido (nav botones/dots/teclado/swipe + fotos + reveal del player en la vista 5)
 initSlider();
 // 5) tableros grafiti + notas (canvas/notas wiring toggle-only — el guard NAV-03 ya cubre canvas/textarea)

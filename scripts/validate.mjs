@@ -958,7 +958,7 @@ await check('drag:unit', ['src/player/drag.js'], async () => {
   assert.deepStrictEqual(coercePos({ x: '120', y: 40 }, { x: 800, y: 600 }), { x: 120, y: 40 }, 'coercePos: strings numéricos se coercean');
   assert.deepStrictEqual(coercePos({ x: null, y: 'basura' }, { x: 800, y: 600 }), { x: 0, y: 0 }, 'coercePos: no-numérico → 0 (Pitfall 16)');
   assert.deepStrictEqual(coercePos({ x: 9999, y: -50 }, { x: 800, y: 600 }), { x: 800, y: 0 }, 'coercePos: clamp al viewport máximo');
-  assert.deepStrictEqual(clampPos({ x: 500, y: 500 }, { w: 900, h: 700 }, { w: 1000, h: 800 }), { x: 100, y: 300 }, 'clampPos: player de 900×700 dentro de 1000×800');
+  assert.deepStrictEqual(clampPos({ x: 500, y: 500 }, { w: 900, h: 700 }, { w: 1000, h: 800 }), { x: 100, y: 100 }, 'clampPos: player de 900×700 dentro de 1000×800');
   assert.deepStrictEqual(clampPos({ x: 50, y: 50 }, { w: 1200, h: 900 }, { w: 1000, h: 800 }), { x: 0, y: 0 }, 'clampPos: rect más grande que el viewport → 0 seguro (móvil)');
 });
 

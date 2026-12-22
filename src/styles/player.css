@@ -82,3 +82,11 @@
 
 /* Modo offline (sin controller): sin card — solo queda el mensaje punk de body.player-offline. */
 body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* ── V3-DRAG: el HOST se mueve con transform (el iframe ni se entera). Las transiciones de collapse
+   viven en .player-panel — NUNCA en el HOST (no pelear con el drag). La posición la aplica
+   drag.js vía custom properties (punk:v1:playerPos con coerce+clamp). ── */
+.player-layer { transform: translate3d(var(--punk-x, 0px), var(--punk-y, 0px), 0); align-items: flex-start; }
+.player-drag-handle { touch-action: none; user-select: none; cursor: grab; }
+.player-drag-handle:active { cursor: grabbing; }
+.player-drag-handle .punk-title-bar-text { pointer-events: none; } /* el texto no roba el drag */
