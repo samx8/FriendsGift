@@ -24,7 +24,7 @@
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 1. Fundaciones Punk — Shell SPA + Audio Persistente | v1.0 | 4/4 | Complete | 2026-12-21 |
+| 1. Fundaciones Punk — Shell SPA + Audio Persistente | v1.0 | Complete    | 2026-12-22 | 2026-12-21 |
 | 2. Sliders de Contenido Punk | v1.0 | 3/3 | Complete | 2026-12-21 |
 | 3. Tableros — Grafiti + Notas | v1.0 | 3/3 | Complete | 2026-12-22 |
 | 4. Pulido Punk + Entrega | v1.0 | 3/3 | Complete | 2026-12-22 |
@@ -46,8 +46,8 @@ Plans:
 - [x] 01-01-PLAN.md — Wave 0: contrato Nyquist v2 (10 checks PENDING needsFiles-gated + mus02:config extendido con el ID de la playlist + allowlist PWA en build:dist) — suite 38 ok · 10 pendientes · 0 fallas
 - [x] 01-02-PLAN.md — PWA instalable coexistiendo con file:// (iconos punk por script zero-dep + tarea atómica del plugin: npm install + vite.config + swRegister.js con guard file:// + LEEME dos modos de entrega)
 - [x] 01-03-PLAN.md — Reproductor compacto izquierdo + embed solo en su slider (trackMeta.js oEmbed + playerCard.js con la superficie REAL de la API + slots estáticos + toggle simétrico .embed-hidden) — suite 46 ok · 2 pendientes · 0 fallas
-- [ ] 01-04-PLAN.md — Responsive móvil/tablet (responsive.css: breakpoint ≤768px + stickers ≤480px + note-grid 2 col ≥768px; canvas touch-action INTOCABLE)
-- [ ] 01-05-PLAN.md — UI/UX polish transversal (uiux.css: focus-visible + hovers transform/opacity + reduced-motion) + verificación final 48·0·0 ×2 + checkpoint
+- [x] 01-04-PLAN.md - Responsive móvil/tablet (responsive.css: breakpoint ≤768px + stickers ≤480px + note-grid 2 col ≥768px; canvas touch-action INTOCABLE)
+- [x] 01-05-PLAN.md - UI/UX polish transversal (uiux.css: focus-visible + hovers transform/opacity + reduced-motion) + verificación final 48·0·0 ×2 + checkpoint
 
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
