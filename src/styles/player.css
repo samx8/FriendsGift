@@ -39,3 +39,46 @@
   backdrop-filter: blur(2px);
   letter-spacing: 4px;
 }
+
+/* ── V2-PLAYER/V2-EMBED: reproductor compacto (evolución del colapso) + visibilidad del embed ── */
+/* Slot y card COMPARTEN celda de grid: el panel mide lo del embed y el swap es transform/opacity/visibility. */
+.player-panel { display: grid; }
+.player-embed-slot { grid-area: 1 / 1; transition: transform .25s ease, opacity .25s ease; }
+.player-card {
+  grid-area: 1 / 1;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: 100%; padding: 8px;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: scale(.97);
+  transition: transform .25s ease, opacity .25s ease;  /* solo propiedades compositadas */
+  cursor: pointer;
+}
+.player-cover { width: 96px; height: 96px; border: 3px solid var(--punk-red); background: var(--punk-black); }
+#player-track {
+  font-family: var(--font-body); font-size: 12px; color: var(--punk-white);
+  text-align: center; max-width: 320px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.player-btns { display: flex; flex-direction: column; gap: 8px; }
+.player-btn {
+  width: 44px; height: 44px;                        /* touch target ≥44px (WCAG 2.5.5) */
+  background: rgba(13, 13, 13, .5); color: var(--punk-white);
+  border: 2px solid var(--punk-gray); cursor: pointer; font-size: 16px;
+}
+.player-btn:hover { border-color: var(--punk-red); transform: scale(1.08); }
+.player-btn:active { transform: scale(.92); }
+
+/* V2-EMBED: el recuadro grande SOLO en su slider — técnica del contrato de colapso:
+   clase ortogonal sobre .player-layer (hecho de NAVEGACIÓN, no mezclar con .is-collapsed),
+   JAMÁS display:none — el iframe vive (R2). */
+.player-layer.embed-hidden .player-embed-slot {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: scale(.97);
+}
+.player-layer.embed-hidden .player-card {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: scale(1);
+}
+
+/* Modo offline (sin controller): sin card — solo queda el mensaje punk de body.player-offline. */
+body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-events: none; }

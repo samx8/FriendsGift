@@ -7,6 +7,10 @@ import { DEFAULT_PHOTOS } from '../config.js';
 
 const DURACION_ANIM = 350; // ms — timeout de seguridad si animationend no llega (pestaña en background)
 
+let irASpotify = null;
+// V2-PLAYER: el reproductor compacto (playerCard.js) usa esto para volver al slider de la playlist.
+export function goToSpotify() { if (irASpotify) irASpotify(); }
+
 export function initSlider() {
   const views = Array.from(document.querySelectorAll('.view'));
   const dots = Array.from(document.querySelectorAll('.nav-dot'));
@@ -21,6 +25,7 @@ export function initSlider() {
   // con 6 vistas el trigger posicional apuntaría al TABLERO y revelaría el player al entrar a dibujar
   // (regresión de R2/reveal). spotifyPos = 0 si el form no existe → el trigger nunca dispara.
   const spotifyPos = views.findIndex((v) => v.querySelector('#playlist-form')) + 1;
+  irASpotify = () => show(spotifyPos, 'next');
   let current = 1;
 
   // NAV-07: poblar el strip de fotos desde DEFAULT_PHOTOS. Los <figure class="photo-card"> son
@@ -63,6 +68,13 @@ export function initSlider() {
     counter.textContent = `${current}/${total}`;
     // Slide Spotify (derivado del DOM) REVELA el player persistente — una clase CSS, el iframe ni se entera (R2-safe)
     if (current === spotifyPos && prev !== spotifyPos) revealPlayer();
+    // V2-EMBED: el recuadro grande SOLO en su slider — toggle SIMÉTRICO (entra Y sale, Pitfall 10).
+    // Clase ortogonal .embed-hidden (hecho de navegación), jamás display:none (R2: el iframe vive).
+    const layer = document.querySelector('.player-layer');
+    if (layer) {
+      const esSpotify = current === spotifyPos;
+      layer.classList.toggle('embed-hidden', !esSpotify);
+    }
   };
 
   // NAV-01: botones nativos — la activación NO mueve el foco (regla APG; sin .focus() tras navegar)

@@ -159,6 +159,15 @@
         <!-- El SDK REEMPLAZA este div por el iframe real (mismo id). El CSS de colapso apunta al WRAPPER. -->
         <div id="embed-iframe"></div>
       </div>
+      <div class="player-card">
+        <!-- V2-PLAYER: slots ESTÁTICOS — el JS SOLO setea atributos/textContent (mus05: nunca genera DOM). -->
+        <img id="player-cover" class="player-cover" alt="Carátula del tema" width="96" height="96">
+        <span id="player-track" aria-live="polite"></span>
+        <div class="player-btns">
+          <button id="player-playpause" class="player-btn" aria-label="Reproducir o pausar">▶</button>
+          <button id="player-restart" class="player-btn" aria-label="Reiniciar el tema actual">⟲</button>
+        </div>
+      </div>
     </div>
     <button class="player-toggle" aria-label="Abrir/cerrar música">♪</button>
   </aside>
