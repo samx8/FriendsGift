@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 03-03-PLAN.md
-last_updated: "2026-12-22T00:13:29.720Z"
-last_activity: "2026-12-21 — Plan 03-03 completado (Wave 2: boards.css punk + import cascada + checkpoint auto-aprobado con UAT; suite 35 ok · 0 pendientes · 0 fallas)"
+status: executing
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-12-22T00:42:12.190Z"
+last_activity: "2026-12-21 — Plan 04-01 completado (Wave 0: contrato Nyquist de Phase 4 declarado en la suite — est03:stickers + readme:gift + delivery:readme-dist ⏭ gated; suite 35 ok · 3 pendientes · 0 fallas)"
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 10
-  completed_plans: 10
-  percent: 100
+  total_plans: 13
+  completed_plans: 11
+  percent: 85
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** Phase 3 COMPLETA (3/3 planes; suite 35 ok · 0 pendientes · 0 fallas — cero ⏭) — Wave 2 cerrada: boards.css punk (touch-action quirúrgico solo en el canvas, aspect 16/10, tabs/swatches/notas/overlay zine) + checkpoint de fase auto-aprobado (UAT 16 pasos pending-human-device-test) + GRAF/NOTE 14/14 marked-complete; sigue: /gsd-verify-work 3 → /gsd-complete-phase → Phase 4 (EST-03 + entrega file://)
+**Current focus:** Phase 4 Wave 0 COMPLETA (1/3 planes; suite 35 ok · 3 pendientes · 0 fallas) — contrato Nyquist de la fase declarado en validate.mjs: est03:stickers (EST-03 completo + guard drawImage===0 en src/), readme:gift y delivery:readme-dist (criterio 3) nacen ⏭ needsFiles-gated, cero rojo; sigue: 04-02 (Wave 1 stickers — HTML PRIMERO, CSS después) → 04-03 (Wave 2 LEEME + checkpoint entrega) → suite 38·0·0 y cierre del milestone v1.0
 
 ## Current Position
 
-Phase: 3 of 4 (Tableros — Grafiti + Notas) — 3/3 planes ejecutados
-Plan: 3 of 3 in current phase (03-01, 03-02 y 03-03 completos; fase lista para verify-work)
-Status: Suite COMPLETA en verde, cero pendientes (35 ok · 0 pendientes · 0 fallas) — boards.css punk cierra la capa visual del tablero: canvas con touch-action: none EXACTO ×1 (intersección MDN con el pan-y de slides.css) + aspect-ratio 16/10, tabs/swatches/notas papel-tape/overlay fixed zine, import cascada tras slides.css; checkpoint human-verify auto-aprobado (UAT en 03-03-UAT.md con 16 pasos pending-human-device-test); GRAF-01..10 + NOTE-01..04 marked-complete (14/14); los 5 criterios de éxito de la fase quedan verificados en lo automatizable, el sensorial deferido al dispositivo del usuario
-Last activity: 2026-12-21 — Plan 03-03 completado (Wave 2: boards.css punk + import cascada + checkpoint auto-aprobado con UAT; suite 35 ok · 0 pendientes · 0 fallas)
+Phase: 4 of 4 (Pulido Punk + Entrega) — 1/3 planes ejecutados
+Plan: 1 of 3 in current phase (04-01 completo; sigue 04-02 — Wave 1 stickers EST-03)
+Status: Wave 0 cerrada con suite SIN ROJO (35 ok · 3 pendientes · 0 fallas): los 3 checks nuevos needsFiles-gated declaran el contrato completo de la fase ANTES de los artefactos — est03:stickers (≥6 stickers aria-hidden, disciplina pointer-events/absolute/rotate/::before tape, z-index ≤40, keyframes solo transform/opacity, 0 transition:all, 0 hex, reduced-motion, guard drawImage===0 en TODO src/), readme:gift (9 needles sobre public/LEEME.md) y delivery:readme-dist (dist/LEEME.md tras build fresco); los 35 checks previos byte a byte intactos (git diff solo adiciones); EST-03 SIN mark-complete hasta que 04-02/04-03 pongan los checks en ✅ (anti false-completion)
+Last activity: 2026-12-21 — Plan 04-01 completado (Wave 0: contrato Nyquist de Phase 4 declarado en la suite — est03:stickers + readme:gift + delivery:readme-dist ⏭ gated; suite 35 ok · 3 pendientes · 0 fallas)
 
-Progress: [██████████] 100%
+Progress: [████████░░] 85%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
+- Total plans completed: 11
 - Average duration: 3 min
-- Total execution time: 28 min
+- Total execution time: 30 min
 
 **By Phase:**
 
@@ -46,9 +46,10 @@ Progress: [██████████] 100%
 | Phase 01 | 4/4 | 14 min | 4 min |
 | Phase 02 | 3/3 | 7 min | 2 min |
 | Phase 03 | 3/3 | 7 min | 2 min |
+| Phase 04 | 1/3 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (2 min), 02-03 (2 min), 03-01 (2 min), 03-02 (2 min), 03-03 (3 min)
+- Last 5 plans: 02-03 (2 min), 03-01 (2 min), 03-02 (2 min), 03-03 (3 min), 04-01 (2 min)
 - Trend: —
 
 **Plan metrics:**
@@ -63,6 +64,7 @@ Progress: [██████████] 100%
 | Phase 03 P01 | 2 min | 2 tasks | 2 files |
 | Phase 03 P02 | 2 min | 3 tasks | 5 files |
 | Phase 03 P03 | 3 min | 2 tasks | 4 files |
+| Phase 04 P01 | 2 min | 2 tasks | 1 file |
 
 *Updated after each plan completion*
 
@@ -106,6 +108,8 @@ Recent decisions affecting current work:
 - [Phase 03]: initNotas nace COMPLETO en la misma tarea que boards.js (regla needsFiles: los checks notes:*/reveal corren al existir el archivo) — 12 checks ✅ al primer corrida; graf:canvas única ⏭ esperando boards.css de 03-03
 - [Phase 03]: boards.css VERBATIM del plan (los valores son contrato: touch-action none ×1 en #board-canvas, aspect 16/10, scrim rgba excepción documentada, tape en ::BEFORE) + import cascada tras slides.css — 35/35 al primer corrida sin auto-fixes; GRAF/NOTE 14/14 marked-complete con suite en verde (anti false-completion levantado al cierre 03-03)
 - [Phase 03]: Checkpoint 03-03 auto-aprobado en auto mode: verificación automatizada real registrada (35/35 + build 38.13 kB + invariants grep) y 16 pasos sensoriales en 03-03-UAT.md como pending-human-device-test (mismo patrón que 01-04/02-03)
+- [Phase 04]: Wave 0 (4ta vez): est03:stickers + readme:gift + delivery:readme-dist nacen PENDING needsFiles-gated — suite 35·3·0 sin rojo; el contrato Nyquist de la fase se declara ANTES del artefacto
+- [Phase 04]: Gate de est03:stickers ES stickers.css (index.html ya existe): 04-02 agrega PRIMERO el HTML y DESPUES el CSS — suite jamas roja; guard drawImage===0 sobre TODO src/ entra como defensa permanente canvas-taint (auditoria Mia)
 
 ### Pending Todos
 
@@ -119,6 +123,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-21T23:56:30.442Z
-Stopped at: Completed 03-03-PLAN.md
+Last session: 2026-12-22T00:42:12.177Z
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None

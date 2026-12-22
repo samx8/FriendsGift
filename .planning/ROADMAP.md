@@ -120,7 +120,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 (Phase 3 es paralelizable c
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | 4/4 | Complete    | 2026-12-21 |
 | 2. Sliders de Contenido Punk | 3/3 | Complete    | 2026-12-21 |
 | 3. Tableros - Grafiti + Notas | 3/3 | Complete    | 2026-12-22 |
-| 4. Pulido Punk + Entrega | 0/3 | Not started | - |
+| 4. Pulido Punk + Entrega | 1/3 | In Progress | - |
 
 ---
 *Roadmap created: 2026-12-21 — 4 fases (granularidad coarse, comprime las 6 sugeridas por research)*
