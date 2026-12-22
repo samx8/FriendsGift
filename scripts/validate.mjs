@@ -708,6 +708,157 @@ await check('delivery:readme-dist', ['dist/LEEME.md'], () => {
   assert.ok(md.includes('doble click'), 'dist/LEEME.md: contenido inesperado (el copy public→dist no trajo el LEEME real)');
 });
 
+// ─── Phase 1 (idea v2): contrato Nyquist — checks gated, nacen ⏭ PENDING (anti false-completion) ───
+
+// resp:responsive — V2-RESP (gate: responsive.css, plan 01-04)
+await check('resp:responsive', ['src/styles/responsive.css'], () => {
+  const css = read('src/styles/responsive.css');
+  assert.ok(css.includes('@media (max-width: 768px)'), 'responsive.css: falta @media (max-width: 768px) (breakpoint móvil)');
+  const movil = css.slice(css.indexOf('@media (max-width: 768px)'));
+  assert.ok(movil.includes('#view-container') && movil.includes('margin-left: 0'), 'responsive.css: #view-container margin-left debe ir a 0 en móvil (shell.css fija 440px)');
+  assert.ok(movil.includes('.player-panel'), 'responsive.css: el player-panel debe acomodarse en móvil (380px no entra en 360px)');
+  assert.ok(movil.includes('clamp('), 'responsive.css: tipografía escalable con clamp() en móvil');
+  assert.ok(css.includes('min-height: 44px') || css.includes('min-width: 44px'), 'responsive.css: touch targets ≥44px (WCAG 2.5.5)');
+  assert.strictEqual(count(css, 'touch-action'), 0, 'PROHIBIDO touch-action en responsive.css (#board-canvas es INTOCABLE — boards.css, Pitfall 8 del research)');
+  assert.strictEqual(count(css, 'transition: all'), 0, 'PROHIBIDO transition: all en responsive.css');
+});
+
+// uiux:polish — V2-UIUX (gate: uiux.css, plan 01-05)
+await check('uiux:polish', ['src/styles/uiux.css'], () => {
+  const css = read('src/styles/uiux.css');
+  assert.ok(count(css, ':focus-visible') >= 6, `uiux.css: :focus-visible en ≥6 grupos de componentes (nav prev/next, playlist-form, player-toggle, player-btn, overlay, gate) — encontrados: ${count(css, ':focus-visible')}`);
+  assert.strictEqual(count(css, 'transition: all'), 0, 'PROHIBIDO transition: all en uiux.css (fade corporativo)');
+  const hexes = css.match(/#[0-9a-fA-F]{3,6}\b/g) || [];
+  assert.strictEqual(hexes.length, 0, `cero hex en uiux.css (todo via var(--punk-*) / var(--font-*), tokens.css única fuente de verdad) — encontrados: ${hexes.join(', ')}`);
+  assert.ok(count(css, 'var(--punk-') >= 6, `uiux.css: ≥6 usos de var(--punk-*) (lenguaje punk consistente) — encontrados: ${count(css, 'var(--punk-')}`);
+  const kfRe = /@keyframes\s+[\w-]+\s*\{/g;
+  let kf;
+  while ((kf = kfRe.exec(css)) !== null) {
+    let depth = 1, i = kfRe.lastIndex;
+    while (depth > 0 && i < css.length) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') depth--;
+      i++;
+    }
+    const block = css.slice(kfRe.lastIndex, i - 1);
+    for (const prohibido of ['background-position', 'width:', 'height:', 'clip-path', 'top:', 'left:', 'right:', 'bottom:']) {
+      assert.strictEqual(count(block, prohibido), 0, `@keyframes de uiux.css anima "${prohibido}" — SOLO transform/opacity (presupuesto perf)`);
+    }
+    assert.ok(/transform|opacity/.test(block), '@keyframes de uiux.css sin transform/opacity → vacía/inválida');
+  }
+  if (css.includes('transition') || css.includes('animation')) {
+    assert.ok(css.includes('prefers-reduced-motion'), 'uiux.css: si anima (transition/animation), exige opt-out prefers-reduced-motion');
+  }
+});
+
+// embed:css-only — V2-EMBED (gate: playerCard.js, plan 01-03)
+await check('embed:css-only', ['src/player/playerCard.js'], () => {
+  const css = read('src/styles/player.css');
+  assert.ok(css.includes('.embed-hidden'), 'player.css: falta la clase ortogonal .embed-hidden (visibilidad del embed = hecho de NAVEGACIÓN, no mezclar con .is-collapsed)');
+  assert.ok(/\.player-layer\.embed-hidden \.player-embed-slot/.test(css), 'player.css: .embed-hidden debe ocultar .player-embed-slot (el recuadro grande)');
+  for (const needle of ['opacity: 0', 'visibility: hidden', 'pointer-events: none']) {
+    assert.ok(css.includes(needle), `player.css: falta "${needle}" (técnica del contrato de colapso — jamás display:none)`);
+  }
+  assert.strictEqual(count(css, 'display: none'), 0, 'PROHIBIDO display:none en player.css (el iframe del embed jamás se display:none — R2)');
+  const js = read('src/views/slider.js');
+  assert.ok(/toggle\('embed-hidden',\s*!/.test(js), "slider.js: toggle SIMÉTRICO classList.toggle('embed-hidden', !esSpotify) dentro de show() (Pitfall 10: una sola dirección = recuadro invisible para siempre)");
+});
+
+// player:card — V2-PLAYER (gate: playerCard.js, plan 01-03)
+await check('player:card', ['src/player/playerCard.js', 'index.html'], () => {
+  const js = read('src/player/playerCard.js');
+  for (const needle of ['playback_started', 'playback_update', 'togglePlay', 'restart', 'trackMeta', 'goToSpotify', 'setAttribute', 'textContent']) {
+    assert.ok(js.includes(needle), `playerCard.js: falta "${needle}" (superficie REAL de la IFrame API — Pattern 3 de 01-RESEARCH.md)`);
+  }
+  const html = read('index.html');
+  assert.ok(html.includes('id="player-cover"'), 'index.html: falta el slot estático id="player-cover" (carátula)');
+  assert.ok(html.includes('id="player-track"'), 'index.html: falta el slot estático id="player-track" (nombre del track, aria-live polite)');
+  assert.ok(html.includes('id="player-playpause"') && html.includes('id="player-restart"'), 'index.html: faltan los botones verticales player-playpause / player-restart');
+  const joint = srcJs().map((f) => f.text).join('\n');
+  for (const prohibido of ['track_changed', 'play_state', '.next(', '.previous(', 'setVolume(']) {
+    assert.strictEqual(count(joint, prohibido), 0, `PROHIBIDO en src/ — NO existe en la IFrame API real (bridge 2026, verificado en 01-RESEARCH.md): "${prohibido}" — encontradas: ${count(joint, prohibido)}`);
+  }
+});
+
+// trackmeta:unit — V2-PLAYER (gate: trackMeta.js, plan 01-03 T1; unit pura con fetch INYECTADO, patrón slidercore:unit)
+await check('trackmeta:unit', ['src/player/trackMeta.js'], async () => {
+  const { oembedUrl, resolveMeta, CARATULA_PUNK } = await import('../src/player/trackMeta.js');
+  assert.strictEqual(oembedUrl('spotify:track:3n3Ppam7vgaVa1iaRUc9Lp'),
+    'https://open.spotify.com/oembed?url=https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp', 'oembedUrl(track URI) → URL completa de oEmbed (Pitfall 5: la URI bare devuelve oEmbed vacío)');
+  assert.strictEqual(oembedUrl('spotify:playlist:37i9dQZF1DXcBWIGoYBM5M'),
+    'https://open.spotify.com/oembed?url=https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M', 'oembedUrl(playlist URI) → URL de oEmbed (diseño agnóstico track/playlist)');
+  assert.strictEqual(oembedUrl('basura'), null, 'oembedUrl(basura) → null');
+  assert.strictEqual(oembedUrl(null), null, 'oembedUrl(null) → null');
+  assert.strictEqual(oembedUrl('spotify:track:CORTO'), null, 'oembedUrl: ID de <22 chars → null');
+  assert.ok(CARATULA_PUNK.startsWith('data:image/svg+xml,'), 'CARATULA_PUNK debe ser un data-URI SVG (fallback punk, patrón punkFoto de config.js — cero assets)');
+  let llamadas = 0;
+  const fetchFalso = async () => { llamadas++; return { ok: true, json: async () => ({ title: 'Tema Punk', thumbnail_url: 'https://img/cover.jpg' }) }; };
+  const meta1 = await resolveMeta('spotify:track:3n3Ppam7vgaVa1iaRUc9Lp', fetchFalso);
+  assert.deepStrictEqual(meta1, { title: 'Tema Punk', thumbnail_url: 'https://img/cover.jpg' }, 'resolveMeta → { title, thumbnail_url } del oEmbed');
+  await resolveMeta('spotify:track:3n3Ppam7vgaVa1iaRUc9Lp', fetchFalso);
+  assert.strictEqual(llamadas, 1, 'resolveMeta: cache — la 2ª llamada NO re-invoca fetch');
+  const meta2 = await resolveMeta('spotify:track:BAD', fetchFalso);
+  assert.strictEqual(meta2, null, 'resolveMeta: URI inválida → null SIN llamar a fetch');
+  const fetchRoto = async () => { throw new Error('sin red'); };
+  const meta3 = await resolveMeta('spotify:album:0TnOYIS6j1vqIfV5pBhPQm', fetchRoto);
+  assert.strictEqual(meta3, null, 'resolveMeta: fetch que lanza → null (fallback punk, jamás excepción)');
+});
+
+// tool:pwa-config — V2-TOOL (gate: swRegister.js, plan 01-02 T2; las decisiones v1 de build NO se tocan)
+await check('tool:pwa-config', ['src/player/swRegister.js'], () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.ok(pkg.devDependencies['vite-plugin-pwa'], 'package.json: falta devDependency vite-plugin-pwa (V2-TOOL)');
+  const cfg = read('vite.config.js');
+  assert.ok(cfg.includes("base: './'"), 'vite.config.js: base: ./ debe seguir INTACTO (invariante file://)');
+  assert.ok(cfg.includes('viteSingleFile'), 'vite.config.js: viteSingleFile debe seguir INTACTO (inlinea TODO en dist/index.html)');
+  assert.ok(cfg.includes('VitePWA'), 'vite.config.js: falta VitePWA en plugins');
+  assert.ok(cfg.includes('injectRegister: null'), 'vite.config.js: injectRegister null (registro 100% manual bajo el guard file:// de swRegister.js — el auto-inject no tiene guard y lanza TypeError bajo file://)');
+});
+
+// pwa:manifest-config — V2-PWA (gate: swRegister.js + public/pwa-192.png, plan 01-02 T1+T2)
+await check('pwa:manifest-config', ['src/player/swRegister.js', 'public/pwa-192.png'], () => {
+  const cfg = read('vite.config.js');
+  for (const needle of ["name: 'REGALO PUNK'", "short_name: 'REGALO'", "theme_color: '#0d0d0d'", "background_color: '#0d0d0d'", "display: 'standalone'", "start_url: './index.html'", "scope: './'"]) {
+    assert.ok(cfg.includes(needle), `vite.config.js manifest: falta ${needle}`);
+  }
+  for (const icono of ['pwa-192.png', 'pwa-512.png', 'pwa-maskable-512.png']) {
+    assert.ok(cfg.includes(icono) && existsSync(join(ROOT, 'public', icono)), `manifest: el icono ${icono} debe existir en public/ Y estar referenciado (Pitfall 6: iconos fantasma = manifest no instalable)`);
+  }
+  assert.ok(cfg.includes("globPatterns: ['**/*.{html,webmanifest,png,md}']"), 'vite.config.js: workbox.globPatterns debe cubrir html/webmanifest/png/md (SIN js/css: singlefile ya los inlinó y los borra)');
+  assert.ok(cfg.includes("navigateFallback: 'index.html'"), 'vite.config.js: falta workbox.navigateFallback');
+  assert.ok(cfg.includes('devOptions: { enabled: false }'), 'vite.config.js: devOptions.enabled false (SW apagado en vite dev)');
+});
+
+// pwa:file-guard — V2-PWA (gate: swRegister.js, plan 01-02 T2; constraint bloqueado: SW NO funciona bajo file://)
+await check('pwa:file-guard', ['src/player/swRegister.js'], () => {
+  const js = read('src/player/swRegister.js');
+  assert.ok(js.includes("location.protocol === 'https:'"), 'swRegister.js: falta el guard de protocolo https');
+  assert.ok(js.includes("location.hostname === 'localhost'") || js.includes("location.hostname === '127.0.0.1'"), 'swRegister.js: falta el guard localhost/127.0.0.1 (secure context — MDN register(): TypeError si scheme ≠ http/https)');
+  assert.ok(js.includes('registerSW'), 'swRegister.js: falta registerSW (virtual:pwa-register)');
+  const otros = srcJs().filter((f) => f.rel !== 'src/player/swRegister.js' && f.text.includes('navigator.serviceWorker'));
+  assert.strictEqual(otros.length, 0, `solo swRegister.js puede tocar navigator.serviceWorker — en: ${otros.map((f) => f.rel).join(', ')}`);
+});
+
+// pwa:icons — V2-PWA (gate: public/pwa-192.png, plan 01-02 T1)
+await check('pwa:icons', ['public/pwa-192.png'], () => {
+  const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  for (const f of ['public/pwa-192.png', 'public/pwa-512.png', 'public/pwa-maskable-512.png']) {
+    const buf = readFileSync(join(ROOT, f));
+    assert.ok(buf.subarray(0, 8).equals(PNG_SIG), `${f}: no es un PNG válido (firma)`);
+    assert.ok(buf.length > 200, `${f}: sospechosamente chico (${buf.length} bytes)`);
+  }
+});
+
+// pwa:dist-artifacts — V2-PWA (gate: dist/sw.js → PENDING hasta el primer build PWA del plan 01-02 T2)
+await check('pwa:dist-artifacts', ['dist/sw.js'], () => {
+  const sw = read('dist/sw.js');
+  assert.ok(sw.includes('precacheAndRoute'), 'dist/sw.js: falta precacheAndRoute (no es el artefacto PWA esperado — prueba de que es SW real, no basura)');
+  assert.ok(existsSync(join(ROOT, 'dist/manifest.webmanifest')), 'dist/: falta manifest.webmanifest');
+  const html = read('dist/index.html');
+  assert.ok(html.includes('rel="manifest"') && html.includes('./manifest.webmanifest'), 'dist/index.html: falta el link relativo al manifest (inyección del plugin con base ./)');
+  assert.ok(walk('dist', ['.js']).filter((f) => f.rel.startsWith('dist/workbox-')).length >= 1, 'dist/: falta el runtime workbox-*.js');
+});
+
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
 await check('build:dist', ['dist/index.html'], () => {
   const html = read('dist/index.html');
