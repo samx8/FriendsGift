@@ -48,3 +48,20 @@ antes de cambiar de máquina.
 - ✅ Los textos de los 3 sliders de contenido son lorem ipsum POR DECISIÓN de
   diseño (constraint del proyecto): no es contenido faltante — el regalo
   habla en fotos, música y muro.
+
+## Dos modos de entrega (v2)
+
+**Modo 1 — el regalo físico (doble click en `index.html`, file://):**
+Así como siempre: un solo HTML con TODO adentro (música, dibujos, notas). No hay
+instalación ni service worker — los navegadores no permiten service workers bajo
+file://, y no hacen falta: todo lo necesario ya viaja inline en la página. La
+consola NO muestra errores de SW.
+
+**Modo 2 — PWA instalable (si alguien hostea la carpeta):**
+Serví la carpeta `dist/` por http(s) (por ejemplo `npm install` una vez y luego
+`npx serve dist`, o cualquier hosting estático) y abrila en el navegador: aparece
+"Instalar app" → queda como app con el ícono punk, y el shell (HTML, iconos y
+activos ya cacheados) carga SIN internet. Honesto: la MÚSICA de Spotify
+SIEMPRE necesita internet (el audio es streaming del embed y NO se cachea),
+y sin sesión Premium logueada son previews de ~30 seg por tema — igual que
+en el modo físico.
