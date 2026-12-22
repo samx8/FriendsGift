@@ -1,0 +1,54 @@
+// src/styles/xp.css — V3-XP: chrome de ventana Windows XP VENDORIZADO y SCOPED (clases .punk-*).
+// Valores verbatim de .planning/references/calzonie/98.css (anatomía .window/.title-bar/.window-body,
+// fetch del research 02-RESEARCH.md). DESVÍO DOCUMENTADO: el fondo es var(--punk-charcoal) (tema
+// punk del regalo) en vez del silver de 98.css — el bevel 3D XP queda intacto.
+// PITFALL 1 (research): xp.css/98.css como paquetes npm traen fuentes EXTERNAS (archivos de fuente
+// pixelada) que rompen singlefile/file:// — por eso esto es CSS propio: sin hojas externas enlazadas,
+// sin url() a archivos de fuente, cero deps. La fuente es la del proyecto (var(--font-*)).
+// El JS jamás genera este chrome: es HTML ESTÁTICO en index.html (mus05).
+
+.punk-window {
+  background: var(--punk-charcoal);
+  padding: 3px;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+}
+.punk-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 2px 3px 3px;
+  background: linear-gradient(90deg, navy, #1084d0);
+  cursor: default;
+}
+.punk-title-bar.inactive { background: linear-gradient(90deg, grey, #b5b5b5); }
+.punk-title-bar-text {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-right: 24px;
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+.punk-title-bar-controls { display: flex; gap: 2px; }
+/* Glifos Minimize/Maximize/Close como spans DECORATIVOS (aria-hidden en el HTML): la ventana no
+   cierra de verdad — un <button> sin función sería una mentira de accesibilidad. SVG data-URI
+   tomados de la referencia 98.css (cero archivos externos). */
+.punk-title-bar-controls span {
+  display: block;
+  width: 16px;
+  height: 14px;
+  background: silver;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.punk-title-bar-controls span:nth-child(1) {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='6' height='2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h6v2H0z' fill='%23000'/%3E%3C/svg%3E");
+}
+.punk-title-bar-controls span:nth-child(2) {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='9' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h9v8H0z' fill='%23000'/%3E%3Cpath d='M1 1h7v6H1z' fill='%23C0C7C8'/%3E%3C/svg%3E");
+}
+.punk-title-bar-controls span:nth-child(3) {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h2v2H0zM6 0h2v2H6zM2 2h4v3H2zM0 5h2v2H0zM6 5h2v2H6z' fill='%23000'/%3E%3C/svg%3E");
+}
+.punk-window-body { margin: 8px; color: var(--punk-white); }
