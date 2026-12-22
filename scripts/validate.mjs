@@ -877,6 +877,194 @@ await check('build:dist', ['dist/index.html'], () => {
   assert.strictEqual(ilegales.length, 0, `dist/ tiene .js/.css sueltos fuera de la allowlist PWA (sw.js + workbox-*.js): ${ilegales.map((f) => f.rel).join(', ')}`);
 });
 
+// ── 14. Contrato Nyquist v3 (fase 02: P5 + ventanas XP + player flotante + banda sonora) ──
+// Los 13 checks nacen PENDING needsFiles-gated sobre archivos que los planes 02-02..02-05 CREAN.
+// Sus cuerpos son el CONTRATO verbatim que esos planes implementan (patrón v2, anti false-completion).
+
+// sync:unit — V3-SYNC (helpers del sync prebuild, unit en Node)
+await check('sync:unit', ['scripts/sync-tracks.mjs'], async () => {
+  const { extraerTrackIds } = await import('../scripts/sync-tracks.mjs');
+  const html = '<a href="spotify:track:3n3Ppam7vgaVa1iaRUc9Lp">x</a><b>spotify:track:3n3Ppam7vgaVa1iaRUc9Lp</b><i>spotify:track:00puTyrdNUrp5qf56syGqh</i>';
+  assert.deepStrictEqual(extraerTrackIds(html), ['3n3Ppam7vgaVa1iaRUc9Lp', '00puTyrdNUrp5qf56syGqh'], 'extraerTrackIds debe deduplicar conservando el orden de aparición');
+  assert.deepStrictEqual(extraerTrackIds('<p>sin tracks acá</p>'), [], 'HTML sin tracks → []');
+  assert.deepStrictEqual(extraerTrackIds('spotify:track:CORTO'), [], 'ID de 21 chars NO matchea (regex exacta de 22)');
+});
+
+// sync:tracks — V3-SYNC (prebuild en package.json + JSON cache con cota anti sync-mudo)
+await check('sync:tracks', ['package.json', 'src/data/playlist-tracks.json'], () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.ok(pkg.scripts && pkg.scripts.prebuild === 'node scripts/sync-tracks.mjs', 'package.json: falta "prebuild": "node scripts/sync-tracks.mjs" (el sync corre ANTES de vite build)');
+  const script = read('scripts/sync-tracks.mjs');
+  assert.ok(script.includes('length === 0') || script.includes('!ids.length'), 'sync-tracks.mjs: falta el fallback de cache (0 IDs → NO escribir, conservar el JSON previo, Pitfall 9)');
+  const arr = JSON.parse(read('src/data/playlist-tracks.json'));
+  assert.ok(Array.isArray(arr), 'src/data/playlist-tracks.json debe ser un array de IDs');
+  assert.ok(arr.length >= 20, `src/data/playlist-tracks.json con ${arr.length} IDs < cota 20 (sync mudo — Pitfall 9)`);
+  for (const id of arr) assert.ok(/^[A-Za-z0-9]{22}$/.test(id), `ID inválido en el JSON: "${id}" (deben ser 22 chars alfanuméricos)`);
+  assert.strictEqual(new Set(arr).size, arr.length, 'IDs duplicados en src/data/playlist-tracks.json');
+  const joint = srcJs().map((f) => f.text).join('\n') + '\n' + read('src/data/playlist-tracks.json');
+  for (const prohibido of ['innerHTML', 'appendChild(', 'removeChild(', '.destroy(', 'import(']) {
+    assert.strictEqual(count(joint, prohibido), 0, `PROHIBIDO en src/ (mus05): "${prohibido}" — el JSON es solo un array de IDs`);
+  }
+});
+
+// xp:windows — V3-XP (chrome XP vendorizado y scoped, cero fuentes externas)
+await check('xp:windows', ['src/styles/xp.css'], () => {
+  const css = read('src/styles/xp.css');
+  for (const cls of ['.punk-window', '.punk-title-bar', '.punk-title-bar-text', '.punk-title-bar-controls', '.punk-window-body']) {
+    assert.ok(css.includes(cls), `xp.css: falta la clase "${cls}"`);
+  }
+  assert.ok(css.includes('inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff'), 'xp.css: falta el bevel verbatim de 98.css en .punk-window');
+  assert.ok(/\.punk-title-bar[^}]*linear-gradient\(90deg/.test(css), 'xp.css: .punk-title-bar debe tener linear-gradient(90deg, …)');
+  assert.ok(/\.punk-title-bar[^}]*display:\s*flex/.test(css), 'xp.css: .punk-title-bar debe ser flex');
+  assert.ok(/\.punk-title-bar[^}]*justify-content:\s*space-between/.test(css), 'xp.css: .punk-title-bar debe repartir texto/controles (space-between)');
+  assert.ok(count(css, 'url(') >= 1, 'xp.css: faltan los glifos data-URI de los controles del title bar');
+  assert.strictEqual(count(css, '.woff'), 0, 'PROHIBIDO .woff en xp.css (Pitfall 1: fuentes externas rompen singlefile/file://)');
+  assert.strictEqual(count(css, '.ttf'), 0, 'PROHIBIDO .ttf en xp.css (Pitfall 1)');
+  assert.strictEqual(count(css, '@import'), 0, 'PROHIBIDO @import en xp.css (scoped: sin colisión de cascada)');
+});
+
+// p5:style — V3-P5 (lenguaje P5: diagonales/cortes/estrellas/jagged estático/cursors/reduced-motion)
+await check('p5:style', ['src/styles/p5.css', 'index.html'], () => {
+  const css = read('src/styles/p5.css');
+  assert.ok(css.includes('repeating-linear-gradient'), 'p5.css: faltan las diagonales (repeating-linear-gradient 115deg)');
+  assert.ok(css.includes('clip-path'), 'p5.css: faltan los cortes agresivos (clip-path)');
+  assert.ok(css.includes('radial-gradient'), 'p5.css: faltan las estrellas/halftone (radial-gradient)');
+  assert.ok(css.includes('cursor: url('), 'p5.css: falta el cursor custom (cursor: url(data:…))');
+  assert.ok(css.includes('transform'), 'p5.css: el jagged/wipe es transform-only');
+  assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'), 'p5.css: falta el opt-out prefers-reduced-motion (obligatorio en la capa decorativa)');
+  const html = read('index.html');
+  assert.ok(count(html, 'class="ch') >= 10, 'index.html: faltan los spans .ch PRE-ESCRITOS (texto jagged/ransom estático — mus05: el JS jamás los genera)');
+  assert.ok(html.includes('id="punk-wipe"'), 'index.html: falta el overlay #punk-wipe');
+});
+
+// p5:wipe — V3-P5 (wipe transform-only + trigger con reflow anti clase-zombi)
+await check('p5:wipe', ['src/styles/p5.css', 'src/views/slider.js'], () => {
+  const css = read('src/styles/p5.css');
+  assert.ok(css.includes('#punk-wipe'), 'p5.css: falta #punk-wipe');
+  assert.ok(css.includes('translateX(-130%)'), 'p5.css: los panes salen desde -130% (fuera de pantalla)');
+  assert.ok(css.includes('skewX('), 'p5.css: los panes van sesgados (skewX — gramática P5)');
+  assert.ok(css.includes('@keyframes'), 'p5.css: falta el @keyframes del wipe');
+  const html = read('index.html');
+  assert.ok(count(html, 'punk-wipe-pane') >= 2, 'index.html: #punk-wipe necesita ≥2 .punk-wipe-pane (rojo/negro/blanco)');
+  const js = read('src/views/slider.js');
+  assert.ok(js.includes('punk-wipe'), 'slider.js: falta el trigger del wipe (getElementById punk-wipe)');
+  assert.ok(js.includes('void'), 'slider.js: falta el reflow void offsetWidth (patrón anti clase-zombi del proyecto)');
+  assert.ok(js.includes("classList.add('go')"), "slider.js: falta classList.add('go') en el trigger");
+});
+
+// drag:unit — V3-DRAG (coerce + clamp testeables, módulo puro importable desde Node)
+await check('drag:unit', ['src/player/drag.js'], async () => {
+  const { coercePos, clampPos } = await import('../src/player/drag.js');
+  assert.deepStrictEqual(coercePos({ x: '120', y: 40 }, { x: 800, y: 600 }), { x: 120, y: 40 }, 'coercePos: strings numéricos se coercean');
+  assert.deepStrictEqual(coercePos({ x: null, y: 'basura' }, { x: 800, y: 600 }), { x: 0, y: 0 }, 'coercePos: no-numérico → 0 (Pitfall 16)');
+  assert.deepStrictEqual(coercePos({ x: 9999, y: -50 }, { x: 800, y: 600 }), { x: 800, y: 0 }, 'coercePos: clamp al viewport máximo');
+  assert.deepStrictEqual(clampPos({ x: 500, y: 500 }, { w: 900, h: 700 }, { w: 1000, h: 800 }), { x: 100, y: 300 }, 'clampPos: player de 900×700 dentro de 1000×800');
+  assert.deepStrictEqual(clampPos({ x: 50, y: 50 }, { w: 1200, h: 900 }, { w: 1000, h: 800 }), { x: 0, y: 0 }, 'clampPos: rect más grande que el viewport → 0 seguro (móvil)');
+});
+
+// player:drag — V3-DRAG (HOST con transform, sin reparenting, persistencia + clamp + resize)
+await check('player:drag', ['src/player/drag.js', 'src/main.js', 'src/styles/player.css'], () => {
+  const js = read('src/player/drag.js');
+  for (const needle of ['setPointerCapture', 'releasePointerCapture', 'pointercancel']) {
+    assert.ok(js.includes(needle), `drag.js: falta "${needle}" (drag pointer-events confiable — Pitfall 3)`);
+  }
+  const joint = srcJs().map((f) => f.text).join('\n');
+  for (const prohibido of ['appendChild(', 'removeChild(', 'innerHTML', '.destroy(']) {
+    assert.strictEqual(count(joint, prohibido), 0, `PROHIBIDO en src/ (mus05/R2): "${prohibido}"`);
+  }
+  const main = read('src/main.js');
+  assert.ok(main.includes('initPlayerDrag('), 'main.js: falta el wire initPlayerDrag en el boot');
+  assert.ok(js.includes("'playerPos'"), "drag.js: debe persistir con la clave 'playerPos' (→ punk:v1:playerPos)");
+  assert.ok(js.includes('save(KEY'), 'drag.js: falta save(KEY, …) tras el drag');
+  assert.ok(js.includes("addEventListener('resize'"), 'drag.js: falta el re-clamp en resize (Pitfall 4)');
+  const css = read('src/styles/player.css');
+  assert.ok(css.includes('var(--punk-x') && css.includes('var(--punk-y'), 'player.css: el transform del HOST debe usar var(--punk-x)/var(--punk-y)');
+  assert.strictEqual(count(css, 'touch-action'), 1, 'player.css: touch-action EXACTAMENTE 1 (solo el handle — el canvas queda intocable)');
+});
+
+// seek:unit — V3-PLAYER (math del seek clampada + pick random inyectable)
+await check('seek:unit', ['src/player/seekCore.js'], async () => {
+  const { seekSeconds, pickRandomTrack } = await import('../src/player/seekCore.js');
+  assert.strictEqual(seekSeconds({ positionMs: 30000, durationMs: 200000, delta: 10 }), 40, 'seekSeconds: ms→s con delta');
+  assert.strictEqual(seekSeconds({ positionMs: 195000, durationMs: 200000, delta: 10 }), 200, 'seekSeconds: no pasa la duración');
+  assert.strictEqual(seekSeconds({ positionMs: 5000, durationMs: 200000, delta: -10 }), 0, 'seekSeconds: no baja de 0');
+  assert.strictEqual(seekSeconds({ positionMs: undefined, durationMs: 200000, delta: 10 }), 10, 'seekSeconds: position faltante → 0 base');
+  assert.strictEqual(pickRandomTrack(['AAAAAAAAAAAAAAAAAAAAAA', 'BBBBBBBBBBBBBBBBBBBBBB'], () => 0), 'AAAAAAAAAAAAAAAAAAAAAA', 'pickRandomTrack: rand inyectable testeable');
+  assert.strictEqual(pickRandomTrack([], Math.random), null, 'pickRandomTrack: lista vacía → null (no-op honesto)');
+});
+
+// player:seek — V3-PLAYER (seek ± real con fallback honesto + superficie sin métodos fantasma)
+await check('player:seek', ['src/player/seekCore.js'], () => {
+  const js = read('src/player/playerCard.js');
+  const html = read('index.html');
+  for (const id of ['player-back', 'player-fwd', 'player-random']) {
+    assert.ok(html.includes(`id="${id}"`), `index.html: falta el botón ${id}`);
+  }
+  assert.ok(html.includes('aria-label="Atrasar 10 segundos"') && html.includes('aria-label="Adelantar 10 segundos"'), 'index.html: los aria-labels del seek deben decir la verdad ("10 segundos")');
+  assert.ok(js.includes('seekSeconds('), 'playerCard.js: falta el import/uso de seekSeconds (seekCore)');
+  assert.ok(js.includes('controller.seek('), 'playerCard.js: falta controller.seek( — el seek REAL de la IFrame API (verificado en el bridge)');
+  assert.ok(js.includes('positionMs') && js.includes('durationMs'), 'playerCard.js: falta el tracking de position/duration desde playback_update');
+  const joint = srcJs().map((f) => f.text).join('\n');
+  for (const fantasma of ['seekBackwards', 'seekForward', 'nextTrack', 'previousTrack']) {
+    assert.strictEqual(count(joint, fantasma), 0, `PROHIBIDO en src/: "${fantasma}" NO existe en la IFrame API (0 en el bridge — superficie honesta)`);
+  }
+  assert.ok(js.includes('controller.restart()'), 'playerCard.js: falta el fallback restart() en el seek-atrás desde ~0');
+});
+
+// player:shuffle — V3-SYNC/V3-PLAYER (aleatorio = loadEntity de un track del JSON del sync)
+await check('player:shuffle', ['src/player/seekCore.js'], () => {
+  const js = read('src/player/playerCard.js');
+  assert.ok(js.includes('from \'../data/playlist-tracks.json\''), 'playerCard.js: falta el import estático del JSON del sync');
+  assert.ok(js.includes('loadEntity(\'spotify:track:\'') || js.includes('loadUri(\'spotify:track:\''), "playerCard.js: falta la carga del track aleatorio (loadEntity 'spotify:track:'+id)");
+  assert.ok(js.includes('pickRandomTrack('), 'playerCard.js: falta pickRandomTrack (seekCore)');
+  assert.ok(js.includes('TRACKS_IDS.length'), 'playerCard.js: falta el no-op honesto con lista vacía (Pitfall: sin fingir)');
+  assert.strictEqual(count(js, '.destroy('), 0, 'PROHIBIDO .destroy( en playerCard.js (el shuffle jamás recrea el embed — R3)');
+  assert.strictEqual(count(js, 'createController'), 0, 'PROHIBIDO createController en playerCard.js (único call site: playerLayer.js — mus05)');
+});
+
+// player:progress — V3-PLAYER (barra de progreso real desde playback_update, transform-only)
+await check('player:progress', ['src/player/seekCore.js'], () => {
+  const html = read('index.html');
+  assert.ok(html.includes('class="punk-progress"') && html.includes('punk-progress-fill'), 'index.html: falta el slot .punk-progress con su fill');
+  assert.ok(html.includes('role="progressbar"'), 'index.html: .punk-progress debe ser role="progressbar"');
+  const js = read('src/player/playerCard.js');
+  assert.ok(js.includes('scaleX('), 'playerCard.js: el fill se mueve con scaleX (transform-only)');
+  assert.ok(js.includes('aria-valuenow'), 'playerCard.js: falta aria-valuenow del progreso');
+  const css = read('src/styles/player.css');
+  assert.ok(css.includes('.punk-progress') && css.includes('transform-origin: 0 50%'), 'player.css: falta .punk-progress-fill con transform-origin: 0 50%');
+  assert.strictEqual(count(css, 'transition: width'), 0, 'PROHIBIDO animar width en el progreso (solo transform)');
+  assert.strictEqual(count(css, 'transition: left'), 0, 'PROHIBIDO animar left en el progreso (solo transform)');
+});
+
+// player:track — V3-PLAYER (foco en la canción actual: título + artista REAL + carátula)
+await check('player:track', ['src/player/seekCore.js'], () => {
+  const html = read('index.html');
+  for (const id of ['player-track-title', 'player-track-artist', 'player-cover']) {
+    assert.ok(html.includes(`id="${id}"`), `index.html: falta el slot ${id} (track actual prominente)`);
+  }
+  const js = read('src/player/playerCard.js');
+  assert.ok(js.includes('player-track-title') && js.includes('player-track-artist'), 'playerCard.js: falta el wiring del track prominente');
+  assert.ok(js.includes("' - '"), "playerCard.js: el artista SOLO se muestra si el título parsea 'Artista - Tema' (sin inventar datos)");
+  assert.ok(js.includes('ultimaUri'), 'playerCard.js: el dedupe por URI debe conservarse (playback_update dispara ~1/seg)');
+});
+
+// banda:slots — V3-BANDA (playlist activa + guardadas como cards clickeables, slots estáticos)
+await check('banda:slots', ['index.html', 'src/playlists/banda.js'], () => {
+  const html = read('index.html');
+  for (const id of ['banda-active', 'banda-active-cover', 'banda-active-name']) {
+    assert.ok(html.includes(`id="${id}"`), `index.html: falta el slot ${id} (playlist activa bajo el embed)`);
+  }
+  assert.ok(count(html, 'banda-item') >= 8, 'index.html: faltan los ≥8 slots estáticos .banda-item (patrón note-card)');
+  assert.ok(html.includes('banda-more'), 'index.html: falta el contador "+X más" del cap honesto');
+  const js = read('src/playlists/banda.js');
+  assert.ok(js.includes('setPlaylist('), 'banda.js: el click debe llamar setPlaylist(id) (cero recreación del embed)');
+  assert.ok(js.includes('resolveMeta('), 'banda.js: falta resolveMeta para la carátula de la activa (oEmbed)');
+  assert.ok(js.includes('recortarGuardadas'), 'banda.js: falta el recorte de guardadas (cap BANDA_MAX)');
+  for (const prohibido of ['appendChild(', 'removeChild(', 'innerHTML']) {
+    assert.strictEqual(count(js, prohibido), 0, `PROHIBIDO en banda.js (mus05): "${prohibido}" — solo setAttribute/textContent/classList/hidden`);
+  }
+});
+
 // ── Reporte final ─────────────────────────────────────────────────────────────────
 let fail = 0, ok = 0, pend = 0;
 for (const r of results) {
