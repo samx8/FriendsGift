@@ -49,6 +49,22 @@ antes de cambiar de máquina.
   diseño (constraint del proyecto): no es contenido faltante — el regalo
   habla en fotos, música y muro.
 
+## Novedades v3 — ventanas XP, player flotante y más
+- **Ventanas XP**: cada slide vive en una ventana retro (title bar, botones,
+  borde 3D) con estética Persona 5: diagonales, estrellas, cortes y letras
+  jagged. Las transiciones entre slides tienen un "wipe" de tres franjas.
+- **Player flotante**: el reproductor es una ventana que podés ARRASTRAR por
+  toda la pantalla desde su barra de título ("♪ LA BANDA SONORA —
+  ARRASTRÁME"). Donde la dejes, queda: se recuerda aunque cierres el regalo.
+- **Buscar dentro del tema**: botones «10 / 10» para atrasar o adelantar 10
+  segundos; una barra muestra el progreso del tema.
+- **Tema aleatorio**: el botón ⚄ salta a un tema al azar de tu playlist. La
+  lista de temas se actualiza sola al construir el regalo (`npm run build`).
+  Nota honesta: al saltar a un tema suelto, al terminar se pausa — tocá ⚄ de
+  nuevo para otro tema.
+- **Banda sonora**: en el slide 5, debajo del reproductor grande, ves qué
+  playlist está sonando y tus playlists guardadas: un click cambia entre ellas.
+
 ## Dos modos de entrega (v2)
 
 **Modo 1 — el regalo físico (doble click en `index.html`, file://):**
