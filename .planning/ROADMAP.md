@@ -31,8 +31,8 @@
 
 ### Phase 1: Responsive + PWA + rejigue UI/UX (idea v2)
 
-**Goal:** [To be planned]
-**Requirements**: TBD
+**Goal:** Evolucionar el regalo punk v1.0 a v2: responsive móvil/tablet, PWA instalable coexistiendo con el modo file:// (LEEME documenta ambos), UI/UX con bordes/hovers/focus en todos los componentes, embed de Spotify visible SOLO en su slider (CSS only), reproductor personalizado vertical izquierdo con carátula/botones/metadata (superficie REAL de la IFrame API), playlist default preservada — suite Nyquist siempre verde y reglas de oro intactas (mus05, player en capa raíz, toBlob, sin confirm()).
+**Requirements**: V2-RESP, V2-TOOL, V2-PWA, V2-UIUX, V2-EMBED, V2-PLAYER, V2-PLST
 **Depends on:** None (apertura del milestone post-v1.0)
 **Plans:** 0 plans
 
