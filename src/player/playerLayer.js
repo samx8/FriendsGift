@@ -2,6 +2,7 @@
 // Top-level 100% libre de APIs del browser (window/document/storage): este módulo se importa también en Node (validate.mjs).
 // CONTRATO (MUS-05): createController se ejecuta EXACTAMENTE 1 vez por sesión; el iframe NUNCA se
 // destruye, recrea ni reparenta. Cambiar playlist = requestLoad(uri) → controller.loadEntity(uri).
+import { initPlayerCard } from './playerCard.js';
 let controller = null;    // único por sesión
 let pendingPlay = false;  // el gate se clickeó ANTES del evento 'ready' (Pitfall 2)
 let pendingLoad = null;   // cambio de playlist pedido antes de 'ready'
@@ -37,6 +38,7 @@ function setup(IFrameAPI) {
   const options = { uri: playlistUriActual, width: '352', height: '352' }; // MUS-01: 352px con portada + lista de tracks
   const callback = (EmbedController) => {
     controller = EmbedController;
+    initPlayerCard(EmbedController); // V2-PLAYER: card compacta (una vez, con el controller ÚNICO)
     EmbedController.addListener('ready', () => {
       readyFired = true;
       document.body.classList.add('player-ready');

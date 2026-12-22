@@ -65,3 +65,12 @@ activos ya cacheados) carga SIN internet. Honesto: la MÚSICA de Spotify
 SIEMPRE necesita internet (el audio es streaming del embed y NO se cachea),
 y sin sesión Premium logueada son previews de ~30 seg por tema — igual que
 en el modo físico.
+
+## Reproductor compacto (v2) — qué puede y qué no
+El reproductor de la izquierda responde a la API pública del embed de Spotify:
+- ✅ Play/pausa (▶ / ❚❚) y reiniciar el tema actual (⟲).
+- ✅ Carátula y nombre del tema (vía oEmbed público de Spotify).
+- ✅ Un click en el reproductor te lleva al slide de la playlist.
+- ❌ Siguiente/anterior dentro de la playlist y volumen: la API del embed
+  NO los expone (verificado contra el SDK vigente) — para eso usá los
+  controles del recuadro grande (slide 5) o el propio Spotify.
