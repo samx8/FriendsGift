@@ -1,11 +1,11 @@
-// src/styles/xp.css — V3-XP: chrome de ventana Windows XP VENDORIZADO y SCOPED (clases .punk-*).
-// Valores verbatim de .planning/references/calzonie/98.css (anatomía .window/.title-bar/.window-body,
-// fetch del research 02-RESEARCH.md). DESVÍO DOCUMENTADO: el fondo es var(--punk-charcoal) (tema
-// punk del regalo) en vez del silver de 98.css — el bevel 3D XP queda intacto.
-// PITFALL 1 (research): xp.css/98.css como paquetes npm traen fuentes EXTERNAS (archivos de fuente
-// pixelada) que rompen singlefile/file:// — por eso esto es CSS propio: sin hojas externas enlazadas,
-// sin url() a archivos de fuente, cero deps. La fuente es la del proyecto (var(--font-*)).
-// El JS jamás genera este chrome: es HTML ESTÁTICO en index.html (mus05).
+/* src/styles/xp.css — V3-XP: chrome de ventana Windows XP VENDORIZADO y SCOPED (clases .punk-*).
+   Valores verbatim de .planning/references/calzonie/98.css (anatomía .window/.title-bar/.window-body,
+   fetch del research 02-RESEARCH.md). DESVÍO DOCUMENTADO: el fondo es var(--punk-charcoal) (tema
+   punk del regalo) en vez del silver de 98.css — el bevel 3D XP queda intacto.
+   PITFALL 1 (research): xp.css/98.css como paquetes npm traen fuentes EXTERNAS (archivos de fuente
+   pixelada) que rompen singlefile/file:// — por eso esto es CSS propio: sin hojas externas enlazadas,
+   sin url() a archivos de fuente, cero deps. La fuente es la del proyecto (var(--font-*)).
+   El JS jamás genera este chrome: es HTML ESTÁTICO en index.html (mus05). */
 
 .punk-window {
   background: var(--punk-charcoal);

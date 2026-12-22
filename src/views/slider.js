@@ -75,6 +75,14 @@ export function initSlider() {
       const esSpotify = current === spotifyPos;
       layer.classList.toggle('embed-hidden', !esSpotify);
     }
+    // V3-P5: wipe de transición entre slides (panes estáticos + animación transform-only en p5.css).
+    // Reflow para reiniciar la animación (patrón anti clase-zombi del proyecto).
+    const wipe = document.getElementById('punk-wipe');
+    if (wipe && current !== prev) {
+      wipe.classList.remove('go');
+      void wipe.offsetWidth;
+      wipe.classList.add('go');
+    }
   };
 
   // NAV-01: botones nativos — la activación NO mueve el foco (regla APG; sin .focus() tras navegar)

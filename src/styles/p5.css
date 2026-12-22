@@ -1,0 +1,89 @@
+/* src/styles/p5.css — V3-P5: capa Persona 5 (lenguaje visual de .planning/references/p5-portfolio).
+   Diagonales 115deg, halftone/estrellas, cortes clip-path, texto jagged (.ch ESTÁTICOS del HTML —
+   el JS jamás los genera, mus05), cursors custom data-URI y wipe de transición entre slides.
+   REGLAS DEL PROYECTO: animar SOLO transform/opacity (jitter/wipe son transform); opt-out
+   prefers-reduced-motion OBLIGATORIO en toda animación decorativa; sin texturas animadas de fondo.
+   Esta capa entra en la cascada DESPUÉS de xp.css y ANTES de responsive.css (uiux.css sigue última). */
+
+/* ── Diagonales P5 (estáticas — el drift de background-position viola la regla transform/opacity) ── */
+.view[data-view="1"] .punk-window-body {
+  background-image: repeating-linear-gradient(115deg,
+    rgba(224, 30, 30, .10) 0 46px, transparent 46px 52px,
+    rgba(224, 30, 30, .05) 52px 120px, transparent 120px 126px);
+}
+/* Halftone/estrellas de la referencia (radial-gradient tileado, estático) */
+.view[data-view="2"] .punk-window-body {
+  background-image: radial-gradient(circle, rgba(242, 239, 233, .13) 1.6px, transparent 1.7px);
+  background-size: 14px 14px;
+}
+
+/* ── Estrellas puntuales estáticas (transform rotate fijo — sin animación, reduced-motion safe) ── */
+.p5-star {
+  position: absolute;
+  color: var(--punk-white);
+  font-size: 22px;
+  opacity: .5;
+  pointer-events: none;
+  transform: rotate(-14deg);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, .6);
+}
+.p5-star.p5-star-red { color: var(--punk-red); transform: rotate(12deg); }
+
+/* ── Cortes agresivos (clip-path de la referencia) — SOLO vistas de texto/fotos; el player (5) y
+   los tableros (6) quedan SIN clip para no recortar inputs/canvas ── */
+.view[data-view="1"] .punk-window-body,
+.view[data-view="2"] .punk-window-body,
+.view[data-view="3"] .punk-window-body,
+.view[data-view="4"] .punk-window-body {
+  clip-path: polygon(0 4%, 2% 0, 100% 0, 100% 94%, 98% 100%, 0 100%);
+}
+.photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 78%, var(--punk-red) 78.5%);
+  pointer-events: none;
+}
+
+/* ── Texto jagged/ransom: spans .ch PRE-ESCRITOS en index.html (offsets estáticos por nth-child,
+   transform-only, sin animación → reduced-motion safe por diseño) ── */
+.ransom .ch { display: inline-block; }
+.ransom .ch:nth-child(2n) { transform: rotate(-2deg) translateY(-1px); }
+.ransom .ch:nth-child(3n) { transform: rotate(2deg) translateY(1px); }
+.ransom .ch:nth-child(5n) { transform: skewX(-6deg) rotate(-1deg); }
+.ransom .ch.box { background: var(--punk-black); color: var(--punk-white); padding: 0 .06em; margin: 0 .02em; }
+.ransom .ch.red { color: var(--punk-red); text-shadow: 1px 1px 0 var(--punk-black); }
+
+/* ── Cursors custom (data-URI SVG punk — cero archivos; solo pointer fino: táctil no usa cursor) ── */
+@media (pointer: fine) {
+  .punk-title-bar,
+  #view-nav button {
+    cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24'%3E%3Cpath d='M2 1 L2 18 L7 14 L10 21 L13 19 L10 13 L16 12 Z' fill='%23e01e1e' stroke='%230d0d0d' stroke-width='1.5'/%3E%3C/svg%3E") 2 1, auto;
+  }
+}
+
+/* ── Wipe de transición entre slides (3 panes skewX transform-only — patrón wipeAcross P5) ── */
+#punk-wipe { position: fixed; inset: -10%; z-index: 90; pointer-events: none; }
+#punk-wipe .punk-wipe-pane {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-130%) skewX(-20deg);
+  will-change: transform;
+}
+#punk-wipe .punk-wipe-pane:nth-child(1) { background: var(--punk-red); }
+#punk-wipe .punk-wipe-pane:nth-child(2) { background: var(--punk-black); animation-delay: .04s; }
+#punk-wipe .punk-wipe-pane:nth-child(3) { background: var(--punk-white); animation-delay: .08s; }
+#punk-wipe.go .punk-wipe-pane { animation: punkWipe .5s cubic-bezier(.75, 0, .2, 1) forwards; }
+@keyframes punkWipe {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  45% { transform: translateX(0%) skewX(-20deg); }
+  55% { transform: translateX(0%) skewX(-20deg); }
+  100% { transform: translateX(130%) skewX(-20deg); }
+}
+
+/* ── Opt-out reduced-motion: las animaciones DECORATIVAS mueren; las funcionales del player
+   (collapse/embed, en player.css) no se tocan ── */
+@media (prefers-reduced-motion: reduce) {
+  #punk-wipe .punk-wipe-pane { animation: none !important; }
+  .ransom .ch { transform: none !important; }
+}
