@@ -2,16 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 04-03-PLAN.md
-last_updated: "2026-12-22T01:05:36.062Z"
-last_activity: "2026-12-22 — Plan 04-03 completado (cierre del milestone v1.0 en lo automatizable: public/LEEME.md viaja a dist/ en cada build; suite 38 ok · 0 pendientes · 0 fallas; EST-03 marked-complete → 34/34 requisitos v1; checkpoint UAT auto-aprobado con 14 pasos pending-human-device-test)"
+current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
+current_plan: 2
+status: executing
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-12-22T20:36:12.653Z"
+last_activity: 2026-12-22
 progress:
-  total_phases: 4
-  completed_phases: 4
-  total_plans: 13
-  completed_plans: 13
-  percent: 100
+  total_phases: 1
+  completed_phases: 0
+  total_plans: 5
+  completed_plans: 1
+  percent: 20
 ---
 
 # Project State
@@ -21,23 +23,24 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** MILESTONE v1.0 COMPLETO en lo automatizable (13/13 planes; suite 38 ok · 0 pendientes · 0 fallas): public/LEEME.md (README del regalo) viaja a dist/ en cada build (readme:gift ✅ + delivery:readme-dist ✅), EST-03 marked-complete con la suite en verde → 34/34 requisitos v1 Complete; checkpoint 04-03 auto-aprobado en auto mode con el flujo de entrega real (copiar dist/ → doble click → música/sliders/tableros/persistencia file://) registrado como 14 pasos pending-human-device-test en 04-03-UAT.md — sigue: /gsd-verify-work 4 + /gsd-complete-milestone (y el usuario recorre la UAT en su dispositivo)
+**Current focus:** FASE v2 (Responsive + PWA + rejigue UI/UX idea v2, 5 planes) — Plan 01-01 completo: contrato Nyquist v2 declarado ANTES de los artefactos (4ta aplicación del patrón Wave 0; suite 48 checks = 38 ok · 10 pendientes · 0 fallas, jamás roja). Los 10 checks nuevos nacen ⏭ PENDING needsFiles-gated sobre los artefactos de 01-02..01-05 (anti false-completion); mus02:config afirma el ID exacto de la playlist → V2-PLST es el único requirement con check ✅ HOY; build:dist con allowlist PWA (Pitfall 1 blindado antes de instalar vite-plugin-pwa). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos, UAT sensorial pendiente del dispositivo)
 
 ## Current Position
 
-Phase: 4 of 4 (Pulido Punk + Entrega) — 3/3 planes ejecutados
-Plan: 3 of 3 in current phase (04-03 completo — fase y milestone cerrados en lo automatizable; sigue /gsd-complete-milestone)
-Status: CIERRE DEL MILESTONE con suite COMPLETA (38 ok · 0 pendientes · 0 fallas, exit 0 — primera vez 38/38): public/LEEME.md verbatim del contrato (9 needles de readme:gift: doble click, previews, 30 seg, DEFAULT_PLAYLIST_URL línea 6, DEFAULT_PHOTOS línea 20, PEGÁ ACÁ ×3, npm install, npm run build, localStorage) + checklist de entrega con inventario DECIDIDO (playlist/fotos pendientes documentadas, lorem = decisión de diseño); Vite 8 copia public/ → dist/LEEME.md byte-idéntico (build fresco: index.html 40.31 kB + LEEME.md 2.67 kB, 13 stickers sobreviven el inline); EST-03 marked-complete con doble verificación de suite (npm run validate + node scripts/validate.mjs) → REQUIREMENTS.md 34/34 v1 Complete, 0 checkboxes abiertos; checkpoint UAT auto-aprobado (auto mode): lo dispositivo (look zine, doble click file://, persistencia bajo file:// — implementation-defined WHATWG, playback con sesión real del receptor, LEEME con ojos de receptor) queda en 04-03-UAT.md
-Last activity: 2026-12-22 — Plan 04-03 completado (cierre del milestone v1.0 en lo automatizable: public/LEEME.md viaja a dist/ en cada build; suite 38 ok · 0 pendientes · 0 fallas; EST-03 marked-complete → 34/34 requisitos v1; checkpoint UAT auto-aprobado con 14 pasos pending-human-device-test)
+Current Phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
+Total Plans in Phase: 5
+Current Plan: 2
+Status: Ready to execute (01-01 completo → sigue 01-02: PWA)
+Last activity: 2026-12-22
 
-Progress: [██████████] 100%
+Progress: [██░░░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
+- Total plans completed: 14
 - Average duration: 3 min
-- Total execution time: 37 min
+- Total execution time: 40 min
 
 **By Phase:**
 
@@ -47,9 +50,10 @@ Progress: [██████████] 100%
 | Phase 02 | 3/3 | 7 min | 2 min |
 | Phase 03 | 3/3 | 7 min | 2 min |
 | Phase 04 | 3/3 | 9 min | 3 min |
+| Phase 01 v2 | 1/5 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (2 min), 03-03 (3 min), 04-01 (2 min), 04-02 (3 min), 04-03 (4 min)
+- Last 5 plans: 03-03 (3 min), 04-01 (2 min), 04-02 (3 min), 04-03 (4 min), 01-01v2 (3 min)
 - Trend: —
 
 **Plan metrics:**
@@ -62,11 +66,12 @@ Progress: [██████████] 100%
 | Phase 02 P02 | 2 min | 2 tasks | 5 files |
 | Phase 02 P03 | 2 min | 3 tasks | 4 files |
 | Phase 03 P01 | 2 min | 2 tasks | 2 files |
-| Phase 03 P02 | 2 min | 3 tasks | 5 files |
+| Phase 03 P02 | 3 min | 3 tasks | 5 files |
 | Phase 03 P03 | 3 min | 2 tasks | 4 files |
 | Phase 04 P01 | 2 min | 2 tasks | 1 file |
 | Phase 04 P02 | 3 min | 2 tasks | 3 files |
 | Phase 04 P03 | 4 min | 3 tasks | 3 files |
+| Phase 01v2 P01 | 3 min | 2 tasks | 1 file |
 
 *Updated after each plan completion*
 
@@ -118,6 +123,10 @@ Recent decisions affecting current work:
 - [Phase 04]: LEEME del regalo vive en public/ y VIAJA a dist/ en cada build (Vite copia public/ as-is; delivery:readme-dist audita dist fresco) — jamas escribir directo en dist/ (emptyOutDir lo borra)
 - [Phase 04]: EST-03 marked-complete SOLO con la suite 38/0/0 verificada dos veces (anti false-completion) — milestone v1.0 cerrado en lo automatizable: 34/34 requisitos v1 Complete; sensorial queda en 04-03-UAT.md (14 pasos pending-human-device-test)
 - [Phase 04]: Checkpoint 04-03 auto-aprobado en auto mode: suite 38/38 + build fresco con dist/LEEME.md verificados en vivo por el agente; doble click file://, persistencia localStorage file:// (implementation-defined) y playback con sesion real quedan para el dispositivo del receptor
+- [Phase 01 v2]: Wave 0 (patron del proyecto): el contrato de verificacion de la fase v2 se declara ANTES de que exista cualquier artefacto — 10 checks nuevos nacen PENDING needsFiles-gated sobre archivos de planes 01-02..01-05 (anti false-completion: ningun requirement se marca completo con check PENDING)
+- [Phase 01 v2]: Los cuerpos de los 10 checks nuevos son CONTRATO verbatim para los planes 01-02..01-05: esos planes implementan los artefactos EXACTAMENTE para pasar sus checks al primer corrida (patron v1: boards.css verbatim = 35/35 sin auto-fixes)
+- [Phase 01 v2]: Extensiones count-NEUTRO que pasan HOY: mus02:config afirma el ID exacto 3ireYkOVjK08uKwmUKOo8p de la playlist default (V2-PLST verificable, unico requirement con check OK en este plan) y build:dist con allowlist PWA (dist/sw.js + workbox-*.js) — aritmetica de suite sin cambios en 01-01: 38 ok · 10 pendientes · 0 fallas
+- [Phase 01 v2]: build:dist blindado contra Pitfall 1 del research ANTES de instalar vite-plugin-pwa: cuando 01-02 instale el plugin, el build emitira sw.js/workbox sin poner la suite roja
 
 ### Roadmap Evolution
 
@@ -135,6 +144,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-22T00:55:25.845Z
-Stopped at: Completed 04-03-PLAN.md
+Last session: 2026-12-22T20:36:12.641Z
+Stopped at: Completed 01-01-PLAN.md
 Resume file: None
