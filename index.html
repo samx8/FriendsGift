@@ -15,7 +15,7 @@
       background: #0d0d0d; color: #f2efe9; cursor: pointer;
       text-align: center;
     }
-    .player-layer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; }
+    .player-layer { position: fixed; left: 0; top: 0; z-index: 50; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,20 +159,28 @@
   </nav>
 
   <!-- R2: CAPA RAÍZ PERSISTENTE — HERMANA de #view-container (después de </main>), nunca hija.
-       Cambiar de vista jamás toca este subárbol. Colapsar = clase CSS, nunca remover/reparentar. -->
+       Cambiar de vista jamás toca este subárbol. Colapsar = clase CSS, nunca remover/reparentar.
+       V3-DRAG: la ventana XP con title-bar es el HANDLE de drag (drag.js mueve el HOST con
+       transform — el iframe jamás se recrea/reparenta). -->
   <aside class="player-layer">
-    <div class="player-panel cardboard">
-      <div class="player-embed-slot">
-        <!-- El SDK REEMPLAZA este div por el iframe real (mismo id). El CSS de colapso apunta al WRAPPER. -->
-        <div id="embed-iframe"></div>
+    <div class="player-panel cardboard punk-window">
+      <div class="punk-title-bar player-drag-handle">
+        <span class="punk-title-bar-text">♪ LA BANDA SONORA — ARRASTRÁME</span>
+        <span class="punk-title-bar-controls" aria-hidden="true"><span></span><span></span><span></span></span>
       </div>
-      <div class="player-card">
-        <!-- V2-PLAYER: slots ESTÁTICOS — el JS SOLO setea atributos/textContent (mus05: nunca genera DOM). -->
-        <img id="player-cover" class="player-cover" alt="Carátula del tema" width="96" height="96">
-        <span id="player-track" aria-live="polite"></span>
-        <div class="player-btns">
-          <button id="player-playpause" class="player-btn" aria-label="Reproducir o pausar">▶</button>
-          <button id="player-restart" class="player-btn" aria-label="Reiniciar el tema actual">⟲</button>
+      <div class="punk-window-body player-body">
+        <div class="player-embed-slot">
+          <!-- El SDK REEMPLAZA este div por el iframe real (mismo id). El CSS de colapso apunta al WRAPPER. -->
+          <div id="embed-iframe"></div>
+        </div>
+        <div class="player-card">
+          <!-- V2-PLAYER: slots ESTÁTICOS — el JS SOLO setea atributos/textContent (mus05: nunca genera DOM). -->
+          <img id="player-cover" class="player-cover" alt="Carátula del tema" width="96" height="96">
+          <span id="player-track" aria-live="polite"></span>
+          <div class="player-btns">
+            <button id="player-playpause" class="player-btn" aria-label="Reproducir o pausar">▶</button>
+            <button id="player-restart" class="player-btn" aria-label="Reiniciar el tema actual">⟲</button>
+          </div>
         </div>
       </div>
     </div>
