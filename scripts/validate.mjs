@@ -56,6 +56,7 @@ await check('mus02:config', ['src/config.js'], () => {
   assert.ok(cfg.includes('export const DEFAULT_PLAYLIST_URL'), 'src/config.js: falta export const DEFAULT_PLAYLIST_URL');
   assert.ok(cfg.includes('PEGÁ ACÁ'), 'src/config.js: falta el comentario prominente "PEGÁ ACÁ" (MUS-02)');
   assert.ok(cfg.includes('open.spotify.com'), 'src/config.js: DEFAULT_PLAYLIST_URL debe apuntar a open.spotify.com');
+  assert.ok(cfg.includes('3ireYkOVjK08uKwmUKOo8p'), 'src/config.js: la playlist default del regalo debe seguir conectada (V2-PLST — commit 7f81daa, el receptor agregará más canciones después)');
 });
 
 // ── 4. MUS-03: normalizador de playlists (unit — función pura importada en Node) ──
@@ -868,8 +869,12 @@ await check('build:dist', ['dist/index.html'], () => {
   assert.ok(!html.includes('src="/src/main.js"'), 'dist/index.html: sigue referenciando /src/main.js externo → singlefile no corrió');
   assert.ok(html.length > 2500, `dist/index.html demasiado chico (${html.length} chars)`);
   assert.ok(html.includes('id="embed-iframe"'), 'dist/index.html: la estructura (#embed-iframe) no sobrevivió el build');
+  // Allowlist PWA (Phase 1 v2): vite-plugin-pwa emite sw.js + workbox-<hash>.js como archivos sueltos
+  // (estrategia generateSW — Pitfall 1 del research). Son los ÚNICOS .js/.css permitidos en dist/;
+  // cualquier otro suelto sigue siendo build roto para file://.
   const sueltos = walk('dist', ['.js', '.css']);
-  assert.strictEqual(sueltos.length, 0, `dist/ tiene archivos sueltos (.js/.css) → build roto para file://: ${sueltos.map((f) => f.rel).join(', ')}`);
+  const ilegales = sueltos.filter((f) => f.rel !== 'dist/sw.js' && !/^dist\/workbox-[\w.-]+\.js$/.test(f.rel));
+  assert.strictEqual(ilegales.length, 0, `dist/ tiene .js/.css sueltos fuera de la allowlist PWA (sw.js + workbox-*.js): ${ilegales.map((f) => f.rel).join(', ')}`);
 });
 
 // ── Reporte final ─────────────────────────────────────────────────────────────────
