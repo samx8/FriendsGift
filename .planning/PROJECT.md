@@ -23,12 +23,14 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 - ✓ Navegacion accesible W3C APG (aria-live, dots aria-disabled, guard de foco isTypingTarget) — Phase 2
 - ✓ Tablero de grafiti: trazos vectoriales normalizados, brush/spray/eraser, undo LIFO mixto, overlay punk, export PNG con fondo, persistencia con coerción corrupto — Phase 3
 - ✓ Tablero de notas: draft debounced 500ms, 8 slots con fecha, export imagen con fuente zine — Phase 3
+- ✓ Pulido zine: 13 stickers/collage CSS-only (tape, clip-path, rayo SVG, wobble reduced-motion) — Phase 4
+- ✓ README del regalo (public/LEEME.md) que viaja a dist/ en cada build + suite 38 checks — Phase 4
 
 ### Active
 
 <!-- Current scope. Building toward these. -->
 
-- [ ] Stickers/collage zine + verificacion del flujo real de entrega + README del regalo — Phase 4
+(None — milestone v1.0 completo en lo automatizable. Pendiente del usuario: recorrer los UATs de dispositivo (01-04, 02-03, 03-03, 04-03) y proveer la playlist default definitiva en `DEFAULT_PLAYLIST_URL`.)
 
 ### Out of Scope
 
@@ -65,4 +67,4 @@ Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables co
 | Reproductor de musica fuera del ciclo de vida de los sliders | La musica debe seguir sonando al cambiar de slider | — Pending |
 
 ---
-*Last updated: 2026-12-22 after Phase 3*
+*Last updated: 2026-12-22 after milestone v1.0 (all 4 phases)*
