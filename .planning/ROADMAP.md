@@ -51,13 +51,17 @@ Plans:
 
 ### Phase 2: Rejigue P5 + ventanas XP + player flotante (idea v3)
 
-**Goal:** [To be planned]
-**Requirements**: TBD
+**Goal:** Evolucionar el regalo punk v2 a v3: lenguaje UI/UX Persona 5 (diagonales, estrellas, cortes agresivos, texto jagged, cursors, wipe), sliders presentados como ventanas Windows XP (chrome vendorizado scoped, cero fuentes externas), reproductor flotante en ventana XP ARRASTRABLE con posición persistida (transform sobre el HOST, iframe jamás recreado), mejoras del player (foco en el track actual, seek ±10s con controller.seek verificado, shuffle real vía sync en build del embed público → JSON → loadEntity, barra de progreso real) y slider banda sonora con playlist activa + guardadas como cards clickeables — suite Nyquist jamás roja y reglas de oro intactas (mus05, player en capa raíz, toBlob, sin confirm()).
+**Requirements**: V3-P5, V3-XP, V3-DRAG, V3-PLAYER, V3-SYNC, V3-BANDA
 **Depends on:** Phase 1
-**Plans:** 0 plans
+**Plans:** 5 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 2 to break down)
+- [ ] 02-01-PLAN.md — Wave 0: contrato Nyquist v3 (13 checks PENDING needsFiles-gated) + sync prebuild shuffle (scripts/sync-tracks.mjs + package.json prebuild + src/data/playlist-tracks.json cache) — suite 50·11·0
+- [ ] 02-02-PLAN.md — Ventanas XP vendorizadas (xp.css scoped, bevel verbatim 98.css) + capa P5 (p5.css: diagonales/estrellas/cortes/jagged .ch estáticos/cursors/wipe con reduced-motion) + chrome estático en index.html + trigger wipe en slider.js
+- [ ] 02-03-PLAN.md — Player flotante arrastrable (drag.js: coercePos/clampPos unit + pointer capture + umbral click-vs-drag + persist punk:v1:playerPos + clamp boot/drag/resize; title-bar handle XP; transform del HOST)
+- [ ] 02-04-PLAN.md — Mejoras del player (seekCore.js unit + card XP: foco track actual, seek ±10s con clamp y fallback restart, aleatorio loadEntity sobre el JSON del sync, barra de progreso scaleX desde playback_update)
+- [ ] 02-05-PLAN.md — Banda sonora (banda.js: activa oEmbed + guardadas clickeables con cap 8, slots estáticos) + verificación doble 61·0·0 ×2 + sweep reglas de oro + LEEME v3 + checkpoint UAT
 
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
