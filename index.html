@@ -87,6 +87,24 @@
           </div>
           <span id="playlist-msg" role="status"></span>
         </form>
+        <!-- V3-BANDA: banda sonora bajo el embed — playlist activa + guardadas como cards clickeables.
+             Slots ESTÁTICOS (patrón note-card): banda.js solo togglea hidden y setea contenido (mus05). -->
+        <div class="banda" id="banda-listado">
+          <div class="banda-active banda-card" id="banda-active">
+            <img id="banda-active-cover" class="banda-cover" alt="Carátula de la playlist activa" width="56" height="56">
+            <span class="banda-labels"><span class="banda-kicker">sonando ahora</span><span id="banda-active-name" class="banda-name"></span></span>
+          </div>
+          <span class="banda-kicker banda-saved-title">playlists guardadas</span>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <button type="button" class="banda-item" data-id="" hidden><span class="banda-name"></span><span class="banda-meta"></span></button>
+          <span id="banda-more" class="banda-kicker" hidden></span>
+        </div>
       </div></div>
       <span class="sticker st-tape st-rot-r st-pos-tr" aria-hidden="true">subí el volumen</span>
       <span class="sticker st-pin st-rot-l st-pos-bl" aria-hidden="true">para los oídos</span>

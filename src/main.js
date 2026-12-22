@@ -7,6 +7,7 @@ import { initCollapse } from './player/collapse.js';
 import { initPlayerDrag } from './player/drag.js';
 import { initSlider } from './views/slider.js';
 import { initBoards } from './views/boards/boards.js';
+import { initBanda } from './playlists/banda.js';
 import { playlistUri } from './playlists/normalize.js';
 import './styles/player.css';
 import './styles/shell.css';
@@ -31,7 +32,9 @@ initPlayerDrag(); // V3-DRAG: clamp de boot del player (posición persistida pun
 initSlider();
 // 5) tableros grafiti + notas (canvas/notas wiring toggle-only — el guard NAV-03 ya cubre canvas/textarea)
 initBoards();
-// 6) Welcome Gate AL FINAL: ya está todo listo detrás; su click → requestPlay()
+// 6) banda sonora bajo el embed (V3-BANDA: activa oEmbed + guardadas clickeables, slots estáticos)
+initBanda(state);
+// 7) Welcome Gate AL FINAL: ya está todo listo detrás; su click → requestPlay()
 initGate();
 
 // ── Selector provisional de playlists (MUS-03/04). UI definitiva: Phase 2. Sin alert/confirm nativos. ──
