@@ -84,7 +84,12 @@ Plans:
   2. El flujo real de entrega funciona: copiar la carpeta del build a otra ubicacion → doble click → abre sin flash blanco, suena musica, navegan los sliders y persisten dibujos/notas (localStorage operativa bajo `file://`).
   3. En el navegador/dispositivo de entrega real: playback verificado con la playlist actual, y el README del regalo documenta la expectativa de previews/login de Spotify y como cambiar la playlist default.
   4. Checklist de entrega verificada: la constante `DEFAULT_PLAYLIST_URL` lista para el valor definitivo del usuario, sin contenido placeholder sin decidir, y las fotos placeholder identificadas para reemplazo.
-**Plans**: TBD
+**Plans**: 3 planes en 3 waves (0→2)
+
+Plans:
+- [ ] 04-01-PLAN.md — Wave 0: 3 checks nuevos needsFiles-gated PENDING en validate.mjs (est03:stickers con guard drawImage + readme:gift + delivery:readme-dist) — suite 35 ok · 3 ⏭ · 0 fallas (EST-03)
+- [ ] 04-02-PLAN.md — Wave 1: stickers.css (100% CSS/SVG data-URI: tape ::before propio, clip-path estático, pin, rayo, wobble transform-only + reduced-motion) + 13 stickers HTML (gate + 6 vistas, conteos exactos intactos) + import cascada (EST-03)
+- [ ] 04-03-PLAN.md — Wave 2: public/LEEME.md (README del regalo que viaja a dist/) + mark-complete EST-03 (34/34 v1 con suite 38/38) + CHECKPOINT UAT del flujo de entrega real (copiar carpeta → doble click → música/sliders/tableros/persistencia) — criterios 1-4
 
 **Nota de cobertura**: los criterios 2-4 derivan de las Constraints de PROJECT.md (modo de entrega file://, playlist pendiente del usuario, timeline Navidad) — no existe requisito numerado para "entrega"; el capability "regalo entregado y verificado en el dispositivo real" es el objetivo de cierre del milestone. EST-03 (stickers) es el unico requisito pendiente y se entrega aqui junto a esa verificacion.
 
@@ -115,7 +120,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 (Phase 3 es paralelizable c
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | 4/4 | Complete    | 2026-12-21 |
 | 2. Sliders de Contenido Punk | 3/3 | Complete    | 2026-12-21 |
 | 3. Tableros - Grafiti + Notas | 3/3 | Complete    | 2026-12-22 |
-| 4. Pulido Punk + Entrega | 0/TBD | Not started | - |
+| 4. Pulido Punk + Entrega | 0/3 | Not started | - |
 
 ---
 *Roadmap created: 2026-12-21 — 4 fases (granularidad coarse, comprime las 6 sugeridas por research)*
