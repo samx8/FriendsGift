@@ -636,6 +636,63 @@ await check('reveal:spotify-view', ['src/views/slider.js', 'src/views/boards/boa
   assert.ok(js.includes('revealPlayer'), 'slider.js: conserva revealPlayer');
 });
 
+// ── Phase 4: EST-03 stickers zine + README del regalo + entrega (PENDING hasta 04-02/04-03) ──
+
+// est03:stickers — los stickers existen, son decorativos puros y no degradan nada
+// (needsFiles = stickers.css: como index.html ya existe, el gate ES stickers.css;
+//  por eso 04-02 agrega PRIMERO el HTML y DESPUÉS el CSS — la suite jamás queda roja)
+await check('est03:stickers', ['src/styles/stickers.css', 'index.html'], () => {
+  const css = read('src/styles/stickers.css');
+  const html = read('index.html');
+
+  // (a) ≥6 stickers en el HTML, TODOS aria-hidden="true" (decoración fuera del árbol a11y)
+  const nStickers = count(html, 'class="sticker');
+  assert.ok(nStickers >= 6, `index.html: se esperaban ≥6 elementos class="sticker …" — encontrados: ${nStickers}`);
+  const tags = html.match(/<[^>]*class="sticker[^>]*>/g) || [];
+  for (const t of tags) {
+    assert.ok(t.includes('aria-hidden="true"'), `sticker SIN aria-hidden="true": ${t.slice(0, 90)}`);
+  }
+
+  // (b) disciplina de la clase base (tape en ::before PROPIO del sticker — los de .view están ocupados)
+  for (const needle of ['pointer-events: none', 'position: absolute', 'rotate(', '::before']) {
+    assert.ok(css.includes(needle), `stickers.css: falta "${needle}" (disciplina/tape del sticker — EST-03)`);
+  }
+
+  // (c) z-index: 0 ocurrencias o todas ≤ 40 (jamás pisar player 50 / nav 60 / overlay 90 / gate 100)
+  for (const m of css.matchAll(/z-index:\s*(\d+)/g)) {
+    assert.ok(Number(m[1]) <= 40, `stickers.css: z-index ${m[1]} > 40 (pisa player/nav/overlay/gate)`);
+  }
+
+  // (d) keyframes SOLO transform/opacity (presupuesto perf de Phase 1 — jamás animar layout/pintura)
+  const kfRe = /@keyframes\s+[\w-]+\s*\{/g;
+  let kf;
+  while ((kf = kfRe.exec(css)) !== null) {
+    let depth = 1, i = kfRe.lastIndex;
+    while (depth > 0 && i < css.length) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') depth--;
+      i++;
+    }
+    const block = css.slice(kfRe.lastIndex, i - 1);
+    for (const prohibido of ['background-position', 'width:', 'height:', 'clip-path', 'background:', 'top:', 'left:', 'right:', 'bottom:']) {
+      assert.strictEqual(count(block, prohibido), 0, `@keyframes de stickers.css anima "${prohibido}" — SOLO transform/opacity`);
+    }
+    assert.ok(/transform|opacity/.test(block), '@keyframes de stickers.css sin transform/opacity → vacía/inválida');
+  }
+
+  // (e/f/g) disciplina global del archivo
+  assert.strictEqual(count(css, 'transition: all'), 0, 'PROHIBIDO transition: all en stickers.css (fade corporativo)');
+  const hexes = css.match(/#[0-9a-fA-F]{3,6}\b/g) || [];
+  assert.strictEqual(hexes.length, 0, `cero hex en stickers.css (todo via var(--punk-*); en data-URI usar %23) — encontrados: ${hexes.join(', ')}`);
+  if (css.includes('animation:')) {
+    assert.ok(css.includes('prefers-reduced-motion'), 'stickers.css: si hay animation (wobble) exige opt-out prefers-reduced-motion');
+  }
+
+  // (h) guard canvas-taint (auditoría Mia): drawImage JAMÁS entra a src/
+  const joint = srcJs().map((f) => f.text).join('\n');
+  assert.strictEqual(count(joint, 'drawImage'), 0, `PROHIBIDO drawImage en src/ (canvas taint) — encontrados: ${count(joint, 'drawImage')}`);
+});
+
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
 await check('build:dist', ['dist/index.html'], () => {
   const html = read('dist/index.html');
