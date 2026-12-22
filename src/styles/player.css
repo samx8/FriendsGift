@@ -90,3 +90,20 @@ body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-event
 .player-drag-handle { touch-action: none; user-select: none; cursor: grab; }
 .player-drag-handle:active { cursor: grabbing; }
 .player-drag-handle .punk-title-bar-text { pointer-events: none; } /* el texto no roba el drag */
+
+/* ── V3-PLAYER: card ampliada — track prominente + barra de progreso REAL (transform-only) ── */
+.player-track-info { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 320px; }
+#player-track-title {
+  font-family: var(--font-body); font-size: 14px; color: var(--punk-white);
+  text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 320px;
+}
+#player-track-artist { font-size: 11px; color: var(--punk-gray-light); text-align: center; }
+.punk-progress {
+  width: 100%; max-width: 320px; height: 8px;
+  background: rgba(13, 13, 13, .6); border: 1px solid var(--punk-gray); overflow: hidden;
+}
+.punk-progress-fill {
+  height: 100%; width: 100%; background: var(--punk-red);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+.player-btns { flex-direction: row; flex-wrap: wrap; justify-content: center; }

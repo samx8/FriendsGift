@@ -174,11 +174,22 @@
           <div id="embed-iframe"></div>
         </div>
         <div class="player-card">
-          <!-- V2-PLAYER: slots ESTÁTICOS — el JS SOLO setea atributos/textContent (mus05: nunca genera DOM). -->
-          <img id="player-cover" class="player-cover" alt="Carátula del tema" width="96" height="96">
-          <span id="player-track" aria-live="polite"></span>
+          <!-- V2-PLAYER/V3-PLAYER: slots ESTÁTICOS — el JS SOLO setea atributos/textContent/estilos
+               inline (mus05: nunca genera DOM). Track actual prominente + seek ± + aleatorio + progreso. -->
+          <img id="player-cover" class="player-cover" alt="Carátula del tema" width="112" height="112">
+          <div class="player-track-info">
+            <span id="player-track-title" aria-live="polite"></span>
+            <span id="player-track-artist" aria-live="polite" hidden></span>
+          </div>
+          <div class="punk-progress" role="progressbar" aria-label="Progreso del tema" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="punk-progress-fill"></div>
+          </div>
+          <span id="player-track" aria-live="polite" hidden></span>
           <div class="player-btns">
             <button id="player-playpause" class="player-btn" aria-label="Reproducir o pausar">▶</button>
+            <button id="player-back" class="player-btn" aria-label="Atrasar 10 segundos">«10</button>
+            <button id="player-fwd" class="player-btn" aria-label="Adelantar 10 segundos">10»</button>
+            <button id="player-random" class="player-btn" aria-label="Tema aleatorio de la playlist">⚄</button>
             <button id="player-restart" class="player-btn" aria-label="Reiniciar el tema actual">⟲</button>
           </div>
         </div>

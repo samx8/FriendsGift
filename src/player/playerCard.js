@@ -1,19 +1,34 @@
-// src/player/playerCard.js — reproductor compacto izquierdo (V2-PLAYER): evolución del colapso.
-// SUPERFICIE REAL de la IFrame API (bridge 2026, verificado en 01-RESEARCH.md):
-//   eventos: ready | playback_started | playback_update | error   (whitelist cerrada del bridge — sin eventos de la doc vieja)
-//   métodos: togglePlay() / restart()                             (NO existen next/previous/setVolume)
-// El JS SOLO setea atributos/textContent sobre slots ESTÁTICOS del index.html (mus05: nunca genera DOM).
+// src/player/playerCard.js — reproductor compacto en su ventana XP (V2-PLAYER → V3-PLAYER).
+// SUPERFICIE REAL de la IFrame API (bridge e464acc + docs oficiales, RE-VERIFICADO HOY en 02-RESEARCH.md):
+//   eventos: ready | playback_started | playback_update | error   (whitelist cerrada del bridge)
+//   métodos: togglePlay() / restart() / seek(seconds) / loadEntity(uri)          (seek VERIFICADO en el
+//   bridge: this.seek = (timestampInSeconds) => … — los ±10s de la UI usan esto con math clampada)
+//   NO existen: seek por pasos del bridge, ni next/prev, ni volumen, ni shuffle, ni lista de tracks
+//   (0 ocurrencias en el bridge — superficie honesta: la math del ± la hace seekCore.js).
+// El JS SOLO setea atributos/textContent/estilos-inline sobre slots ESTÁTICOS del index.html (mus05).
 import { resolveMeta, CARATULA_PUNK } from './trackMeta.js';
 import { goToSpotify } from '../views/slider.js';
+import { seekSeconds, pickRandomTrack } from './seekCore.js';
+import TRACKS_IDS from '../data/playlist-tracks.json' with { type: 'json' }; // cache del sync prebuild (V3-SYNC, plan 02-01)
 
 export function initPlayerCard(controller) {
   if (!controller) return; // modo offline: nada que cablear (body.player-offline ya avisa)
   const card = document.querySelector('.player-card');
   const cover = document.getElementById('player-cover');
   const track = document.getElementById('player-track');
+  const title = document.getElementById('player-track-title');
+  const artist = document.getElementById('player-track-artist');
   const playPause = document.getElementById('player-playpause');
+  const back = document.getElementById('player-back');
+  const fwd = document.getElementById('player-fwd');
+  const random = document.getElementById('player-random');
   const restart = document.getElementById('player-restart');
+  const bar = document.querySelector('.punk-progress');
+  const fill = document.querySelector('.punk-progress-fill');
   if (!card || !cover || !track || !playPause || !restart) return;
+
+  // Último estado de playback (playback_update dispara ~1/seg con position/duration en ms).
+  let ultimo = { positionMs: 0, durationMs: Infinity };
 
   // Carátula + título: playingURI → oEmbed (cacheado en trackMeta). Dedupe por URI: playback_update
   // dispara ~1 vez por segundo — solo refrescamos cuando el tema CAMBIA.
@@ -21,11 +36,24 @@ export function initPlayerCard(controller) {
   const mostrar = (meta, uri) => {
     cover.setAttribute('src', (meta && meta.thumbnail_url) || CARATULA_PUNK);
     track.textContent = (meta && meta.title) || uri || '';
+    if (title) title.textContent = (meta && meta.title) || uri || '';
+    // Artista HONESTO (V3-PLAYER 4a): SOLO si el título trae el patrón "Artista - Tema" (ambas
+    // partes no vacías). Sin datos inventados: si no hay artista real, el slot queda oculto.
+    if (artist) {
+      const partes = typeof (meta && meta.title) === 'string' ? meta.title.split(' - ') : [];
+      if (partes.length >= 2 && partes[0].trim() && partes[1].trim()) {
+        artist.textContent = partes[0].trim();
+        artist.hidden = false;
+      } else {
+        artist.hidden = true;
+      }
+    }
   };
   const cargarMeta = (uri) => {
     if (!uri || uri === ultimaUri) return;
     ultimaUri = uri;
     track.textContent = uri; // provisional mientras llega el oEmbed
+    if (title) title.textContent = uri;
     resolveMeta(uri).then((meta) => {
       if (uri === ultimaUri) mostrar(meta, uri); // llegó la metadata del tema ACTUAL (no de uno viejo)
     });
@@ -39,13 +67,42 @@ export function initPlayerCard(controller) {
       playPause.textContent = d.isPaused ? '▶' : '❚❚';
       playPause.setAttribute('aria-label', d.isPaused ? 'Reproducir' : 'Pausar');
     }
+    // V3-PLAYER: position/duration (ms) alimentan el seek ± y la barra de progreso REAL.
+    if (typeof d.position === 'number') ultimo.positionMs = d.position;
+    if (typeof d.duration === 'number') ultimo.durationMs = d.duration;
+    if (bar && fill) {
+      const pct = ultimo.durationMs > 0 && Number.isFinite(ultimo.durationMs)
+        ? Math.min(ultimo.positionMs / ultimo.durationMs, 1)
+        : 0;
+      fill.style.transform = `scaleX(${pct})`; // transform-only (jamás width/left)
+      bar.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
+    }
     if (typeof d.playingURI === 'string' && d.playingURI) cargarMeta(d.playingURI);
   });
 
-  // Botones verticales HONESTOS (la API no expone next/prev/volume — verificado en el bridge):
-  //   ▶/❚❚ = controller.togglePlay()   |   ⟲ = controller.restart() (reinicio del tema actual).
+  // Botones HONESTOS (la superficie REAL del bridge: togglePlay/restart/seek/loadEntity):
+  //   ▶/❚❚ = controller.togglePlay()  |  «10/10» = controller.seek(seekSeconds(…)) con fallback
+  //   restart() desde ~0 (declarado en el aria-label)  |  ⚄ = track aleatorio del JSON del sync
+  //   (loadEntity — cero recreación del embed, R3)  |  ⟲ = controller.restart().
   playPause.addEventListener('click', () => controller.togglePlay());
   restart.addEventListener('click', () => controller.restart());
+  if (back) {
+    back.addEventListener('click', () => {
+      if (ultimo.positionMs < 500) { controller.restart(); return; } // desde ~0 → fallback honesto
+      controller.seek(seekSeconds({ ...ultimo, delta: -10 }));
+    });
+  }
+  if (fwd) {
+    fwd.addEventListener('click', () => controller.seek(seekSeconds({ ...ultimo, delta: 10 })));
+  }
+  if (random) {
+    if (!TRACKS_IDS.length) random.setAttribute('aria-disabled', 'true'); // lista vacía → no-op honesto
+    random.addEventListener('click', () => {
+      if (!TRACKS_IDS.length) return;
+      const id = pickRandomTrack(TRACKS_IDS);
+      if (id) controller.loadEntity('spotify:track:' + id); // método del controller ÚNICO — jamás destruir ni recrear el embed (R3)
+    });
+  }
 
   // Un click en la card (fuera de los botones) vuelve al slider de la playlist (V2-PLAYER).
   card.addEventListener('click', (e) => {
