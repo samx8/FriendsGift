@@ -31,6 +31,10 @@
   <div id="welcome-gate" class="noise">
     <h1>TOCÁ PARA ABRIR TU REGALO</h1>
     <p>prendé las zarzas 🎸</p>
+    <!-- EST-03: stickers zine del gate (decorativos: aria-hidden + pointer-events:none via CSS;
+         mueren con el remove() del gate — permitido, no es el iframe) -->
+    <span class="sticker st-gate-l st-wobble" aria-hidden="true">EDICIÓN ÚNICA</span>
+    <span class="sticker st-star st-gate-r" aria-hidden="true"></span>
   </div>
 
   <!-- R1: documento único. El carrusel APG de 6 vistas se alterna acá con hidden/clases (plan 02-02). -->
@@ -40,14 +44,20 @@
     <section class="view noise" data-view="1" role="group" aria-roledescription="slide" aria-label="1 de 6">
       <h2>SIDE A — CÓMO EMPEZÓ</h2>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <span class="sticker st-tape st-rot-r st-pos-tr" aria-hidden="true">100% CASA</span>
+      <span class="sticker st-pin st-pos-bl" aria-hidden="true">hecho a mano</span>
     </section>
     <section class="view noise" data-view="2" role="group" aria-roledescription="slide" aria-label="2 de 6" hidden>
       <h2>SIDE B — EL RUIDO</h2>
       <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <span class="sticker st-tape st-rot-l st-pos-tl" aria-hidden="true">VOLUMEN: TODO</span>
+      <span class="sticker st-ray st-pos-br" aria-hidden="true"></span>
     </section>
     <section class="view noise" data-view="3" role="group" aria-roledescription="slide" aria-label="3 de 6" hidden>
       <h2>NOTAS AL MARGEN</h2>
       <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+      <span class="sticker st-tape st-rot-r st-pos-tr" aria-hidden="true">leé esto dos veces</span>
+      <span class="sticker st-pin st-rot-l st-pos-bl" aria-hidden="true">marginalia</span>
     </section>
     <section class="view noise" data-view="4" role="group" aria-roledescription="slide" aria-label="4 de 6" hidden>
       <h2>FOTOS DEL DESASTRE</h2>
@@ -59,6 +69,8 @@
         <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
         <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
       </div>
+      <span class="sticker st-tape st-rot-l st-pos-tl" aria-hidden="true">revelado punk</span>
+      <span class="sticker st-star st-star-red st-rot-r st-pos-br" aria-hidden="true"></span>
     </section>
     <section class="view noise" data-view="5" role="group" aria-roledescription="slide" aria-label="5 de 6" hidden>
       <h2>LA BANDA SONORA 🎸</h2>
@@ -71,6 +83,8 @@
         </div>
         <span id="playlist-msg" role="status"></span>
       </form>
+      <span class="sticker st-tape st-rot-r st-pos-tr" aria-hidden="true">subí el volumen</span>
+      <span class="sticker st-pin st-rot-l st-pos-bl" aria-hidden="true">para los oídos</span>
     </section>
     <section class="view noise" data-view="6" role="group" aria-roledescription="slide" aria-label="6 de 6" hidden>
       <h2>TABLEROS</h2>
@@ -118,6 +132,9 @@
           <li class="note-card" hidden><span class="note-date"></span><p class="note-text"></p><button class="note-del" aria-label="Eliminar nota">✕</button></li>
         </ul>
       </div>
+      <!-- EST-03: en TABLEROS solo esquina superior (jamás sobre canvas/toolbar — el
+           pointer-events:none evita bloquear el dibujo, pero taparlo visualmente ensuciaría) -->
+      <span class="sticker st-tape st-rot-l st-pos-tr" aria-hidden="true">dejá tu marca</span>
     </section>
   </main>
   <nav id="view-nav">
