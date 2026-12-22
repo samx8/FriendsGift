@@ -25,9 +25,13 @@ export function initPlaylistState() {
     const id = normalizePlaylistId(e && e.id);
     if (id && !savedOk.some((x) => x.id === id)) savedOk.push({ id, addedAt: typeof e.addedAt === 'number' ? e.addedAt : Date.now() });
   }
+  // La default vive en el codigo (config.js), NUNCA en storage: si el usuario estaba
+  // parado en una default vieja (no eligio una propia), auto-migra a la default actual.
+  const prevDefaultId = normalizePlaylistId(st.defaultId);
+  const activaFinal = !activeOk ? def : (prevDefaultId && activeOk === prevDefaultId ? def : activeOk);
   const corregido = {
-    activeId: activeOk || def, // fallback automático a la default si la guardada es inválida
-    defaultId: normalizePlaylistId(st.defaultId) || def,
+    activeId: activaFinal, // fallback automatico a la default si la guardada es invalida o desactualizada
+    defaultId: def,
     saved: savedOk,
   };
   save('playlists', corregido); // limpiar/reescribir la clave con shape válido (criterio de éxito #5)
