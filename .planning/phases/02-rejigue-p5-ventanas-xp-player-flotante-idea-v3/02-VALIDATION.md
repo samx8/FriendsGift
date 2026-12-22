@@ -42,8 +42,8 @@ created: 2026-12-22
 | 02-02-T* | 02 | 1 | V3-SYNC | unit (extraerTrackIds/dedupe) + static (prebuild, cota IDs) | `node scripts/validate.mjs` → sync:unit, sync:tracks | ❌ W0 | ⬜ pending |
 | 02-03-T* | 03 | 2 | V3-XP | static (xp.css scoped sin fuentes, chrome estático) | `node scripts/validate.mjs` → xp:windows | ❌ W0 | ⬜ pending |
 | 02-03-T* | 03 | 2 | V3-P5 | static (p5.css, spans .ch estáticos, reduced-motion) | `node scripts/validate.mjs` → p5:style, p5:wipe | ❌ W0 | ⬜ pending |
-| 02-04-T* | 04 | 2 | V3-DRAG | unit (coercePos) + static (transform HOST, sin reparent, clamp) | `node scripts/validate.mjs` → drag:unit, player:drag | ❌ W0 | ⬜ pending |
-| 02-05-T* | 05 | 3 | V3-PLAYER | unit (seekSeconds) + static (seek/aleatorio/progreso/foco track) | `node scripts/validate.mjs` → seek:unit, player:seek, player:shuffle, player:progress, player:track | ❌ W0 | ⬜ pending |
+| 02-03-T* | 03 | 2 | V3-DRAG | unit (coercePos/clampPos) + static (transform HOST, sin reparent, clamp, CSS en T1) | `node scripts/validate.mjs` → drag:unit, player:drag | ❌ W0 | ⬜ pending |
+| 02-04-T* | 04 | 4 | V3-PLAYER | ATÓMICA: unit (seekSeconds/pickRandomTrack) + static (seek/aleatorio/progreso/foco track) en UN commit | `node scripts/validate.mjs` → seek:unit, player:seek, player:shuffle, player:progress, player:track | ❌ W0 | ⬜ pending |
 | 02-05-T* | 05 | 3 | V3-BANDA | static (slots activa+guardadas, click→setPlaylist) | `node scripts/validate.mjs` → banda:slots | ❌ W0 | ⬜ pending |
 | 02-05-T* | 05 | 3 | TODAS | build+static (verificación doble: node + npm validate) | `npm run validate` | ✅ | ⬜ pending |
 
@@ -53,7 +53,7 @@ created: 2026-12-22
 
 ## Wave 0 Requirements
 
-- [ ] `scripts/validate.mjs` — 10 checks v3 nuevos: sync:unit, sync:tracks, xp:windows, p5:style, p5:wipe, drag:unit, player:drag, seek:unit, player:seek, player:shuffle, player:progress, player:track, banda:slots (nacen PENDING needsFiles-gated sobre archivos de planes 02-02..02-05; cuerpos VERBATIM = contrato de los planes)
+- [ ] `scripts/validate.mjs` — 13 checks v3 nuevos: sync:unit, sync:tracks, xp:windows, p5:style, p5:wipe, drag:unit, player:drag, seek:unit, player:seek, player:shuffle, player:progress, player:track, banda:slots (nacen PENDING needsFiles-gated sobre archivos que los planes CREAN — los 4 de wiring del card gatean sobre seekCore.js, jamás sobre archivos existentes; cuerpos VERBATIM = contrato de los planes; plan 04 es TAREA ATÓMICA)
 - [ ] `src/data/playlist-tracks.json` — cache commiteado del primer sync exitoso (cota mínima anclada en sync:tracks)
 - [ ] Sin framework install (validate.mjs corre en Node 22 con zero deps)
 
