@@ -1,0 +1,76 @@
+# LEEME — tu regalo punk 🎸
+
+## Cómo abrirlo
+Abrilo con doble click en `index.html` (el que está al lado de este archivo).
+No hace falta instalar nada ni tener servidor: es una sola página que vive en
+esta carpeta. Necesitás internet para la música y las tipografías (lo demás
+funciona offline).
+
+Tu navegador recuerda tus dibujos, notas y playlist (localStorage): no borres
+los datos del sitio desde el navegador si querés conservarlos. Los dibujos y
+notas también se exportan como PNG desde el tablero — ese es el backup ideal.
+
+## Música (Spotify) — qué esperar
+- Sin una sesión de Spotify Premium logueada en ESE navegador, el reproductor
+  toca previews de ~30 segundos por tema. Con sesión Premium logueada: temas
+  completos. No está roto el regalo — así funciona el reproductor embebido.
+- La playlist debe ser PÚBLICA para poder embeberse.
+- El primer play necesita un click tuyo ("TOCÁ PARA ABRIR"): los navegadores
+  bloquean el autoplay.
+
+## Cambiar la playlist (2 formas)
+1. Rápida (solo este navegador): andá al slide 5, "LA BANDA SONORA 🎸", pegá
+   la URL de una playlist pública y tocá "cargar". Queda guardada en este
+   navegador; "volver a la default" restaura la original.
+2. Permanente (para cualquier navegador): abrí `src/config.js` (línea 6) y
+   reemplazá la URL en `DEFAULT_PLAYLIST_URL`, donde dice "PEGÁ ACÁ LA
+   PLAYLIST DE SPOTIFY". Después corré `npm install` + `npm run build` y la
+   carpeta `dist/` se regenera con tu playlist adentro.
+
+## Cambiar las fotos
+En `src/config.js` buscá `DEFAULT_PHOTOS` (línea 20; comentario "PEGÁ ACÁ
+TUS FOTOS" en la línea 9): son 6 entradas `{ src, caption, alt }`. El `src` acepta una
+data-URI (como los placeholders), una ruta relativa tipo `fotos/mi-foto.jpg`
+o una URL. Rebuild igual que arriba (`npm run build`).
+
+## Ojo: los datos NO viajan con la carpeta
+Los dibujos y las notas viven en el localStorage DEL NAVEGADOR de la máquina
+donde se usan (bajo file://, cada navegador guarda lo suyo). Si copiás esta
+carpeta a otra máquina, el muro arranca limpio ahí. Exportá PNG como backup
+antes de cambiar de máquina.
+
+## Checklist de entrega
+- ✅ Build verificado: un solo `index.html` + este LEEME en la carpeta.
+- ⏳ Playlist definitiva: reemplazar `DEFAULT_PLAYLIST_URL` en `src/config.js`
+  (hoy: "Today's Top Hits", pública — placeholder consciente) + rebuild.
+- ⏳ Fotos reales: reemplazar las 6 entradas de `DEFAULT_PHOTOS` en
+  `src/config.js` (hoy: placeholders SVG con "PEGÁ ACÁ TUS FOTOS") + rebuild.
+- ✅ Los textos de los 3 sliders de contenido son lorem ipsum POR DECISIÓN de
+  diseño (constraint del proyecto): no es contenido faltante — el regalo
+  habla en fotos, música y muro.
+
+## Dos modos de entrega (v2)
+
+**Modo 1 — el regalo físico (doble click en `index.html`, file://):**
+Así como siempre: un solo HTML con TODO adentro (música, dibujos, notas). No hay
+instalación ni service worker — los navegadores no permiten service workers bajo
+file://, y no hacen falta: todo lo necesario ya viaja inline en la página. La
+consola NO muestra errores de SW.
+
+**Modo 2 — PWA instalable (si alguien hostea la carpeta):**
+Serví la carpeta `dist/` por http(s) (por ejemplo `npm install` una vez y luego
+`npx serve dist`, o cualquier hosting estático) y abrila en el navegador: aparece
+"Instalar app" → queda como app con el ícono punk, y el shell (HTML, iconos y
+activos ya cacheados) carga SIN internet. Honesto: la MÚSICA de Spotify
+SIEMPRE necesita internet (el audio es streaming del embed y NO se cachea),
+y sin sesión Premium logueada son previews de ~30 seg por tema — igual que
+en el modo físico.
+
+## Reproductor compacto (v2) — qué puede y qué no
+El reproductor de la izquierda responde a la API pública del embed de Spotify:
+- ✅ Play/pausa (▶ / ❚❚) y reiniciar el tema actual (⟲).
+- ✅ Carátula y nombre del tema (vía oEmbed público de Spotify).
+- ✅ Un click en el reproductor te lleva al slide de la playlist.
+- ❌ Siguiente/anterior dentro de la playlist y volumen: la API del embed
+  NO los expone (verificado contra el SDK vigente) — para eso usá los
+  controles del recuadro grande (slide 5) o el propio Spotify.
