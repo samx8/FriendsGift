@@ -25,7 +25,7 @@
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | v1.0 | Complete    | 2026-12-22 | 2026-12-21 |
-| 2. Sliders de Contenido Punk | v1.0 | 3/3 | Complete | 2026-12-21 |
+| 2. Sliders de Contenido Punk | v1.0 | Complete    | 2026-12-22 | 2026-12-21 |
 | 3. Tableros — Grafiti + Notas | v1.0 | 3/3 | Complete | 2026-12-22 |
 | 4. Pulido Punk + Entrega | v1.0 | 3/3 | Complete | 2026-12-22 |
 
@@ -54,7 +54,7 @@ Plans:
 **Goal:** Evolucionar el regalo punk v2 a v3: lenguaje UI/UX Persona 5 (diagonales, estrellas, cortes agresivos, texto jagged, cursors, wipe), sliders presentados como ventanas Windows XP (chrome vendorizado scoped, cero fuentes externas), reproductor flotante en ventana XP ARRASTRABLE con posición persistida (transform sobre el HOST, iframe jamás recreado), mejoras del player (foco en el track actual, seek ±10s con controller.seek verificado, shuffle real vía sync en build del embed público → JSON → loadEntity, barra de progreso real) y slider banda sonora con playlist activa + guardadas como cards clickeables — suite Nyquist jamás roja y reglas de oro intactas (mus05, player en capa raíz, toBlob, sin confirm()).
 **Requirements**: V3-P5, V3-XP, V3-DRAG, V3-PLAYER, V3-SYNC, V3-BANDA
 **Depends on:** Phase 1
-**Plans:** 5 plans
+**Plans:** 5/5 plans complete
 
 Plans:
 - [ ] 02-01-PLAN.md — Wave 0: contrato Nyquist v3 (13 checks PENDING needsFiles-gated) + sync prebuild shuffle (scripts/sync-tracks.mjs + package.json prebuild + src/data/playlist-tracks.json cache) — suite 50·11·0

@@ -5,14 +5,14 @@ milestone_name: milestone
 current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
 current_plan: 5 (último — fase completa)
 status: verifying
-stopped_at: "Completed 01-05-PLAN.md (fase 01 v2 completa: 5/5 planes, suite 48-0-0, checkpoint auto-aprobado)"
-last_updated: "2026-12-22T21:23:57.494Z"
+stopped_at: "Completed 02-05-PLAN.md (fase 02 v3 completa: 5/5 planes, suite 61-0-0 x2, checkpoint auto-aprobado, verifier human_needed 7/7 must-haves)"
+last_updated: "2026-12-22T23:00:17.732Z"
 last_activity: 2026-12-22
 progress:
-  total_phases: 1
-  completed_phases: 1
-  total_plans: 5
-  completed_plans: 5
+  total_phases: 2
+  completed_phases: 2
+  total_plans: 10
+  completed_plans: 10
   percent: 100
 ---
 
@@ -23,7 +23,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** FASE v2 COMPLETA (5/5 planes): suite Nyquist 48 checks = 48 ok · 0 pendientes · 0 fallas, jamás roja (fronteras 47·1·0 → 48·0·0 tras T1 → 48·0·0 → 48·0·0 ×2 con build fresco). uiux.css VERBATIM (focus punk en los 8 grupos sin foco, hovers SOLO transform/opacity, opt-out reduced-motion) importada como ÚLTIMA capa de la cascada (responsive → uiux → swRegister); sweep de reglas de oro 0 violaciones (12 tokens sobre src/); dist fresco con los 8 artefactos PWA (index.html 55.29 kB). Checkpoint 01-05 auto-aprobado ⚡: 6 pasos sensoriales en 01-05-UAT.md como pending-human-device-test. Los 7 requirement IDs v2 con checks ✅ (anti false-completion). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos); fase v2 lista para /gsd-verify-work
+**Current focus:** FASE v3 COMPLETA (5/5 planes): suite Nyquist 61 checks = 61 ok · 0 pendientes · 0 fallas (x2, node + build fresco), jamás roja (48·13·0 → 50·11·0 → 51·10·0 → 53·8·0 → 55·6·0 → 60·1·0 → 61·0·0). Ventanas XP vendorizadas scoped (xp.css, bevel verbatim 98.css, cero fuentes externas — Pitfall 1 del research) + capa P5 (p5.css: diagonales/estrellas/cortes/jagged .ch ESTÁTICOS/cursors/wipe con reduced-motion). Player flotante en ventana XP ARRASTRABLE (drag.js: coercePos/clampPos unit + pointer capture + umbral + persist punk:v1:playerPos + clamp boot/drag/resize; el HOST se mueve con transform, el iframe JAMÁS se recrea/reparenta — R2/R3/mus05 intactos). Mejoras del player sobre la superficie REAL re-verificada hoy (seek(seconds) EXISTE en el bridge e464acc — corrige la premisa v2): foco track actual, seek ±10s con clamp y fallback restart, aleatorio vía sync en build (sync-tracks.mjs prebuild: 100 IDs reales del embed público → src/data/playlist-tracks.json → loadEntity), barra de progreso scaleX real. Banda sonora: playlist activa (oEmbed) + guardadas como cards clickeables con cap 8 honesto (slots estáticos, patrón note-card). Sweep reglas de oro: 12 tokens = 0 violaciones. Mia VOBO SECURITY ✓ (0 critical/high; 4 moderate solo devDeps, no viajan al dist) · Zoe VOBO ✓ (edge cases en vivo OK). Checkpoint 02-05 auto-aprobado ⚡ (10 pasos sensoriales en 02-05-UAT.md como pending-human-device-test). Los 6 requirement IDs v3 Complete (V3-P5, V3-XP, V3-DRAG, V3-PLAYER, V3-SYNC, V3-BANDA). Verifier: human_needed 7/7 must-haves (seek-en-tracks con sesión real, drag auditivo y aleatorio de la playlist del receptor quedan para el dispositivo).
 
 ## Current Position
 
