@@ -12,7 +12,7 @@ De cero a regalo entregable: una SPA de un solo HTML que abre por doble click co
 
 - [x] **Phase 1: Fundaciones Punk — Shell SPA + Audio Persistente** - Shell de un solo HTML que abre por doble click con estetica base (paleta/texturas/tipografias) y el reproductor de Spotify persistente: suena, se colapsa, cambia de playlist y nunca se corta al navegar. (completed 2026-12-21)
 - [x] **Phase 2: Sliders de Contenido Punk** - Navegacion completa (botones punk, indicador, teclado, swipe, transiciones glitch) sobre los 3 sliders de texto y el carrusel de imagenes. (completed 2026-12-21)
-- [ ] **Phase 3: Tableros — Grafiti + Notas** - Tablero de grafiti con efecto spray (color, grosor, borrador, undo, export PNG, persistencia vectorial) y tablero de notas con auto-guardado, lista y export a imagen.
+- [x] **Phase 3: Tableros — Grafiti + Notas** - Tablero de grafiti con efecto spray (color, grosor, borrador, undo, export PNG, persistencia vectorial) y tablero de notas con auto-guardado, lista y export a imagen. (completed 2026-12-22)
 - [ ] **Phase 4: Pulido Punk + Entrega** - Stickers/collage zine, verificacion del flujo real de entrega (doble click en el dispositivo final) y README del regalo.
 
 ## Phase Details
@@ -114,7 +114,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 (Phase 3 es paralelizable c
 |-------|----------------|--------|-----------|
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | 4/4 | Complete    | 2026-12-21 |
 | 2. Sliders de Contenido Punk | 3/3 | Complete    | 2026-12-21 |
-| 3. Tableros - Grafiti + Notas | 3/3 | In Progress | - |
+| 3. Tableros - Grafiti + Notas | 3/3 | Complete    | 2026-12-22 |
 | 4. Pulido Punk + Entrega | 0/TBD | Not started | - |
 
 ---
