@@ -4,16 +4,15 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
 current_plan: 5
-status: executing
-stopped_at: Completed 01-04-PLAN.md
-last_updated: "2026-12-22T20:57:38.731Z"
+status: verifying
+stopped_at: "Completed 01-05-PLAN.md (fase 01 v2 completa: 5/5 planes, suite 48-0-0, checkpoint auto-aprobado)"
+last_updated: "2026-12-22T21:07:44.016Z"
 last_activity: 2026-12-22
 progress:
   total_phases: 1
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 5
-  completed_plans: 4
-  percent: 80
+  completed_plans: 5
 ---
 
 # Project State
@@ -23,17 +22,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** FASE v2 (Responsive + PWA + rejigue UI/UX idea v2, 5 planes) — Plan 01-04 completo: capa responsive.css VERBATIM (breakpoint móvil ≤768px: shell sin margen 440px, player-panel 300px, embed fluido 100% + aspect-ratio 1/1, .view h2 clamp(1.4rem, 6vw, 2rem), nav/player touch targets ≥44px WCAG 2.5.5; stickers ≤480px reducidos/reposicionados; note-grid 2 col ≥768px) importada en la cascada entre stickers.css y swRegister.js — #board-canvas INTOCABLE (0 touch-action en responsive.css, Pitfall 8). Suite 48 checks = 47 ok · 1 pendiente · 0 fallas, jamás roja (fronteras 46·2·0 → 47·1·0 → 47·1·0). Pendiente: uiux:polish (01-05, uiux.css será la ÚLTIMA capa). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos, UAT sensorial pendiente del dispositivo)
+**Current focus:** FASE v2 COMPLETA (5/5 planes): suite Nyquist 48 checks = 48 ok · 0 pendientes · 0 fallas, jamás roja (fronteras 47·1·0 → 48·0·0 tras T1 → 48·0·0 → 48·0·0 ×2 con build fresco). uiux.css VERBATIM (focus punk en los 8 grupos sin foco, hovers SOLO transform/opacity, opt-out reduced-motion) importada como ÚLTIMA capa de la cascada (responsive → uiux → swRegister); sweep de reglas de oro 0 violaciones (12 tokens sobre src/); dist fresco con los 8 artefactos PWA (index.html 55.29 kB). Checkpoint 01-05 auto-aprobado ⚡: 6 pasos sensoriales en 01-05-UAT.md como pending-human-device-test. Los 7 requirement IDs v2 con checks ✅ (anti false-completion). Milestone v1.0 SHIPPED (tag v1.0, 34/34 requisitos); fase v2 lista para /gsd-verify-work
 
 ## Current Position
 
 Current Phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
 Total Plans in Phase: 5
-Current Plan: 5
-Status: Ready to execute (01-04 completo → sigue 01-05: uiux.css V2-UIUX, última capa de cascada)
+Current Plan: 5 (último — fase completa)
+Status: Phase complete — ready for verification (01-05 completo → 5/5 planes con SUMMARY)
 Last activity: 2026-12-22
 
-Progress: [████████░░] 80%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -50,7 +49,7 @@ Progress: [████████░░] 80%
 | Phase 02 | 3/3 | 7 min | 2 min |
 | Phase 03 | 3/3 | 7 min | 2 min |
 | Phase 04 | 3/3 | 9 min | 3 min |
-| Phase 01 v2 | 4/5 | 12 min | 3 min |
+| Phase 01 v2 | 5/5 | 16 min | 3 min |
 
 **Recent Trend:**
 - Last 5 plans: 04-03 (4 min), 01-01v2 (3 min), 01-02v2 (4 min), 01-03v2 (2 min), 01-04v2 (3 min)
@@ -75,6 +74,7 @@ Progress: [████████░░] 80%
 | Phase 01v2 P02 | 4 min | 3 tasks | 10 files |
 | Phase 01v2 P03 | 2 min | 3 tasks | 7 files |
 | Phase 01v2 P04 | 3 min | 2 tasks | 2 files |
+| Phase 01v2 P05 | 4 min | 3 tasks | 4 files |
 
 *Updated after each plan completion*
 
@@ -139,6 +139,10 @@ Recent decisions affecting current work:
 - [Phase 01]: [Phase 01 v2]: Metadata de track NO existe en la IFrame API → playingURI → oEmbed publico (Pitfall 5: URI bare devuelve vacio, se transforma a URL completa) con fallback CARATULA_PUNK data-URI (patron punkFoto); trackMeta.js es modulo PURO con fetch inyectable (unit en Node, patron slidercore:unit); card con dedupe por URI porque playback_update dispara ~1/seg
 - [Phase 01]: [Phase 01 v2]: responsive.css VERBATIM del plan = overrides quirúrgicos SOLO de los anchors verificados (misma especificidad, cascada después) — resp:responsive ✅ al primer corrida; 0 ocurrencias de touch-action en TODO el archivo: el canvas #board-canvas queda INTOCABLE (Pitfall 8) y el swipe/grafiti no se pelea con el scroll; cascada queda tokens>textures>player>shell>slides>boards>stickers>responsive>swRegister (responsive = penúltima capa, uiux.css será la última en 01-05)
 - [Phase 01]: [Phase 01 v2]: Móvil ≤768px: margen del shell 440px→0 (el 360px entra sin overflow), player-panel 380px→300px, embed de 352px fijo a width 100% + aspect-ratio 1/1 (fluido), .view h2 clamp(1.4rem, 6vw, 2rem), touch targets ≥44px en #view-nav>button/.player-btn/.player-toggle (WCAG 2.5.5); ≤480px stickers de esquina (bottom 70→60px, font 10px, pointer-events/aria-hidden intactos); ≥768px #note-list a 2 col; tablet ≥769px SIN override (440px de margen entra); diff de main.js = SOLO la línea de import (boot intacto)
+- [Phase 01]: uiux.css VERBATIM del plan (los valores son contrato): focus punk en los 8 grupos sin foco, hovers SOLO transform/opacity, opt-out reduced-motion - uiux:polish OK al primer corrida sin auto-fixes (patron boards.css/responsive.css)
+- [Phase 01]: uiux.css = ULTIMA capa de la cascada (import entre responsive.css y swRegister.js); NO re-declara foco/hover existentes (inventario research como frontera); hover de .note-card pisa rotate(1deg) de las pares con scale (snap 1grado imperceptible); el gate NO es focusable (su click ES el gesto - micro-detalle en el h1)
+- [Phase 01]: Task 2 = verificacion PURA con files vacio: suite 2x en modos distintos (node directo + npm run validate con build fresco) + sweep reglas de oro con git grep -F y try/catch (exit 1 = PASS) - 0 violaciones en 12 tokens; frontera de fase 48-0-0 cerrada en lo automatizable
+- [Phase 01]: Checkpoint 01-05 auto-aprobado en auto mode: 6 pasos sensoriales (file://, responsive 375/768, player+embed, focus punk, PWA instalable) en 01-05-UAT.md como pending-human-device-test (patron v1: 01-04/02-03/03-03/04-03-UAT.md) - fase v2: 48/48 checks, 7/7 requirement IDs Complete
 
 ### Roadmap Evolution
 
@@ -156,6 +160,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-22T20:57:23.664Z
-Stopped at: Completed 01-04-PLAN.md
+Last session: 2026-12-22T21:07:44.003Z
+Stopped at: Completed 01-05-PLAN.md (fase 01 v2 completa: 5/5 planes, suite 48-0-0, checkpoint auto-aprobado)
 Resume file: None
