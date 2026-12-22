@@ -693,6 +693,21 @@ await check('est03:stickers', ['src/styles/stickers.css', 'index.html'], () => {
   assert.strictEqual(count(joint, 'drawImage'), 0, `PROHIBIDO drawImage en src/ (canvas taint) — encontrados: ${count(joint, 'drawImage')}`);
 });
 
+// readme:gift — el README del regalo documenta lo esencial (criterio 3; PENDING hasta 04-03)
+await check('readme:gift', ['public/LEEME.md'], () => {
+  const md = read('public/LEEME.md');
+  for (const needle of ['DEFAULT_PLAYLIST_URL', 'DEFAULT_PHOTOS', 'PEGÁ ACÁ', 'doble click', 'previews', '30 seg', 'npm run build', 'npm install', 'localStorage']) {
+    assert.ok(md.includes(needle), `public/LEEME.md: falta "${needle}" (README del regalo — criterio 3)`);
+  }
+});
+
+// delivery:readme-dist — el README VIAJA con la entrega: el build copia public/ as-is a dist/
+// (criterio 3; PENDING hasta el primer build con public/LEEME.md — pasa con npm run validate)
+await check('delivery:readme-dist', ['dist/LEEME.md'], () => {
+  const md = read('dist/LEEME.md');
+  assert.ok(md.includes('doble click'), 'dist/LEEME.md: contenido inesperado (el copy public→dist no trajo el LEEME real)');
+});
+
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
 await check('build:dist', ['dist/index.html'], () => {
   const html = read('dist/index.html');
