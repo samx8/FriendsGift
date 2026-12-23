@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
+current_phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
 current_plan: 5 (último — fase completa)
 status: complete
-stopped_at: "Phase 03 idea v4 COMPLETA: 5/5 planes, suite 71·0·0 ×2, Mia VOBO + Zoe VOBO, verifier 8/8 must-haves (human_needed → sensorial en 03-05-UAT.md)"
-last_updated: "2026-12-23T14:10:07.464Z"
+stopped_at: "Phase 04 idea v5 COMPLETA: 5/5 planes, suite 81·0·0 ×2, Mia VOBO + Zoe VOBO, verifier 8/8 must-haves (human_needed → sensorial en 04-05-UAT.md)"
+last_updated: "2026-12-23T16:06:25.043Z"
 last_activity: 2026-12-23
 progress:
-  total_phases: 3
-  completed_phases: 3
-  total_plans: 15
-  completed_plans: 15
+  total_phases: 4
+  completed_phases: 4
+  total_plans: 20
+  completed_plans: 20
   percent: 100
 ---
 
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** FASE v3 COMPLETA (5/5 planes): suite Nyquist 61 checks = 61 ok · 0 pendientes · 0 fallas (x2, node + build fresco), jamás roja (48·13·0 → 50·11·0 → 51·10·0 → 53·8·0 → 55·6·0 → 60·1·0 → 61·0·0). Ventanas XP vendorizadas scoped (xp.css, bevel verbatim 98.css, cero fuentes externas — Pitfall 1 del research) + capa P5 (p5.css: diagonales/estrellas/cortes/jagged .ch ESTÁTICOS/cursors/wipe con reduced-motion). Player flotante en ventana XP ARRASTRABLE (drag.js: coercePos/clampPos unit + pointer capture + umbral + persist punk:v1:playerPos + clamp boot/drag/resize; el HOST se mueve con transform, el iframe JAMÁS se recrea/reparenta — R2/R3/mus05 intactos). Mejoras del player sobre la superficie REAL re-verificada hoy (seek(seconds) EXISTE en el bridge e464acc — corrige la premisa v2): foco track actual, seek ±10s con clamp y fallback restart, aleatorio vía sync en build (sync-tracks.mjs prebuild: 100 IDs reales del embed público → src/data/playlist-tracks.json → loadEntity), barra de progreso scaleX real. Banda sonora: playlist activa (oEmbed) + guardadas como cards clickeables con cap 8 honesto (slots estáticos, patrón note-card). Sweep reglas de oro: 12 tokens = 0 violaciones. Mia VOBO SECURITY ✓ (0 critical/high; 4 moderate solo devDeps, no viajan al dist) · Zoe VOBO ✓ (edge cases en vivo OK). Checkpoint 02-05 auto-aprobado ⚡ (10 pasos sensoriales en 02-05-UAT.md como pending-human-device-test). Los 6 requirement IDs v3 Complete (V3-P5, V3-XP, V3-DRAG, V3-PLAYER, V3-SYNC, V3-BANDA). Verifier: human_needed 7/7 must-haves (seek-en-tracks con sesión real, drag auditivo y aleatorio de la playlist del receptor quedan para el dispositivo).
+**Current focus:** FASE v5 COMPLETA (5/5 planes, subagent chain completa: researcher → VALIDATION → planner → plan-checker → 4 waves de ejecutores → Mia → Zoe → verifier → cierre): suite Nyquist 81 checks = 81 ok · 0 pendientes · 0 fallas (×2, node + build fresco), jamás roja (74·0·0 → 75·0·0 → 74·7·0 → 76·5·0 → 81·0·0). V5-PROP: panel a GEOMETRÍA EXACTA (382px = embed 352 + 30 chrome — fin del desborde de 2px del content-box; internos 336px con ellipsis; cover cuadrada 64×64; 5 botones nowrap centrados; compacto per v4 intacto). V5-NOTE: la ♪ es HERMANA del aside (HTML estático — el HOST transformado es containing block de los fixed: 04-RESEARCH Pitfall 1) pineada fixed bottom-left z-65 44px, V4-HIDE por selector hermano adyacente, regla descendente muerta eliminada. V5-BG: capa .banda-bg fixed z-index -1 con 5 paneles estáticos grid-area 1/1, crossfade transform/opacity .6s + overlay oscuro rgba(13,13,13,.72) + grain, URLs EXACTAS verificadas EN VIVO con curl por el executor (Dookie ak · PERSONA5 fa — host variable · OK Computer · The Bends · Black Parade; hi-res 404 PROHIBIDA), wiring class-only (aplicarVistaBg en show(), bgCore.js puro, vista5→null canvas neutro), fallback offline natural. Mia VOBO SECURITY ✓ (0 critical/high; 4 moderate solo devDeps sin regresión) · Zoe VOBO ✓ (25/25 edge cases en vivo + aritmética 382/336/252). Sweep reglas de oro: 0 violaciones. Checkpoint 04-05 auto-aprobado ⚡ (10 pasos sensoriales en 04-05-UAT.md como pending-human-device-test). Los 3 requirement IDs v5 Complete (V5-PROP, V5-NOTE, V5-BG). Verifier: human_needed 8/8 must-haves (crossfade sensorial, proporción percibida, pin tras drag, offline real → dispositivo). V5-STICK (stickers de personajes) queda anotado para v6 — el usuario va a buscar y pasar las imágenes.
 
 ## Current Position
 
-Current Phase: Phase 3 (Layout full-screen + player chico + flechas SFX + stickers sin overlap — idea v4) COMPLETA
+Current Phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
 Total Plans in Phase: 5
 Current Plan: 5 (último — fase completa)
-Status: Phase complete — verifier 8/8 must-haves (human_needed), sensorial en 03-05-UAT.md (pending-human-device-test)
+Status: Phase complete — verifier 8/8 must-haves (human_needed), sensorial en 04-05-UAT.md (pending-human-device-test)
 Last activity: 2026-12-23
 
 Progress: [██████████] 100%
@@ -145,6 +145,9 @@ Recent decisions affecting current work:
 - [Phase 01]: uiux.css = ULTIMA capa de la cascada (import entre responsive.css y swRegister.js); NO re-declara foco/hover existentes (inventario research como frontera); hover de .note-card pisa rotate(1deg) de las pares con scale (snap 1grado imperceptible); el gate NO es focusable (su click ES el gesto - micro-detalle en el h1)
 - [Phase 01]: Task 2 = verificacion PURA con files vacio: suite 2x en modos distintos (node directo + npm run validate con build fresco) + sweep reglas de oro con git grep -F y try/catch (exit 1 = PASS) - 0 violaciones en 12 tokens; frontera de fase 48-0-0 cerrada en lo automatizable
 - [Phase 01]: Checkpoint 01-05 auto-aprobado en auto mode: 6 pasos sensoriales (file://, responsive 375/768, player+embed, focus punk, PWA instalable) en 01-05-UAT.md como pending-human-device-test (patron v1: 01-04/02-03/03-03/04-03-UAT.md) - fase v2: 48/48 checks, 7/7 requirement IDs Complete
+- [Phase 04 v5]: Root cause V5-NOTE: el HOST .player-layer transformado por drag.js es CONTAINING BLOCK de los position:fixed descendientes (spec CSS Transforms) — pinear la ♪ dentro del aside sería anclarla AL HOST (flotaría). Solución estructural: ♪ HERMANA del aside por EDICIÓN del HTML estático (collapse.js la encuentra igual con querySelector global), pin en v5.css (última capa), V4-HIDE por selector hermano adyacente (.player-layer.is-boot-hidden + .player-toggle)
+- [Phase 04 v5]: V5-BG con patrón de swap propio (5 paneles grid-area 1/1 en capa .banda-bg fixed z-index -1 — pinta sobre el fondo del body, bajo TODO el contenido); URLs hardcodeadas en CSS tras curl 200 EN VIVO por el executor (hi-res 404 prohibida); vista5→null (canvas neutro); overlay oscuro SIEMPRE activo (offline la página queda levemente más oscura — decidido, no roto); bgCore.js puro testado en Wave 0 (contrato ANTES del artefacto)
+- [Phase 04 v5]: 2 lecciones de gates needsFiles para la retrospectiva: (1) la aserción de pureza debe contar código SIN comentarios (patrón v4size, no texto crudo); (2) NO gatear un check sobre el archivo que crea OTRO plan distinto del que aporta el contenido (v5bg:urls gated en v5.css dio frontera roja transitoria en 04-03 — corregido a gate bg.js)
 
 ### Roadmap Evolution
 

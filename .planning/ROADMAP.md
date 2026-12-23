@@ -27,7 +27,7 @@
 | 1. Fundaciones Punk — Shell SPA + Audio Persistente | v1.0 | Complete    | 2026-12-22 | 2026-12-21 |
 | 2. Sliders de Contenido Punk | v1.0 | Complete    | 2026-12-22 | 2026-12-21 |
 | 3. Tableros — Grafiti + Notas | v1.0 | 3/3 | Complete | 2026-12-22 |
-| 4. Pulido Punk + Entrega | v1.0 | 3/3 | Complete | 2026-12-22 |
+| 4. Pulido Punk + Entrega | v1.0 | Complete    | 2026-12-23 | 2026-12-22 |
 
 **Milestone activo (post-v1.0):**
 
@@ -82,14 +82,14 @@ Plans:
 **Goal:** Evolucionar el regalo punk v4 a v5 (4 items de .planning/idea-v5.md): V5-PROP rehacer la geometria del panel del player (proporciones/internas consistentes: caratula cuadrada, texto sin overflow, botones alineados; compacto per v4), V5-NOTE boton nota musical PINEADO FIJO en esquina inferior izquierda (siempre accesible, no flota con el drag), V5-BG background que cambia entre sliders con crossfade usando caratulas de banda CON DATOS VERIFICADOS EN VIVO (Dookie URL exacta confirmada 200, PERSONA5 OST via oEmbed del album 4pJT0WKggr4xk149X8A6KC, OK Computer via track 10nyNJ6zNy2YVYLrcwLccB, extras de la playlist propia del usuario; constraint CDN: solo URLs exactas 300px de image-cdn-ak.spotifycdn.com — la variante hi-res da 404; overlay oscuro + grain como estetica decidida, fallback offline a texturas punk), capa alineada a la vista activa, crossfade transform/opacity — V5-STICK es FUTURO anotado NO en esta fase. Suite Nyquist jamas roja y reglas de oro intactas (mus05, player en capa raiz nunca desmonta/reparenta, transform-only sin display:none del host, toBlob only, sin confirm(), est02 0 archivos de imagen/audio en src/ — los covers van como URLs remotas en config/CSS, NO archivos).
 **Requirements**: V5-PROP, V5-NOTE, V5-BG
 **Depends on:** Phase 3
-**Plans:** 5 plans
+**Plans:** 5/5 plans complete
 
 Plans:
-- [ ] 04-01-PLAN.md — Wave 0: contrato Nyquist v5 (7 checks: 6 PENDING needsFiles-gated + v5bg:unit GREEN) + bgCore.js puro (mapeo vista→cover, vista5=null canvas neutro) + v4hide actualizado a selector hermano — suite 75·6·0
-- [ ] 04-02-PLAN.md — V5-PROP geometría del panel (382px exacto = embed 352+30 chrome, internos 336px, cover cuadrada 64, botones nowrap centrados; contratos v4size intactos) — paralelo con 04-03 (0 overlap de archivos)
-- [ ] 04-03-PLAN.md — V5-NOTE nota musical pineada (♪ hermana del aside en HTML estático + v5.css última capa: fixed bottom-left z-65 44px + selector hermano is-boot-hidden) — paralelo con 04-02
-- [ ] 04-04-PLAN.md — V5-BG background crossfade (capa .banda-bg fixed z-1 + 5 paneles estáticos + URLs re-verificadas con curl por el executor + bg.js class-only + slider.js disparo único; vista5 neutra, fallback offline) — cierra el contrato 81·0·0
-- [ ] 04-05-PLAN.md — Cierre: limpieza regla muerta + sweep reglas de oro + LEEME v5 + doble corrida 81·0·0 ×2 + checkpoint UAT (pending-human-device-test)
+- [x] 04-01-PLAN.md — Wave 0: contrato Nyquist v5 (7 checks: 6 PENDING needsFiles-gated + v5bg:unit GREEN) + bgCore.js puro (mapeo vista→cover, vista5=null canvas neutro) + v4hide actualizado a selector hermano — suite 75·6·0
+- [x] 04-02-PLAN.md — V5-PROP geometría del panel (382px exacto = embed 352+30 chrome, internos 336px, cover cuadrada 64, botones nowrap centrados; contratos v4size intactos) — paralelo con 04-03 (0 overlap de archivos)
+- [x] 04-03-PLAN.md — V5-NOTE nota musical pineada (♪ hermana del aside en HTML estático + v5.css última capa: fixed bottom-left z-65 44px + selector hermano is-boot-hidden) — paralelo con 04-02
+- [x] 04-04-PLAN.md — V5-BG background crossfade (capa .banda-bg fixed z-1 + 5 paneles estáticos + URLs re-verificadas con curl por el executor + bg.js class-only + slider.js disparo único; vista5 neutra, fallback offline) — cierra el contrato 81·0·0
+- [x] 04-05-PLAN.md — Cierre: limpieza regla muerta + sweep reglas de oro + LEEME v5 + doble corrida 81·0·0 ×2 + checkpoint UAT (pending-human-device-test)
 
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
