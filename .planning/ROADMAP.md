@@ -63,5 +63,15 @@ Plans:
 - [ ] 02-04-PLAN.md — Mejoras del player (seekCore.js unit + card XP: foco track actual, seek ±10s con clamp y fallback restart, aleatorio loadEntity sobre el JSON del sync, barra de progreso scaleX desde playback_update)
 - [ ] 02-05-PLAN.md — Banda sonora (banda.js: activa oEmbed + guardadas clickeables con cap 8, slots estáticos) + verificación doble 61·0·0 ×2 + sweep reglas de oro + LEEME v3 + checkpoint UAT
 
+### Phase 3: Layout full-screen + player chico con track real + navegacion flechas SFX + stickers sin overlap (idea v4)
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 2
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 3 to break down)
+
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
