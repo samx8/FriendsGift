@@ -77,5 +77,15 @@ Plans:
 - [ ] 03-04-PLAN.md — Layout full-screen + jerarquía clamp + stickers sin overlap (v4.css última capa: margen 440 destrabado salvo banda sonora view-embedded, st-pos-bl/br al borde inferior) — V4-FULL/UIUX/STICK
 - [ ] 03-05-PLAN.md — Cierre: verificación doble 71·0·0 ×2 + sweep reglas de oro + LEEME v4 + checkpoint UAT (pending-human-device-test)
 
+### Phase 4: Player proporcionado + nota musical fija + backgrounds de banda por slider (idea v5)
+
+**Goal:** Evolucionar el regalo punk v4 a v5 (4 items de .planning/idea-v5.md): V5-PROP rehacer la geometria del panel del player (proporciones/internas consistentes: caratula cuadrada, texto sin overflow, botones alineados; compacto per v4), V5-NOTE boton nota musical PINEADO FIJO en esquina inferior izquierda (siempre accesible, no flota con el drag), V5-BG background que cambia entre sliders con crossfade usando caratulas de banda CON DATOS VERIFICADOS EN VIVO (Dookie URL exacta confirmada 200, PERSONA5 OST via oEmbed del album 4pJT0WKggr4xk149X8A6KC, OK Computer via track 10nyNJ6zNy2YVYLrcwLccB, extras de la playlist propia del usuario; constraint CDN: solo URLs exactas 300px de image-cdn-ak.spotifycdn.com — la variante hi-res da 404; overlay oscuro + grain como estetica decidida, fallback offline a texturas punk), capa alineada a la vista activa, crossfade transform/opacity — V5-STICK es FUTURO anotado NO en esta fase. Suite Nyquist jamas roja y reglas de oro intactas (mus05, player en capa raiz nunca desmonta/reparenta, transform-only sin display:none del host, toBlob only, sin confirm(), est02 0 archivos de imagen/audio en src/ — los covers van como URLs remotas en config/CSS, NO archivos).
+**Requirements**: V5-PROP, V5-NOTE, V5-BG
+**Depends on:** Phase 3
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 4 to break down)
+
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
