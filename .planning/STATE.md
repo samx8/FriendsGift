@@ -4,15 +4,15 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
 current_plan: 5 (último — fase completa)
-status: complete
-stopped_at: "Phase 04 idea v5 COMPLETA: 5/5 planes, suite 81·0·0 ×2, Mia VOBO + Zoe VOBO, verifier 8/8 must-haves (human_needed → sensorial en 04-05-UAT.md)"
-last_updated: "2026-12-23T16:06:25.043Z"
+status: verifying
+stopped_at: "Completed 05-01-PLAN.md (Wave 0 v6: contrato 3 checks, suite 82·2·0)"
+last_updated: "2026-12-23T16:54:40.465Z"
 last_activity: 2026-12-23
 progress:
-  total_phases: 4
+  total_phases: 5
   completed_phases: 4
-  total_plans: 20
-  completed_plans: 20
+  total_plans: 25
+  completed_plans: 21
   percent: 100
 ---
 
@@ -79,6 +79,7 @@ Progress: [██████████] 100%
 
 *Updated after each plan completion*
 | Phase 03 P01 | 4 min | 2 tasks | 2 files |
+| Phase 05 P05-01 | 4 min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -148,6 +149,7 @@ Recent decisions affecting current work:
 - [Phase 04 v5]: Root cause V5-NOTE: el HOST .player-layer transformado por drag.js es CONTAINING BLOCK de los position:fixed descendientes (spec CSS Transforms) — pinear la ♪ dentro del aside sería anclarla AL HOST (flotaría). Solución estructural: ♪ HERMANA del aside por EDICIÓN del HTML estático (collapse.js la encuentra igual con querySelector global), pin en v5.css (última capa), V4-HIDE por selector hermano adyacente (.player-layer.is-boot-hidden + .player-toggle)
 - [Phase 04 v5]: V5-BG con patrón de swap propio (5 paneles grid-area 1/1 en capa .banda-bg fixed z-index -1 — pinta sobre el fondo del body, bajo TODO el contenido); URLs hardcodeadas en CSS tras curl 200 EN VIVO por el executor (hi-res 404 prohibida); vista5→null (canvas neutro); overlay oscuro SIEMPRE activo (offline la página queda levemente más oscura — decidido, no roto); bgCore.js puro testado en Wave 0 (contrato ANTES del artefacto)
 - [Phase 04 v5]: 2 lecciones de gates needsFiles para la retrospectiva: (1) la aserción de pureza debe contar código SIN comentarios (patrón v4size, no texto crudo); (2) NO gatear un check sobre el archivo que crea OTRO plan distinto del que aporta el contenido (v5bg:urls gated en v5.css dio frontera roja transitoria en 04-03 — corregido a gate bg.js)
+- [Phase 05]: El registro stickerCore.js queda CONGELADO como �nica fuente de verdad (5 stickers: billie=tr, kira=tl, chico-gafas=bl+diecut, chica-bate=mr, dallon=br; OCULTOS_EN_MOBILE=mr+tr; Z_CAPA_STKV=40) � el HTML, el CSS y el wiring cruzan contra �l — Wave 0 v6 (patr�n del proyecto): el contrato se declara antes que el artefacto; los checks exact-string de v5 se actualizan EN LA MISMA tarea at�mica que su artefacto (05-02), jam�s en Wave 0
 
 ### Roadmap Evolution
 
@@ -169,6 +171,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-23T13:52:50.745Z
-Stopped at: Completed 03-01-PLAN.md (Wave 0 v4: contrato 10 checks, suite 62·9·0 ×2)
+Last session: 2026-12-23T16:54:27.081Z
+Stopped at: Completed 05-01-PLAN.md (Wave 0 v6: contrato 3 checks, suite 82·2·0)
 Resume file: None
