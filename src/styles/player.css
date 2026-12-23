@@ -3,7 +3,8 @@
    z-60) — y el HOST (franja fija full-height) NO captura clicks (solo la ventana y la ♪ re-habilitan):
    el strip vacío deja pasar flechas/nav/contenido — jamás bloquea la navegación (móvil incluido). */
 .player-layer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 65; pointer-events: none; display: flex; align-items: stretch; gap: 8px; }
-.player-panel { width: 380px; padding: 12px; background: var(--punk-charcoal); border: 3px solid var(--punk-red); pointer-events: auto; }
+.player-panel { width: 382px; padding: 12px; background: var(--punk-charcoal); border: 3px solid var(--punk-red); pointer-events: auto; }
+/* V5-PROP: 382 = 352 embed + 2×12 padding + 2×3 border → el embed entra EXACTO (box content-box, fin del desborde de 2px que desproporcionaba todo el panel) */
 .player-embed-slot { width: 352px; height: 352px; }
 #embed-iframe { width: 352px; height: 352px; }
 .player-toggle {
@@ -62,7 +63,7 @@
 .player-embed-slot { grid-area: 1 / 1; transition: transform .25s ease, opacity .25s ease; }
 .player-card {
   grid-area: 1 / 1;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; /* V5-PROP: ritmo interno consistente con el gap de botones */
   width: 100%; padding: 8px;
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: scale(.97);
@@ -72,7 +73,7 @@
 .player-cover { width: 64px; height: 64px; border: 3px solid var(--punk-red); background: var(--punk-black); } /* V4-SIZE: carátula escalada down (era 96px) */
 #player-track {
   font-family: var(--font-body); font-size: 12px; color: var(--punk-white);
-  text-align: center; max-width: 320px; overflow: hidden;
+  text-align: center; max-width: 336px; overflow: hidden; /* V5-PROP: ancho pleno de la card (352 − 2×8 padding) */
   text-overflow: ellipsis; white-space: nowrap;
 }
 .player-btns { display: flex; flex-direction: column; gap: 8px; }
@@ -115,18 +116,18 @@ body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-event
 .player-drag-handle .punk-title-bar-text { pointer-events: none; } /* el texto no roba el drag */
 
 /* ── V3-PLAYER: card ampliada — track prominente + barra de progreso REAL (transform-only) ── */
-.player-track-info { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 320px; }
+.player-track-info { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 336px; } /* V5-PROP: ancho pleno de la card */
 #player-track-title {
   font-family: var(--font-body); font-size: 12px; color: var(--punk-white);
-  text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 320px;
+  text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 336px; /* V5-PROP: ancho pleno */
 }
 #player-track-artist { font-size: 10px; color: var(--punk-gray-light); text-align: center; } /* V4-SIZE: down (era 11px) */
 .punk-progress {
-  width: 100%; max-width: 320px; height: 6px; /* V4-SIZE: down (era 8px) */
+  width: 100%; max-width: 336px; height: 6px; /* V4-SIZE: down (era 8px) · V5-PROP: ancho pleno de la card */
   background: rgba(13, 13, 13, .6); border: 1px solid var(--punk-gray); overflow: hidden;
 }
 .punk-progress-fill {
   height: 100%; width: 100%; background: var(--punk-red);
   transform-origin: 0 50%; transform: scaleX(0);
 }
-.player-btns { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.player-btns { flex-direction: row; flex-wrap: nowrap; justify-content: center; width: 100%; } /* V5-PROP: 5×44px + 4×8 gap = 252px < 336px → una sola fila SIEMPRE alineada (el wrap era el desalineo) */
