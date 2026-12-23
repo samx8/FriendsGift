@@ -829,7 +829,7 @@ await check('pwa:manifest-config', ['src/player/swRegister.js', 'public/pwa-192.
   for (const icono of ['pwa-192.png', 'pwa-512.png', 'pwa-maskable-512.png']) {
     assert.ok(cfg.includes(icono) && existsSync(join(ROOT, 'public', icono)), `manifest: el icono ${icono} debe existir en public/ Y estar referenciado (Pitfall 6: iconos fantasma = manifest no instalable)`);
   }
-  assert.ok(cfg.includes("globPatterns: ['**/*.{html,webmanifest,png,md}']"), 'vite.config.js: workbox.globPatterns debe cubrir html/webmanifest/png/md (SIN js/css: singlefile ya los inlinó y los borra)');
+  assert.ok(cfg.includes("globPatterns: ['**/*.{html,webmanifest,png,md,jpg,webp}']"), 'vite.config.js: workbox.globPatterns debe cubrir html/webmanifest/png/md/jpg/webp (v6: public/img completo — SIN js/css: singlefile ya los inlinó; SIN includeAssets: Pitfall 7)');
   assert.ok(cfg.includes("navigateFallback: 'index.html'"), 'vite.config.js: falta workbox.navigateFallback');
   assert.ok(cfg.includes('devOptions: { enabled: false }'), 'vite.config.js: devOptions.enabled false (SW apagado en vite dev)');
 });
@@ -855,6 +855,8 @@ await check('pwa:icons', ['public/pwa-192.png'], () => {
 });
 
 // pwa:dist-artifacts — V2-PWA (gate: dist/sw.js → PENDING hasta el primer build PWA del plan 01-02 T2)
+// + v6: el precache manifiesta public/img (jpg/webp) y la copia literal existe en dist/img/
+// (la extensión viaja ATÓMICA con el build fresco + commit de dist de 05-02 Task 2)
 await check('pwa:dist-artifacts', ['dist/sw.js'], () => {
   const sw = read('dist/sw.js');
   assert.ok(sw.includes('precacheAndRoute'), 'dist/sw.js: falta precacheAndRoute (no es el artefacto PWA esperado — prueba de que es SW real, no basura)');
@@ -862,6 +864,9 @@ await check('pwa:dist-artifacts', ['dist/sw.js'], () => {
   const html = read('dist/index.html');
   assert.ok(html.includes('rel="manifest"') && html.includes('./manifest.webmanifest'), 'dist/index.html: falta el link relativo al manifest (inyección del plugin con base ./)');
   assert.ok(walk('dist', ['.js']).filter((f) => f.rel.startsWith('dist/workbox-')).length >= 1, 'dist/: falta el runtime workbox-*.js');
+  assert.ok(sw.includes('img/bg/dookie.jpg'), 'dist/sw.js: el precache NO manifiesta los fondos locales (build sin el globPatterns v6 o dist rancio)');
+  assert.ok(existsSync(join(ROOT, 'dist/img/bg/dookie.jpg')) && existsSync(join(ROOT, 'dist/img/stickers/billie.png')), 'dist/: public/img NO viajó al build (Vite copia public/ as-is)');
+  assert.ok(existsSync(join(ROOT, 'dist/img/stickers/chico-gafas.png')), 'dist/: falta el sticker die-cut en el dist');
 });
 
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────

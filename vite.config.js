@@ -27,7 +27,9 @@ export default defineConfig({
       },
       workbox: {
         // SIN js/css: singlefile ya los inlinó y los borra de dist/ — los únicos sueltos permitidos: sw.js + workbox-*.js
-        globPatterns: ['**/*.{html,webmanifest,png,md}'],
+        // v6: + jpg (7 fondos public/img/bg) + webp (sticker dallon) — offline completo de public/img;
+        // includeAssets PROHIBIDO (Pitfall 7 v2: duplica entradas del precache)
+        globPatterns: ['**/*.{html,webmanifest,png,md,jpg,webp}'],
         navigateFallback: 'index.html',
       },
       devOptions: { enabled: false },  // SW apagado en `vite dev` (cero ruido en desarrollo)
