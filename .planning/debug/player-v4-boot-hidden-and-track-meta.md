@@ -1,9 +1,9 @@
 # Debug: Player V4 boot — is-boot-hidden + metadata de track[0]
 
-**Status:** RESOLVED (2 fixes commiteados + 1 decisión de diseño para el usuario)
+**Status:** RESOLVED COMPLETO — 4 fixes commiteados (BUG-2 boot-meta, offline honesto, reveal-banda por decisión del usuario, overlap z)
 **Started / closed:** 2026-12-23
 **Goal:** find_and_fix
-**Suite final:** 73 ok · 0 pendientes · 0 fallas (×2: build fresco + node directo) — era 71, +2 checks nuevos
+**Suite final:** 74 ok · 0 pendientes · 0 fallas (×2: build fresco + node directo) — era 71: +1 v4track:bootmeta, +1 v4boot:offline-honesto, +1 v4z:player-arrows, y v4hide:postgate evolucionado a v4hide:reveal-banda
 
 ## Síntomas (pre-cargados por el orquestador)
 
@@ -95,9 +95,14 @@ El bloque de boot de `playerCard.js` mostraba track[0] (oEmbed-predictivo ✓) p
 ## Commits
 - `7ec8b39` fix(03-02): BUG-2 boot-meta — guard de entidad + carrera cerrada + check v4track:bootmeta (72·0·0 en la frontera)
 - `789b24c` fix(03-02): boot honesto — ready limpia player-offline + check v4boot:offline-honesto (73·0·0 en la frontera)
-- build/docs: dist fresco + este reporte (73·0·0 ×2 verificado antes del build commit)
+- `cb4169f` feat(03-02): reveal-banda — decisión del usuario aplicada (73·0·0 en la frontera, verificado 11/11 en vivo)
+- `c4019f5` fix(03-02): overlap z + host click-through + check v4z:player-arrows (74·0·0 en la frontera)
+- build/docs: dist fresco + este reporte (suite doble-verificada antes del build commit)
 
-## Pendiente de confirmación del usuario
-1. **Trigger del reveal (BUG 1, decisión de diseño):** ¿el player debe aparecer (a) en el CLICK del gate — implementación v4 vigente — o (b) cuando la música REALMENTE arranca (`playback_started`, requiere revelar con fallback si no hay red)? Si es (b), cambio mínimo en gate.js/playerLayer.
-2. **Re-test en el dispositivo:** si su reporte vino de un build stale (SW precache v3 o dist previo al rebuild), con el dist fresco + una recarga (el SW hace reload automático al activarse) los síntomas originales no deberían aparecer. Si PERSISTEN con dist fresco, pedir: navegador/OS, file:// o PWA, localStorage `punk:v1:playlists` y errores de consola.
-3. Hallazgos fuera de alcance detectados durante la reproducción (sin tocar, requieren decisión): #nav-arrows (z-60) se superpone a .player-layer (z-50) — captura esc-A.png; oEmbed de playlists intermitentemente CORS-bloqueado ('37i9…' — banda degrada al ID crudo, ya documentado como constraint en v2).
+## Pendiente de confirmación del usuario → RESUELTO (2026-12-23, decisión recibida)
+
+1. **✅ Trigger del reveal — DECIDIDO Y APLICADO (commit `cb4169f`):** el player aparece con la **PRIMERA llegada a la vista banda sonora** (ni gate ni playback_started). Implementación: flag persistido `punk:v1:playerRevealed` (collapse.js `revelarBanda()`, idempotente, solo escribe en el flip) + trigger DOM-derived vigente en slider.js (`current === spotifyPos && prev !== spotifyPos`) + gate.js YA no revela (solo `requestPlay`) + card y ♪ también ocultas hasta el reveal (regla `is-boot-hidden` para card/toggle DESPUÉS del bloque embed-hidden — gana por cascada). Verificado en vivo **11/11** (2 sesiones CDP: sesión 1 oculto hasta banda → flag persistido → permanece en los demás sliders; sesión 2 boot sin is-boot-hidden → visible post-gate). Check evolucionado: `v4hide:postgate` → `v4hide:reveal-banda`.
+2. **✅ Overlap #nav-arrows vs player — APLICADO (commit `c4019f5`):** la ventana flotante queda POR ENCIMA de la nav (`.player-layer` z-65 > nav/arrows z-60, bajo wipe/overlay z-90 y banner z-70) + el HOST (franja fija full-height) NO captura clicks (`pointer-events:none` en el host; `auto` re-habilitado en `.player-panel` y `.player-toggle`) — el strip vacío deja pasar navegación/contenido (móvil incluido: sin esto, el strip taparía #view-nav). Evidencia: hit-testing en vivo (overlap → IFRAME/panel = ventana gana; host vacío → pasa al body; flecha derecha + dots alcanzables) + screenshot `zorder-post-fix.png`. Check nuevo `v4z:player-arrows` (74 checks).
+   - Nota técnica del drag sintético: el drag por CDP no mueve la ventana TAMPOCO en el dist viejo (limitación de `setPointerCapture` con input sintético headless — probado contra el dist de `d06cb03`), NO es regresión del pointer-events; el `pointerdown` llega al handle en el build nuevo. El drag real (input del OS) queda como verificación de dispositivo (ya era pending-human desde v3).
+3. **Re-test en el dispositivo:** con dist fresco el flujo nuevo: gate → música → navegar → al llegar a "LA BANDA SONORA" aparece la ventana por primera vez (para siempre, persistido). Si persistieran síntomas viejos, pedir: navegador/OS, file:// o PWA, localStorage `punk:v1:playlists` + `punk:v1:playerRevealed`, errores de consola.
+4. Fuera de alcance restante (sin tocar): oEmbed de playlists intermitentemente CORS-bloqueado ('37i9…' — banda degrada al ID crudo, constraint documentada desde v2).
