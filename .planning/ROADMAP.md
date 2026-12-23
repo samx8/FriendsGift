@@ -68,10 +68,14 @@ Plans:
 **Goal:** Evolucionar el regalo punk v3 a v4: sliders que aprovechan el viewport completo (menos contenido encogido al centro), fix del drag del player flotante para mover en X E Y (investigar clamp/delta de drag.js), pasada de pulido UI/UX general, player más chico (compacto estilo ventana XP), player que muestra SIEMPRE el track actual (nombre+carátula vía oEmbed por track: boot=track[0] de la lista de IDs del shuffle-sync, shuffle=track conocido de cada loadUri; si el bridge real trae metadata de track en playback_started/playback_update, usarla), navegación nueva sin prev/next: flechas punk FIJAS a los lados de la pantalla (left/right) + SFX sintetizado (WebAudio o data-URI, solo post-gate) + botón "continuar →" al final de cada texto, player OCULTO hasta que arranca la música post-gate (embed grande sigue con regla .embed-hidden), stickers reposicionados que jamás tapan texto legible — suite Nyquist jamás roja y reglas de oro intactas (mus05, player en capa raíz sin desmontar/reparentar, toBlob only, sin confirm(), est02:textures 0 archivos de imagen en src/).
 **Requirements**: V4-FULL, V4-DRAG, V4-UIUX, V4-SIZE, V4-TRACK, V4-NAV, V4-HIDE, V4-STICK
 **Depends on:** Phase 2
-**Plans:** 0 plans
+**Plans:** 5 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 3 to break down)
+- [ ] 03-01-PLAN.md — Wave 0: contrato Nyquist v4 (10 checks: 9 PENDING needsFiles-gated sobre artefactos de 03-02..03-04 + v4sfx:unit GREEN) + sfxCore.js puro (núcleo del SFX) — suite 62·9·0
+- [ ] 03-02-PLAN.md — Player V4 (drag X e Y: rect = ventana real .player-panel vía playerV4.js puro; track SIEMPRE real: boot track[0] + shuffle id conocido vía oEmbed; player chico: cover 64 + scale .8 en estado card; oculto post-gate is-boot-hidden) — V4-DRAG/SIZE/TRACK/HIDE
+- [ ] 03-03-PLAN.md — Navegación V4 (QUITAR prev/next; flechas punk fijas left/right fuera del contenedor de swipe; continuar → ×5; sfx.js WebAudio LAZY post-gate + toggle punk:v1:sfx) — V4-NAV — paralelo con 03-02 (0 overlap de archivos)
+- [ ] 03-04-PLAN.md — Layout full-screen + jerarquía clamp + stickers sin overlap (v4.css última capa: margen 440 destrabado salvo banda sonora view-embedded, st-pos-bl/br al borde inferior) — V4-FULL/UIUX/STICK
+- [ ] 03-05-PLAN.md — Cierre: verificación doble 71·0·0 ×2 + sweep reglas de oro + LEEME v4 + checkpoint UAT (pending-human-device-test)
 
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
