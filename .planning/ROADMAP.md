@@ -65,8 +65,8 @@ Plans:
 
 ### Phase 3: Layout full-screen + player chico con track real + navegacion flechas SFX + stickers sin overlap (idea v4)
 
-**Goal:** [To be planned]
-**Requirements**: TBD
+**Goal:** Evolucionar el regalo punk v3 a v4: sliders que aprovechan el viewport completo (menos contenido encogido al centro), fix del drag del player flotante para mover en X E Y (investigar clamp/delta de drag.js), pasada de pulido UI/UX general, player más chico (compacto estilo ventana XP), player que muestra SIEMPRE el track actual (nombre+carátula vía oEmbed por track: boot=track[0] de la lista de IDs del shuffle-sync, shuffle=track conocido de cada loadUri; si el bridge real trae metadata de track en playback_started/playback_update, usarla), navegación nueva sin prev/next: flechas punk FIJAS a los lados de la pantalla (left/right) + SFX sintetizado (WebAudio o data-URI, solo post-gate) + botón "continuar →" al final de cada texto, player OCULTO hasta que arranca la música post-gate (embed grande sigue con regla .embed-hidden), stickers reposicionados que jamás tapan texto legible — suite Nyquist jamás roja y reglas de oro intactas (mus05, player en capa raíz sin desmontar/reparentar, toBlob only, sin confirm(), est02:textures 0 archivos de imagen en src/).
+**Requirements**: V4-FULL, V4-DRAG, V4-UIUX, V4-SIZE, V4-TRACK, V4-NAV, V4-HIDE, V4-STICK
 **Depends on:** Phase 2
 **Plans:** 0 plans
 
