@@ -7,6 +7,7 @@
 import { nextIndex, classifySwipe, isTypingTarget } from './sliderCore.js';
 import { revealPlayer, revelarBanda } from '../player/collapse.js';
 import { dispararSfx } from '../player/sfx.js';
+import { aplicarVistaBg } from './bg.js'; // V5-BG: el fondo crossfada a la carátula de la vista activa
 import { DEFAULT_PHOTOS } from '../config.js';
 
 const DURACION_ANIM = 350; // ms — timeout de seguridad si animationend no llega (pestaña en background)
@@ -71,6 +72,8 @@ export function initSlider() {
     // APG: el dot ACTUAL con aria-disabled="true" (los 5 quedan en el tab sequence — jamás disabled HTML)
     dots.forEach((d, i) => d.setAttribute('aria-disabled', i === current - 1 ? 'true' : 'false'));
     counter.textContent = `${current}/${total}`;
+    // V5-BG: el fondo crossfada a la carátula de la vista activa (vista5 → null: canvas neutro)
+    aplicarVistaBg(current);
     // Slide Spotify (derivado del DOM) REVELA el player persistente — una clase CSS, el iframe ni se entera (R2-safe)
     if (current === spotifyPos && prev !== spotifyPos) {
       revelarBanda(); // V4-HIDE (decisión 2026-12-23): la PRIMERA llegada a banda sonora revela la ventana (persistido punk:v1:playerRevealed)

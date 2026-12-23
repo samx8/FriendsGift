@@ -11,3 +11,31 @@
 .player-layer.is-boot-hidden + .player-toggle { opacity: 0; visibility: hidden; pointer-events: none; }
 /* Indicación punk: ventana colapsada → la ♪ se enciende en rojo (es la única forma de abrir): */
 .player-layer.is-collapsed + .player-toggle { border-color: var(--punk-red); color: var(--punk-red); }
+
+/* ═══ V5-BG: background de banda por slider — crossfade transform/opacity ═════════
+   Capa fixed z-index -1: pinta SOBRE el fondo del body y DEBAJO de todo el contenido
+   (los descendientes con z negativo pintan encima del fondo del root). Los paneles
+   comparten grid-area 1/1 (patrón player-embed-slot ↔ player-card). URLs EXACTAS
+   verificadas EN VIVO con curl (200 image/jpeg el 2026-12-23) — la variante hi-res
+   da 404 y está PROHIBIDA (constraint CDN de la idea v5). */
+.banda-bg { position: fixed; inset: 0; z-index: -1; display: grid; pointer-events: none; }
+.banda-bg::after { /* grain punk sobre TODA la capa (por encima de los paneles) */
+  content: ''; position: absolute; inset: 0; opacity: .08; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.banda-bg-pane {
+  position: relative; grid-area: 1 / 1;
+  background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1.05);                    /* entrada con zoom sutil */
+  transition: opacity .6s ease, transform .6s ease;      /* SOLO propiedades compositadas */
+}
+.banda-bg-pane.is-on { opacity: 1; transform: scale(1); }
+.banda-bg-pane::after { /* overlay oscuro punk para legibilidad del texto (decisión del usuario) */
+  content: ''; position: absolute; inset: 0; background: rgba(13, 13, 13, .72); pointer-events: none;
+}
+.bg-v1 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02db89b08034de626ebee6823d'); } /* Dookie */
+.bg-v2 { background-image: url('https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c8329930b500b5603a4482a2'); } /* PERSONA5 OST */
+.bg-v3 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c8b444df094279e70d0ed856'); } /* OK Computer */
+.bg-v4 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029293c743fa542094336c5e12'); } /* The Bends */
+.bg-v6 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02883c54c541f95644f7ae2ba3'); } /* The Black Parade */
+@media (prefers-reduced-motion: reduce) { .banda-bg-pane { transition: none; } }
