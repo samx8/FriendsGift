@@ -38,7 +38,7 @@ function setup(IFrameAPI) {
   const options = { uri: playlistUriActual, width: '352', height: '352' }; // MUS-01: 352px con portada + lista de tracks
   const callback = (EmbedController) => {
     controller = EmbedController;
-    initPlayerCard(EmbedController); // V2-PLAYER: card compacta (una vez, con el controller ÚNICO)
+    initPlayerCard(EmbedController, playlistUriActual); // V2-PLAYER + V4-TRACK fix: la entidad de boot (playlist) viaja a la card — la meta predictiva de track[0] no la pisa la playlist (BUG-2, experimento F)
     EmbedController.addListener('ready', () => {
       readyFired = true;
       document.body.classList.add('player-ready');

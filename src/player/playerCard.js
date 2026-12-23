@@ -12,7 +12,10 @@ import { seekSeconds, pickRandomTrack } from './seekCore.js';
 import { trackInicialDe, uriDeTrack } from './playerV4.js'; // V4-TRACK: boot track[0] + shuffle id conocido
 import TRACKS_IDS from '../data/playlist-tracks.json' with { type: 'json' }; // cache del sync prebuild (V3-SYNC, plan 02-01)
 
-export function initPlayerCard(controller) {
+// V4-TRACK (fix BUG-2, experimento F): uriPlaylistBoot = la ENTIDAD que el embed arranca reproduciendo
+// (playlist del sync — la pasa playerLayer). Si el bridge reporta esa entidad como playingURI (variante
+// real del bridge), el tema que suena ES track[0] — la meta predictiva del boot manda.
+export function initPlayerCard(controller, uriPlaylistBoot = null) {
   if (!controller) return; // modo offline: nada que cablear (body.player-offline ya avisa)
   const card = document.querySelector('.player-card');
   const cover = document.getElementById('player-cover');
@@ -34,6 +37,7 @@ export function initPlayerCard(controller) {
   // Carátula + título: playingURI → oEmbed (cacheado en trackMeta). Dedupe por URI: playback_update
   // dispara ~1 vez por segundo — solo refrescamos cuando el tema CAMBIA.
   let ultimaUri = null;
+  let metaBootReal = false; // la meta de track[0] (oEmbed del boot) llegó REAL — protegida del pisón de la playlist
   const mostrar = (meta, uri) => {
     cover.setAttribute('src', (meta && meta.thumbnail_url) || CARATULA_PUNK);
     track.textContent = (meta && meta.title) || uri || '';
@@ -52,7 +56,12 @@ export function initPlayerCard(controller) {
   };
   const cargarMeta = (uri) => {
     if (!uri || uri === ultimaUri) return;
+    // Fix BUG-2 (experimento F): si el bridge reporta la ENTIDAD playlist del boot como playingURI,
+    // el tema que suena ES track[0] (ya mostrado por el oEmbed-predictivo) — la meta de la playlist
+    // NO la pisa. Si el oEmbed del boot falló (sin metaBootReal), la playlist es el fallback honesto.
+    if (uri === uriPlaylistBoot && metaBootReal) return;
     ultimaUri = uri;
+    metaBootReal = false; // otra entidad gobierna la card (track distinto u otra playlist)
     track.textContent = uri; // provisional mientras llega el oEmbed
     if (title) title.textContent = uri;
     resolveMeta(uri).then((meta) => {
@@ -121,10 +130,13 @@ export function initPlayerCard(controller) {
   // si la red falla, la card conserva la carátula punk hasta el primer playback_started (honesto).
   const uriInicial = uriDeTrack(trackInicialDe(TRACKS_IDS));
   if (uriInicial && !ultimaUri) {
+    ultimaUri = uriInicial; // el boot ES la meta vigente desde ya (cierra la carrera: el guard compara contra ESTA uri)
     track.textContent = uriInicial; // provisional mientras llega el oEmbed
     if (title) title.textContent = uriInicial;
     resolveMeta(uriInicial).then((meta) => {
-      if (!ultimaUri) mostrar(meta, uriInicial); // llegó la metadata del track de boot
+      if (ultimaUri !== uriInicial) return; // llegó tarde: otro track ya gobierna la card (fetch stale)
+      if (meta) metaBootReal = true; // oEmbed OK → la meta de track[0] es REAL y queda protegida
+      mostrar(meta, uriInicial); // con meta real o con el fallback punk honesto (sin red)
     });
   }
 

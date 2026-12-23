@@ -1150,6 +1150,25 @@ await check('v4track:always', ['src/player/playerV4.js'], () => {
   assert.strictEqual(count(js, 'track_changed'), 0, 'PROHIBIDO track_changed (NO existe en el bridge — 0 ocurrencias, verificado hoy)');
 });
 
+// v4track:bootmeta — FIX BUG-2 (debug 2026-12-23, experimento F): la meta predictiva de track[0] NO la
+// pisa la meta de la playlist cuando el bridge reporta la ENTIDAD del boot como playingURI (variante
+// real del bridge: reproduce el síntoma "carátula y nombre de la PLAYLIST al boot"). La carrera del
+// oEmbed del boot también queda cerrada (ultimaUri = uriInicial ANTES de la promesa).
+await check('v4track:bootmeta', ['src/player/playerV4.js'], () => {
+  const js = read('src/player/playerCard.js');
+  const layer = read('src/player/playerLayer.js');
+  assert.ok(/initPlayerCard\(controller, uriPlaylistBoot/.test(js), 'playerCard.js: initPlayerCard debe recibir la entidad de boot (uriPlaylistBoot) — sin ella la card no distingue playlist vs track');
+  assert.ok(js.includes('if (uri === uriPlaylistBoot && metaBootReal) return;'), 'playerCard.js: falta el guard de entidad — la meta de la playlist pisa la de track[0] (BUG-2: carátula y nombre de la PLAYLIST al boot)');
+  assert.ok(js.includes('ultimaUri = uriInicial;'), 'playerCard.js: el boot debe setear ultimaUri = uriInicial (la meta de boot es la vigente desde ya — cierra la carrera del oEmbed)');
+  assert.ok(js.includes('ultimaUri !== uriInicial'), 'playerCard.js: la promesa del boot debe seguir descartando su fetch stale (comparación contra uriInicial)');
+  assert.ok(js.includes('metaBootReal = true;'), 'playerCard.js: metaBootReal solo se prende con oEmbed REAL (si la red falla, la playlist es el fallback honesto)');
+  assert.ok(layer.includes('initPlayerCard(EmbedController, playlistUriActual)'), 'playerLayer.js: la entidad de boot (playlistUriActual) debe viajar a initPlayerCard');
+  // el resto de la superficie v3 queda intacta (el shuffle y el auto-advance SÍ actualizan con tracks reales)
+  for (const conservado of ['playback_started', 'playback_update', 'resolveMeta', 'ultimaUri', 'uriDeTrack(']) {
+    assert.ok(js.includes(conservado), `playerCard.js: superficie perdida por el fix — falta "${conservado}"`);
+  }
+});
+
 // v4size:compacto — V4-SIZE (player chico en estado card: scale transform-only + carátula 64px; embed 352 INTACTO)
 await check('v4size:compacto', ['src/player/playerV4.js'], () => {
   const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios: la prohibición es de DECLARACIONES (el archivo v3 ya menciona "JAMÁS display:none" en comentarios)
