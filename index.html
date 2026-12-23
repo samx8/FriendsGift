@@ -226,8 +226,13 @@
         </div>
       </div>
     </div>
-    <button class="player-toggle" aria-label="Abrir/cerrar música">♪</button>
   </aside>
+
+  <!-- V5-NOTE: la ♪ es HERMANA del aside (jamás descendiente): el HOST lleva transform del drag y un
+       position:fixed dentro se anclaría AL HOST (flotaría con el drag). Pineada al viewport en v5.css.
+       El movimiento es EDICIÓN del HTML estático — jamás reparenting en runtime (mus05) y el iframe
+       ni se entera (R2). collapse.js la encuentra igual con querySelector('.player-toggle'). -->
+  <button class="player-toggle" aria-label="Abrir/cerrar música">♪</button>
 
   <!-- GRAF-05: overlay punk de confirmación (a nivel body: los position:fixed dentro de .view
        se comportan mal mientras la animación glitch aplica transform al ancestro) -->

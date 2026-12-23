@@ -1,0 +1,13 @@
+/* ═══ V5 — última capa de la cascada (después de v4.css) ══════════════════════════
+   V5-NOTE: ♪ pineada FIJA en la esquina inferior izquierda (decisión del usuario).
+   position:fixed aquí funciona porque el botón ya NO es descendiente del HOST
+   transformado (salió del aside en index.html) — se ancla al VIEWPORT real. */
+.player-toggle {
+  position: fixed; left: 10px; bottom: 10px; z-index: 65;
+  writing-mode: horizontal-tb;      /* override del vertical-rl viejo: botón horizontal */
+  width: 44px; padding: 10px 0; font-size: 20px; letter-spacing: 0;
+}
+/* V4-HIDE preservado por HERMANO adyacente (el descendente viejo queda sin efecto): */
+.player-layer.is-boot-hidden + .player-toggle { opacity: 0; visibility: hidden; pointer-events: none; }
+/* Indicación punk: ventana colapsada → la ♪ se enciende en rojo (es la única forma de abrir): */
+.player-layer.is-collapsed + .player-toggle { border-color: var(--punk-red); color: var(--punk-red); }

@@ -1400,7 +1400,9 @@ await check('v5bg:crossfade', ['src/styles/v5.css', 'src/views/bg.js'], () => {
 });
 
 // v5bg:urls — V5-BG: EXACTAMENTE las 5 URLs verificadas EN VIVO (hi-res PROHIBIDA — 404 verificado)
-await check('v5bg:urls', ['src/styles/v5.css'], () => {
+// Gate en bg.js (crea 04-04 — el MISMO plan que añade las URLs a v5.css; gate en v5.css sería rojo
+// en la frontera 04-03, lección registrada en 04-03-SUMMARY)
+await check('v5bg:urls', ['src/views/bg.js'], () => {
   const v5 = read('src/styles/v5.css');
   const urls = [
     'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02db89b08034de626ebee6823d', // Dookie (vista1)
