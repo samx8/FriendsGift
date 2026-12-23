@@ -1065,6 +1065,36 @@ await check('banda:slots', ['index.html', 'src/playlists/banda.js'], () => {
   }
 });
 
+// ── 15. Contrato Nyquist v4 (fase 03: full-screen + player chico con track real + flechas SFX + stickers sin overlap) ──
+// Los 10 checks nacen aquí: v4sfx:unit queda GREEN en el plan 03-01 (sfxCore.js nace en esa misma
+// tarea); los otros 9 nacen PENDING needsFiles-gated sobre archivos que los planes 03-02..03-04
+// CREAN (src/player/playerV4.js, src/player/sfx.js, src/styles/v4.css). Sus cuerpos son el
+// CONTRATO verbatim que esos planes implementan (patrón v2/v3, anti false-completion).
+
+// v4sfx:unit — V4-NAV (núcleo puro del SFX: coerce del toggle + notas + envolvente, sin WebAudio)
+await check('v4sfx:unit', ['src/player/sfxCore.js'], async () => {
+  const { esSfxOn, notasSfx, DURACION_SFX, gananciaEn } = await import('../src/player/sfxCore.js');
+  assert.strictEqual(esSfxOn(true), true, 'esSfxOn: true → true');
+  assert.strictEqual(esSfxOn('true'), true, 'esSfxOn: "true" → true (coerce storage)');
+  assert.strictEqual(esSfxOn(1), true, 'esSfxOn: 1 → true');
+  assert.strictEqual(esSfxOn(false), false, 'esSfxOn: false → false');
+  assert.strictEqual(esSfxOn('false'), false, 'esSfxOn: "false" → false');
+  assert.strictEqual(esSfxOn(0), false, 'esSfxOn: 0 → false');
+  assert.strictEqual(esSfxOn(undefined), false, 'esSfxOn: undefined → false');
+  assert.strictEqual(esSfxOn(null), false, 'esSfxOn: null → false');
+  assert.deepStrictEqual(notasSfx('next'), [147, 196], 'notasSfx: next asciende D3→G3');
+  assert.deepStrictEqual(notasSfx('prev'), [196, 147], 'notasSfx: prev desciende G3→D3');
+  assert.deepStrictEqual(notasSfx('otro'), [147, 196], 'notasSfx: cualquier no-prev → next');
+  assert.strictEqual(gananciaEn(0), 0.12, 'gananciaEn: nivel inicial 0.12');
+  assert.strictEqual(gananciaEn(-1), 0.12, 'gananciaEn: t negativo → nivel inicial');
+  assert.strictEqual(gananciaEn(DURACION_SFX), 0.0001, 'gananciaEn: al final → piso 0.0001');
+  assert.strictEqual(gananciaEn(999), 0.0001, 'gananciaEn: t enorme → clamp al piso (jamás 0 exacto)');
+  const mitad = gananciaEn(DURACION_SFX / 2);
+  const esperado = 0.12 * Math.pow(0.0001 / 0.12, 0.5);
+  assert.ok(Math.abs(mitad - esperado) < 1e-6, `gananciaEn: decay exponencial en t=dur/2 (${mitad} ≈ ${esperado})`);
+  assert.strictEqual(count(read('src/player/sfxCore.js'), 'AudioContext'), 0, 'PROHIBIDO AudioContext en sfxCore.js (módulo puro — el wiring vive en sfx.js)');
+});
+
 // ── Reporte final ─────────────────────────────────────────────────────────────────
 let fail = 0, ok = 0, pend = 0;
 for (const r of results) {
