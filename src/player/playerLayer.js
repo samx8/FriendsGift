@@ -42,6 +42,7 @@ function setup(IFrameAPI) {
     EmbedController.addListener('ready', () => {
       readyFired = true;
       document.body.classList.add('player-ready');
+      document.body.classList.remove('player-offline'); // fix boot-honesto: el fallback de 8s puede haber mentido (boot lento p.ej. file://) — 'ready' es la verdad
       if (pendingPlay) { EmbedController.play(); pendingPlay = false; } // el gesto del gate llegó antes de ready
       if (pendingLoad) { EmbedController.loadEntity(pendingLoad); pendingLoad = null; }
     });

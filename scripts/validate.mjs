@@ -1193,6 +1193,19 @@ await check('v4hide:postgate', ['src/player/playerV4.js'], () => {
   assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2: el iframe vive)');
 });
 
+// v4boot:offline-honesto — FIX BUG-1-adyacente (debug 2026-12-23, evidencia file://): el fallback de
+// 8s puede MENTIR (boot lento bajo file:// — capturado en vivo: banner "sin conexión" CON música
+// sonando y card oculta). 'ready' es la verdad → debe limpiar player-offline.
+await check('v4boot:offline-honesto', ['src/player/playerLayer.js'], () => {
+  const js = read('src/player/playerLayer.js');
+  assert.ok(js.includes("classList.add('player-offline')"), 'playerLayer.js: el fallback offline de 8s sigue existiendo (degrada sin romper el boot)');
+  assert.ok(js.includes("classList.remove('player-offline')"), 'playerLayer.js: ready debe LIMPIAR player-offline (el fallback de 8s puede dispararse antes de un ready lento — banner falso + card oculta)');
+  const iFallback = js.indexOf("classList.add('player-offline')");
+  const iReady = js.indexOf("classList.add('player-ready')");
+  const iLimpia = js.indexOf("classList.remove('player-offline')");
+  assert.ok(iFallback !== -1 && iReady !== -1 && iLimpia !== -1 && iFallback < iReady && iReady < iLimpia, 'playerLayer.js: orden — fallback 8s declarado antes de ready; ready agrega player-ready y LUEGO limpia player-offline');
+});
+
 // v4nav:arrows — V4-NAV (flechas punk FIJAS a los lados + continuar → ×5; prev/next QUITADOS — requisito literal)
 await check('v4nav:arrows', ['src/player/sfx.js'], () => {
   const html = read('index.html');
