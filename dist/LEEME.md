@@ -1,5 +1,23 @@
 # LEEME — tu regalo punk 🎸
 
+## Novedades v6 — fondos propios sin internet y stickers de personajes
+- **Los fondos de cada slide son FOTOS PROPIAS que viven dentro del regalo**:
+  dookie (Green Day), persona 5, ok computer, the bends e in rainbows — ya no
+  vienen de internet, así que **funcionan SIN wifi**: abrir el regalo por doble
+  click sin conexión se ve igual de bien. El tablero de dibujo mantiene su
+  fondo neutro para pintar tranquilo (como siempre).
+- **Los stickers de los personajes están pegados en los bordes de la pantalla**:
+  billie, kira, la chica del bate, dallon y el chico de gafas. Al pasar el mouse
+  se mecen (wiggle) y al hacerles click suenan un blip punk y hacen glitch.
+- **El chico de gafas viene pegado como sticker físico de verdad**: borde
+  blanco, sombra y una leve inclinación (los otros cuatro flotan con su
+  recorte transparente).
+- **En celular los dos stickers más grandes se esconden** para que nada tape
+  el texto ni los botones; los demás se ven más chicos.
+- **Si instalás la página como app (PWA)**, las fotos propias también quedan
+  guardadas: el modo sin conexión es completo (la música de Spotify sigue
+  necesitando internet, igual que siempre).
+
 ## Novedades v5 — la nota fija, el reproductor a proporción y fondos de banda
 - **La nota musical ♪ vive FIJA abajo a la izquierda**: aunque arrastres la
   ventana de la música a cualquier rincón, la ♪ no se mueve de su esquina —
@@ -13,6 +31,8 @@
   siempre. El tablero de dibujo mantiene su fondo neutro para pintar tranquilo.
 - **Los fondos vienen de internet**: si abrís el regalo SIN conexión, la
   página se ve con sus texturas punk de siempre — no se rompe nada.
+  (Desde v6 ya no es así: los fondos son fotos propias dentro del regalo y
+  funcionan sin conexión — mirá "Novedades v6" arriba.)
 
 ## Novedades v4 — pantalla completa, reproductor chico con el tema real y sonido
 - **Pantalla completa**: el contenido usa TODO el viewport (adiós al contenido
