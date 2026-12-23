@@ -17,7 +17,10 @@
    (los descendientes con z negativo pintan encima del fondo del root). Los paneles
    comparten grid-area 1/1 (patrón player-embed-slot ↔ player-card). URLs EXACTAS
    verificadas EN VIVO con curl (200 image/jpeg el 2026-12-23) — la variante hi-res
-   da 404 y está PROHIBIDA (constraint CDN de la idea v5). */
+   da 404 y está PROHIBIDA (constraint CDN de la idea v5).
+   — desde v6 los fondos son ARCHIVOS LOCALES de public/img/bg (offline bajo file://;
+   las rutas relativas resuelven contra dist/index.html — el warning de Vite "didn't
+   resolve at build time" es el comportamiento esperado; 05-RESEARCH Pitfall 1). */
 .banda-bg { position: fixed; inset: 0; z-index: -1; display: grid; pointer-events: none; }
 .banda-bg::after { /* grain punk sobre TODA la capa (por encima de los paneles) */
   content: ''; position: absolute; inset: 0; opacity: .08; pointer-events: none;
@@ -33,9 +36,9 @@
 .banda-bg-pane::after { /* overlay oscuro punk para legibilidad del texto (decisión del usuario) */
   content: ''; position: absolute; inset: 0; background: rgba(13, 13, 13, .72); pointer-events: none;
 }
-.bg-v1 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02db89b08034de626ebee6823d'); } /* Dookie */
-.bg-v2 { background-image: url('https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c8329930b500b5603a4482a2'); } /* PERSONA5 OST */
-.bg-v3 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c8b444df094279e70d0ed856'); } /* OK Computer */
-.bg-v4 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029293c743fa542094336c5e12'); } /* The Bends */
-.bg-v6 { background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02883c54c541f95644f7ae2ba3'); } /* The Black Parade */
+.bg-v1 { background-image: url('img/bg/dookie.jpg'); } /* Dookie (local) */
+.bg-v2 { background-image: url('img/bg/persona5.jpg'); } /* PERSONA5 OST (local) */
+.bg-v3 { background-image: url('img/bg/ok-computer.jpg'); } /* OK Computer (local) */
+.bg-v4 { background-image: url('img/bg/the-bends.jpg'); } /* The Bends (local) */
+.bg-v6 { background-image: url('img/bg/in-rainbows.jpg'); } /* In Rainbows (local — decisión v6; Black Parade/mcr.jpg y American Idiot quedan como alternates sin wire) */
 @media (prefers-reduced-motion: reduce) { .banda-bg-pane { transition: none; } }

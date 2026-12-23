@@ -1399,23 +1399,25 @@ await check('v5bg:crossfade', ['src/styles/v5.css', 'src/views/bg.js'], () => {
   assert.strictEqual(count(v5, 'display: none') + count(v5, 'display:none'), 0, 'PROHIBIDO display:none en v5.css (crossfade = opacity/transform)');
 });
 
-// v5bg:urls — V5-BG: EXACTAMENTE las 5 URLs verificadas EN VIVO (hi-res PROHIBIDA — 404 verificado)
-// Gate en bg.js (crea 04-04 — el MISMO plan que añade las URLs a v5.css; gate en v5.css sería rojo
-// en la frontera 04-03, lección registrada en 04-03-SUMMARY)
-await check('v5bg:urls', ['src/views/bg.js'], () => {
+// v5bg:urls — evolucionado V6-BG-LOCAL: los 5 fondos son ARCHIVOS LOCALES de public/img/bg
+// (offline bajo file://); cero CDN remoto; los assets se verifican EN DISCO por la propia suite.
+// Gate en bg.js + v5.css (ambos existen — el swap y este cuerpo viajan en el MISMO commit atómico
+// de 05-02 Task 1; lección v4/v5: jamás frontera roja por un cuerpo viejo).
+await check('v5bg:urls', ['src/views/bg.js', 'src/styles/v5.css'], () => {
   const v5 = read('src/styles/v5.css');
-  const urls = [
-    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02db89b08034de626ebee6823d', // Dookie (vista1)
-    'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c8329930b500b5603a4482a2', // PERSONA5 OST (vista2 — host FA verificado)
-    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c8b444df094279e70d0ed856', // OK Computer (vista3)
-    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029293c743fa542094336c5e12', // The Bends (vista4)
-    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02883c54c541f95644f7ae2ba3', // The Black Parade (vista6)
+  const rutas = [
+    'img/bg/dookie.jpg',      // vista1 (local)
+    'img/bg/persona5.jpg',    // vista2 (local)
+    'img/bg/ok-computer.jpg', // vista3 (local)
+    'img/bg/the-bends.jpg',   // vista4 fotos (local)
+    'img/bg/in-rainbows.jpg', // vista6 banda (local — decisión v6)
   ];
-  for (const u of urls) {
-    assert.ok(v5.includes(u), `v5.css: falta la URL verificada EN VIVO ${u} (curl 200 image/jpeg — 04-RESEARCH)`);
+  for (const ruta of rutas) {
+    assert.ok(v5.includes(`url('${ruta}')`), `v5.css: falta el fondo local ${ruta} (curl-equivalente: 05-RESEARCH verificó la copia public→dist)`);
+    assert.ok(existsSync(join(ROOT, 'public', ruta)), `fondo local NO existe en public/: ${ruta} (la suite verifica los assets EN DISCO)`);
   }
-  assert.strictEqual(count(v5, 'ab67616d00008274'), 0, 'PROHIBIDA la variante hi-res ab67616d00008274 (404 verificado en ak Y fa — constraint CDN)');
-  assert.strictEqual((v5.match(/image-cdn-/g) || []).length, 5, `v5.css: EXACTAMENTE 5 URLs CDN (hay ${(v5.match(/image-cdn-/g) || []).length}) — cero URLs inventadas`);
+  assert.strictEqual(count(v5, 'image-cdn-'), 0, 'PROHIBIDO: quedan URLs remotas de Spotify CDN — V6-BG-LOCAL exige reemplazo REAL (no override)');
+  assert.strictEqual(count(v5, 'ab67616d00008274'), 0, 'PROHIBIDA la variante hi-res ab67616d00008274 (404 verificado en ak Y fa — constraint CDN vigente)');
 });
 
 // v5bg:offline — V5-BG: wiring class-only (mus05) + disparo único en show() + vista5 neutra
