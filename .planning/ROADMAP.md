@@ -96,14 +96,14 @@ Plans:
 **Goal:** Evolucionar el regalo punk v5 a v6 (2 requerimientos de .planning/idea-v6.md): V6-BG-LOCAL reemplaza las URLs remotas de Spotify CDN de la capa .banda-bg por los archivos LOCALES YA PREPARADOS en public/img/bg/ (commit 3858ab3 — mapeo por vista: vista1=dookie, vista2=persona5, vista3=ok-computer, vista4 fotos=the-bends, vista5 tableros=SIN imagen canvas neutro vigente, vista6 banda=in-rainbows; alternates american-idiot y mcr sin wire; beneficio offline bajo file:// que los CDN remotos no dan; PWA: public/img completo en el precache globPatterns jpg+webp para offline total; constraint est02:textures cuenta src/ — los archivos viven en public/, el invariant sigue en 0), y V6-STICK stickers INTERACTIVOS en los bordes de la pantalla con los 5 assets YA PREPARADOS en public/img/stickers/ (interacción hover wiggle transform-only + click SFX WebAudio del sistema existente + glitch; die-cut CSS para chico-gafas.png de fondo blanco opaco — borde blanco 3px + radius + sombra + rotación; z-index 40 debajo del player z-65 y de las flechas z-60, encima del contenido; responsive <768px esconde los 2 más grandes y reduce el resto; reduced-motion sin animaciones; NUNCA sobre texto legible — lección v4-stick). Suite Nyquist jamás roja en ninguna frontera y reglas de oro intactas (mus05, player en capa raíz nunca desmonta/reparenta, transform-only sin display:none del host, toBlob only, sin confirm(), est02 0 archivos imagen/audio en src/ — los assets viven en public/).
 **Requirements**: V6-BG-LOCAL, V6-STICK
 **Depends on:** Phase 4
-**Plans:** 5 plans
+**Plans:** 5/5 plans complete
 
 Plans:
-- [ ] 05-01-PLAN.md — Wave 0: contrato Nyquist v6 (3 checks: v6stkv:unit GREEN + v6stkv:layer/v6stkv:wire PENDING needsFiles-gated) + stickerCore.js puro (registro congelado de los 5 stickers: id/clase/src/pos/dieCut + ocultos móvil + z capa) — suite 82·2·0
-- [ ] 05-02-PLAN.md — V6-BG-LOCAL swap atómico de los 5 fondos (v5.css remotos → locales img/bg/*.jpg, mapeo LOCKED vista6=in-rainbows) + v5bg:urls cuerpo nuevo EN LA MISMA tarea + precache PWA public/img (globPatterns jpg+webp atómico con pwa:manifest-config + pwa:dist-artifacts) + dist fresco commiteado — suite 82·2·0
-- [ ] 05-03-PLAN.md — V6-STICK parte 1: 5 slots estáticos en index.html (capa .stkv-layer tras la ♪, clases EXACTAS del registro) + v6.css última capa (z-40, contenedor no-clickeable, die-cut, wiggle/glitch compositables, responsive, reduced-motion) — suite 83·1·0
-- [ ] 05-04-PLAN.md — V6-STICK parte 2: wiring stickers.js (initStkv class-only: click → dispararSfx sistema + is-glitch limpiada en animationend) + main.js (import v6.css última capa + boot) — cierra el contrato 84·0·0
-- [ ] 05-05-PLAN.md — Cierre: sweep reglas de oro v6 (incluye image-cdn-/includeAssets/z-40) + LEEME v6 + doble corrida 84·0·0 ×2 + checkpoint UAT (pending-human-device-test)
+- [x] 05-01-PLAN.md — Wave 0: contrato Nyquist v6 (3 checks: v6stkv:unit GREEN + v6stkv:layer/v6stkv:wire PENDING needsFiles-gated) + stickerCore.js puro (registro congelado de los 5 stickers) — suite 82·2·0
+- [x] 05-02-PLAN.md — V6-BG-LOCAL swap atómico de los 5 fondos (v5.css remotos → locales img/bg/*.jpg, mapeo LOCKED vista6=in-rainbows) + v5bg:urls cuerpo nuevo EN LA MISMA tarea + precache PWA public/img (jpg+webp) + dist fresco commiteado — suite 82·2·0 ×2
+- [x] 05-03-PLAN.md — V6-STICK parte 1: 5 slots estáticos en index.html (capa .stkv-layer tras la ♪, clases EXACTAS del registro) + v6.css última capa (z-40, die-cut, wiggle/glitch compositables, responsive, reduced-motion) — suite 83·1·0
+- [x] 05-04-PLAN.md — V6-STICK parte 2: wiring stickers.js (initStkv class-only: click → dispararSfx sistema + is-glitch limpiada en animationend) + main.js (import v6.css última capa + boot) — contrato completo 84·0·0 ×2
+- [x] 05-05-PLAN.md — Cierre: sweep reglas de oro v6 (0 violaciones en 19 tokens) + LEEME v6 + doble corrida 84·0·0 ×2 + checkpoint UAT auto-aprobado ⚡ (12 pasos pending-human-device-test)
 
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*

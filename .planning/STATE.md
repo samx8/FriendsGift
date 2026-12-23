@@ -2,34 +2,17 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
+current_phase: Phase 5 (Fondos locales propios + stickers interactivos de personajes — idea v6) COMPLETA
 current_plan: 5 (último — fase completa)
-status: verifying
-stopped_at: Completed 05-05-PLAN.md (cierre, 84·0·0 x2, checkpoint auto-aprobado)
-last_updated: "2026-12-23T17:04:39.719Z"
+status: complete
+stopped_at: "Phase 05 idea v6 COMPLETA: 5/5 planes, suite Nyquist 84·0·0 ×2 (node + build fresco), Mia VOBO + Zoe VOBO, verifier 7/7 must-haves (human_needed → sensorial en 05-05-UAT.md)"
+last_updated: "2026-12-23T17:08:00.559Z"
 last_activity: 2026-12-23
 progress:
   total_phases: 5
   completed_phases: 5
   total_plans: 25
   completed_plans: 25
----
-
----
-gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-current_phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
-current_plan: 5 (último — fase completa)
-status: verifying
-stopped_at: "Completed 05-01-PLAN.md (Wave 0 v6: contrato 3 checks, suite 82·2·0)"
-last_updated: "2026-12-23T16:54:40.465Z"
-last_activity: 2026-12-23
-progress:
-  total_phases: 5
-  completed_phases: 4
-  total_plans: 25
-  completed_plans: 21
   percent: 100
 ---
 
@@ -40,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-21)
 
 **Core value:** Que al abrir la pagina se sienta un regalo punk autentico: sliders navegables con estetica rojo/negro/gris, musica de Spotify que sigue sonando mientras se navega, y un tablero donde escribir y dibujar.
-**Current focus:** FASE v5 COMPLETA (5/5 planes, subagent chain completa: researcher → VALIDATION → planner → plan-checker → 4 waves de ejecutores → Mia → Zoe → verifier → cierre): suite Nyquist 81 checks = 81 ok · 0 pendientes · 0 fallas (×2, node + build fresco), jamás roja (74·0·0 → 75·0·0 → 74·7·0 → 76·5·0 → 81·0·0). V5-PROP: panel a GEOMETRÍA EXACTA (382px = embed 352 + 30 chrome — fin del desborde de 2px del content-box; internos 336px con ellipsis; cover cuadrada 64×64; 5 botones nowrap centrados; compacto per v4 intacto). V5-NOTE: la ♪ es HERMANA del aside (HTML estático — el HOST transformado es containing block de los fixed: 04-RESEARCH Pitfall 1) pineada fixed bottom-left z-65 44px, V4-HIDE por selector hermano adyacente, regla descendente muerta eliminada. V5-BG: capa .banda-bg fixed z-index -1 con 5 paneles estáticos grid-area 1/1, crossfade transform/opacity .6s + overlay oscuro rgba(13,13,13,.72) + grain, URLs EXACTAS verificadas EN VIVO con curl por el executor (Dookie ak · PERSONA5 fa — host variable · OK Computer · The Bends · Black Parade; hi-res 404 PROHIBIDA), wiring class-only (aplicarVistaBg en show(), bgCore.js puro, vista5→null canvas neutro), fallback offline natural. Mia VOBO SECURITY ✓ (0 critical/high; 4 moderate solo devDeps sin regresión) · Zoe VOBO ✓ (25/25 edge cases en vivo + aritmética 382/336/252). Sweep reglas de oro: 0 violaciones. Checkpoint 04-05 auto-aprobado ⚡ (10 pasos sensoriales en 04-05-UAT.md como pending-human-device-test). Los 3 requirement IDs v5 Complete (V5-PROP, V5-NOTE, V5-BG). Verifier: human_needed 8/8 must-haves (crossfade sensorial, proporción percibida, pin tras drag, offline real → dispositivo). V5-STICK (stickers de personajes) queda anotado para v6 — el usuario va a buscar y pasar las imágenes.
+**Current focus:** FASE v6 COMPLETA (5/5 planes, subagent chain completa: researcher → VALIDATION → planner → plan-checker → 4 waves de ejecutores → Mia → Zoe → verifier → cierre): suite Nyquist 84 checks = 84 ok · 0 pendientes · 0 fallas (×2, node + build fresco), jamás roja en fronteras (81·0·0 → 82·0·0 → 82·2·0 → 82·2·0 → 83·1·0 → 84·0·0). V6-BG-LOCAL: la capa .banda-bg pinta ARCHIVOS LOCALES de public/img/bg con rutas relativas peladas (img/bg/dookie.jpg — Vite 8 las deja intactas con warning esperado y resuelven contra dist/index.html bajo file://, verificado con build experimental punta a punta en research) — mapeo LOCKED vista1=dookie, vista2=persona5, vista3=ok-computer, vista4=the-bends, vista5=SIN imagen vigente, vista6=in-rainbows (cambia vs Black Parade v5); 0 image-cdn- (reemplazo REAL, no override); precache PWA completo de public/img (globPatterns +jpg+webp, includeAssets prohibido Pitfall 7) — sw.js manifiesta las 12 entradas img/ y dist/img viaja commiteado; est02 sigue en 0 (los archivos viven en public/). V6-STICK: 5 stickers interactivos (billie=tr, kira=tl, chico-gafas=bl die-cut, chica-bate=mr, dallon=br) en capa .stkv-layer fixed z-40 (bajo flechas z-60 y player z-65), contenedor pointer-events none + stickers auto (patrón #nav-arrows), slots estáticos con clases/src EXACTAS del registro congelado stickerCore.js (Wave 0), die-cut CSS para chico-gafas (border 3px var(--punk-white) + radius + sombra + rotate), wiggle SOLO en :hover con rotate individual compositable + glitch is-glitch con translate individual + limpieza animationend/animationcancel, click → dispararSfx sistema v4 (0 AudioContext propio), responsive <768px oculta mr/tr y reduce a 84px, reduced-motion sin animaciones; namespace stkv aislado de est03 (13 stickers decorativos intactos). Mia VOBO SECURITY ✓ (0 critical/high en app; 4 moderate = cadena devDep v5 sin regresión; SAST 0 hits; 0 secrets) · Zoe VOBO ✓ (10/10 edge cases: prototype-pollution ids inertes, z 40<60<65<90, bytes dist===public). Sweep reglas de oro: 0 violaciones en 19 tokens. Checkpoint 05-05 auto-aprobado ⚡ (12 pasos sensoriales en 05-05-UAT.md como pending-human-device-test). Verifier: human_needed 7/7 must-haves (fondos offline reales, wiggle/glitch/die-cut percibidos, móvil 375px, PWA offline → dispositivo). Los 2 requirement IDs v6 Complete (V6-BG-LOCAL, V6-STICK). Fase 5 = última del roadmap actual (is_last_phase).
 
 ## Current Position
 
-Current Phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
+Current Phase: Phase 5 (Fondos locales propios + stickers interactivos de personajes — idea v6) COMPLETA
 Total Plans in Phase: 5
 Current Plan: 5 (último — fase completa)
-Status: Phase complete — verifier 8/8 must-haves (human_needed), sensorial en 04-05-UAT.md (pending-human-device-test)
+Status: Phase complete — verifier 7/7 must-haves (human_needed), sensorial en 05-05-UAT.md (pending-human-device-test)
 Last activity: 2026-12-23
 
 Progress: [██████████] 100%
@@ -68,6 +51,7 @@ Progress: [██████████] 100%
 | Phase 03 | 3/3 | 7 min | 2 min |
 | Phase 04 | 3/3 | 9 min | 3 min |
 | Phase 01 v2 | 5/5 | 16 min | 3 min |
+| Phase 05 v6 | 5/5 | 27 min | 5 min |
 
 **Recent Trend:**
 - Last 5 plans: 04-03 (4 min), 01-01v2 (3 min), 01-02v2 (4 min), 01-03v2 (2 min), 01-04v2 (3 min)
