@@ -79,6 +79,8 @@ export function initSlider() {
     if (layer) {
       const esSpotify = current === spotifyPos;
       layer.classList.toggle('embed-hidden', !esSpotify);
+      // V4-FULL: el contenedor reserva margen SOLO en el slide banda sonora (embed grande lo necesita)
+      cont.classList.toggle('view-embedded', esSpotify);
     }
     // V3-P5: wipe de transición entre slides (panes estáticos + animación transform-only en p5.css).
     // Reflow para reiniciar la animación (patrón anti clase-zombi del proyecto).

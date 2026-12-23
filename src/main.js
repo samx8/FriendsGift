@@ -19,6 +19,7 @@ import './styles/xp.css';  // V3-XP: chrome ventana XP vendorizado/scoped (despu
 import './styles/p5.css';  // V3-P5: capa P5 (diagonales/estrellas/cortes/jagged/cursors/wipe)
 import './styles/responsive.css';  // V2-RESP: capa responsive (después de stickers — nueva penúltima hasta uiux)
 import './styles/uiux.css';  // V2-UIUX: ÚLTIMA capa (focus/hover/micro-detalles transversales)
+import './styles/v4.css';  // V4-FULL/UIUX/STICK: ÚLTIMA capa (full viewport + jerarquía clamp + stickers sin overlap)
 import './player/swRegister.js';  // V2-PWA: registro SW con guard file:// (bajo file:// ni se intenta)
 
 // ── Boot (todo síncrono, en este orden) ──

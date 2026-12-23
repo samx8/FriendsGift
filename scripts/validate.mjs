@@ -1214,11 +1214,12 @@ await check('v4full:viewport', ['src/styles/v4.css'], () => {
 // v4stick:margins — V4-STICK (stickers JAMÁS sobre texto: borde inferior + reducidos; canvas del tablero INTOCABLE)
 await check('v4stick:margins', ['src/styles/v4.css'], () => {
   const css = read('src/styles/v4.css');
+  const reglas = css.replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios: las prohibiciones son de REGLAS (el sweep es sobre declaraciones, no palabras — lección de v4size/v4hide)
   assert.ok(css.includes('.st-pos-bl') && css.includes('.st-pos-br'), 'v4.css: faltan los overrides de posición de los stickers bottom');
   assert.ok(css.includes('bottom: 8px'), 'v4.css: los stickers bottom deben ir al BORDE INFERIOR (8px — fuera del área del texto y de #view-nav centrado)');
-  assert.strictEqual(count(css, '#board-canvas'), 0, 'PROHIBIDO tocar #board-canvas en v4.css (guard del tablero: touch-action none es de boards.css)');
-  assert.strictEqual(count(css, 'z-index'), 0, 'PROHIBIDO z-index en v4.css (disciplina stickers: orden de DOM, jamás pisar player/nav/overlay/gate)');
-  assert.strictEqual(count(css, 'touch-action'), 0, 'PROHIBIDO touch-action en v4.css (el swipe del carrusel y el canvas quedan como están)');
+  assert.strictEqual(count(reglas, '#board-canvas'), 0, 'PROHIBIDO tocar #board-canvas en v4.css (guard del tablero: touch-action none es de boards.css)');
+  assert.strictEqual(count(reglas, 'z-index'), 0, 'PROHIBIDO z-index en v4.css (disciplina stickers: orden de DOM, jamás pisar player/nav/overlay/gate)');
+  assert.strictEqual(count(reglas, 'touch-action'), 0, 'PROHIBIDO touch-action en v4.css (el swipe del carrusel y el canvas quedan como están)');
   const imgs = walk('src', ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.mp3', '.wav', '.ogg', '.m4a']);
   assert.strictEqual(imgs.length, 0, `est02:textures: archivos de imagen/audio en src/ (${imgs.map((f) => f.rel).join(', ')}) — SFX WebAudio, texturas data-URI`);
 });

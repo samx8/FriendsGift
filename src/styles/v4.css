@@ -1,0 +1,38 @@
+/* src/styles/v4.css — V4-FULL/V4-UIUX/V4-STICK: full viewport + jerarquía clamp + stickers sin overlap.
+   ÚLTIMA capa de cascada (import en main.js DESPUÉS de uiux.css). Overrides quirúrgicos de los anchors
+   verificados en 03-RESEARCH.md (misma especificidad, la cascada gana por orden de import).
+   JAMÁS: display:none en el player, z-index, touch-action en #board-canvas, archivos de imagen.
+   SOLO se anima transform/opacity (presupuesto perf vigente). */
+
+/* ── V4-FULL: el contenido usa el viewport completo (adiós al encogimiento de 440px + 720px).
+   Los 2 anchors del encogimiento eran shell.css #view-container { margin-left: 440px } y
+   slides.css .view { max-width: 720px }. La reserva SOLO existe en el slide banda sonora
+   (el embed grande 352px + banda list lo necesitan — regla .embed-hidden vigente). ── */
+#view-container { margin-left: 0; }
+.view { max-width: min(1100px, 100%); }
+
+/* Slide banda sonora: reserva de margen para el embed grande + banda list (igual que v2/v3).
+   view-embedded la togglea slider.js junto a embed-hidden (mismo punto de verdad). */
+#view-container.view-embedded { margin-left: 440px; }
+@media (max-width: 768px) { #view-container.view-embedded { margin-left: 0; } }
+
+/* ── V4-UIUX: jerarquía que escala con la pantalla (clamp) — el contenido respira en full-screen.
+   Las reglas por-vista de slides.css (fuentes/rotaciones) quedan intactas; acá solo la escala. ── */
+.view h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
+.view p { font-size: 1.1rem; line-height: 1.7; }
+.punk-window-body { padding: 6px 10px 14px; }
+.punk-title-bar-text { font-size: 13px; }
+
+/* ── V4-STICK: stickers JAMÁS sobre texto legible (requisito v4 literal). Los "bottom" vivían a
+   70px (DENTRO del área del texto/nav); pasan al BORDE INFERIOR (8px — #view-nav es centrado y
+   las esquinas quedan afuera del área del texto) y la familia se reduce. pointer-events:none y
+   aria-hidden del HTML quedan intactos (stickers.css). El guard de TABLEROS (solo esquina superior)
+   no cambia: la vista 6 usa st-pos-tr (top), no st-pos-bl/br. ── */
+.sticker { font-size: 13px; padding: 4px 10px 3px; }
+.st-pin { font-size: 10px; }
+.st-pos-bl { bottom: 8px; }
+.st-pos-br { bottom: 8px; }
+@media (max-width: 480px) {
+  .st-pos-bl, .st-pos-br { bottom: 6px; }
+  .sticker { font-size: 11px; }
+}
