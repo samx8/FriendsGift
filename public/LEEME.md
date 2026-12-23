@@ -1,5 +1,19 @@
 # LEEME — tu regalo punk 🎸
 
+## Novedades v5 — la nota fija, el reproductor a proporción y fondos de banda
+- **La nota musical ♪ vive FIJA abajo a la izquierda**: aunque arrastres la
+  ventana de la música a cualquier rincón, la ♪ no se mueve de su esquina —
+  siempre a mano para abrir y cerrar la música.
+- **Reproductor bien proporcionado**: la carátula entra justa en su marco, el
+  nombre del tema no se corta feo y los botones quedan en una sola fila
+  prolija.
+- **Cada slide tiene su fondo de banda**: dookie (Green Day), persona 5, ok
+  computer (Radiohead), the bends y the black parade — con un fundido suave
+  al cambiar de slide y un velo oscuro con textura para que el texto se lea
+  siempre. El tablero de dibujo mantiene su fondo neutro para pintar tranquilo.
+- **Los fondos vienen de internet**: si abrís el regalo SIN conexión, la
+  página se ve con sus texturas punk de siempre — no se rompe nada.
+
 ## Novedades v4 — pantalla completa, reproductor chico con el tema real y sonido
 - **Pantalla completa**: el contenido usa TODO el viewport (adiós al contenido
   encogido al centro). Solo el slide de la banda sonora reserva su margen
