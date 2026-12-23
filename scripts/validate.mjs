@@ -1432,6 +1432,160 @@ await check('v5bg:offline', ['src/views/bg.js', 'src/views/bgCore.js', 'src/styl
   assert.ok(slider.indexOf('aplicarVistaBg(current)') > slider.indexOf('counter.textContent'), 'slider.js: la llamada vive dentro de show() (tras el contador, antes del reveal)');
 });
 
+// ══════════════════════════════════════════════════════════════════════════════════
+// ── V6: Fondos locales propios + stickers interactivos de personajes (idea v6) ──
+// Wave 0 (6ta vez del proyecto): el contrato de la fase se declara ANTES de que exista
+// cualquier artefacto — v6stkv:unit nace GREEN (stickerCore.js nace en esta misma tarea);
+// v6stkv:layer y v6stkv:wire nacen PENDING needsFiles-gated sobre archivos que los
+// planes 05-03 (v6.css) y 05-04 (stickers.js) crean. Anti false-completion.
+// Las actualizaciones de cuerpos EXISTENTES (v5bg:urls, pwa:manifest-config,
+// pwa:dist-artifacts) NO van en Wave 0: viajan atómicas con cada artefacto en 05-02.
+// ══════════════════════════════════════════════════════════════════════════════════
+
+// v6stkv:unit — V6-STICK: el registro de los 5 stickers es CONTRATO testeado (GREEN en Wave 0)
+await check('v6stkv:unit', ['src/views/stickerCore.js'], async () => {
+  const stkv = await import('../src/views/stickerCore.js');
+  // registro congelado: EXACTO 5 stickers, ids/srcs/posiciones en el orden LOCKED de idea v6
+  assert.strictEqual(stkv.STICKERS_V6.length, 5, 'EXACTO 5 stickers (los 5 assets de la idea v6)');
+  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.id), ['billie', 'kira', 'chico-gafas', 'chica-bate', 'dallon'], 'orden congelado del registro');
+  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.src), ['img/stickers/billie.png', 'img/stickers/kira.png', 'img/stickers/chico-gafas.png', 'img/stickers/chica-bate.png', 'img/stickers/dallon.webp'], 'srcs EXACTOS de los assets (commit 3858ab3)');
+  for (const s of stkv.STICKERS_V6) {
+    assert.ok(existsSync(join(ROOT, 'public', s.src)), `asset del registro NO existe en public/: ${s.src} (la suite verifica los assets EN DISCO)`);
+  }
+  assert.deepStrictEqual(stkv.STICKERS_V6.filter((s) => s.dieCut).map((s) => s.id), ['chico-gafas'], 'SOLO chico-gafas die-cut (FONDO BLANCO OPAQUE — LOCKED idea v6)');
+  const poses = stkv.STICKERS_V6.map((s) => s.pos);
+  assert.strictEqual(new Set(poses).size, 5, 'posiciones ÚNICAS (5 posiciones distintas en zonas libres)');
+  assert.deepStrictEqual([...poses].sort(), ['stkv-pos-bl', 'stkv-pos-br', 'stkv-pos-mr', 'stkv-pos-tl', 'stkv-pos-tr'], 'las 5 posiciones de la idea (bl/br/mr/tl/tr)');
+  for (const p of stkv.OCULTOS_EN_MOBILE) {
+    assert.ok(poses.includes(p), `posición oculta en móvil ${p} no existe en el registro`);
+  }
+  assert.ok(stkv.OCULTOS_EN_MOBILE.length >= 1 && stkv.OCULTOS_EN_MOBILE.length <= 2, 'idea v6: esconder 1-2 stickers en móvil');
+  assert.strictEqual(stkv.Z_CAPA_STKV, 40, 'capa stkv en z-40 (debajo del player z-65 y flechas z-60 — LOCKED)');
+  // helpers: contrato de clases para el HTML/wiring + jamás lanzan
+  assert.strictEqual(stkv.esDieCut('chico-gafas'), true, "esDieCut('chico-gafas') → true");
+  assert.strictEqual(stkv.esDieCut('billie'), false, "esDieCut('billie') → false (transp flota libre)");
+  assert.strictEqual(stkv.esDieCut('kira'), false, "esDieCut('kira') → false");
+  for (const raro of ['no-existe', null, 42, undefined, {}, []]) {
+    assert.strictEqual(stkv.esDieCut(raro), false, `esDieCut: ${typeof raro} inválido → false sin lanzar`);
+  }
+  assert.strictEqual(stkv.srcDeSticker('billie'), 'img/stickers/billie.png', "srcDeSticker('billie') → src exacto");
+  assert.strictEqual(stkv.srcDeSticker('no-existe'), null, 'srcDeSticker: id desconocido → null');
+  assert.strictEqual(stkv.srcDeSticker(null), null, 'srcDeSticker: null → null');
+  assert.deepStrictEqual(stkv.clasesDeSticker('chico-gafas'), ['stkv-chico-gafas', 'stkv-pos-bl', 'stkv-diecut'], 'clases del slot die-cut (base + pos + modificador)');
+  assert.deepStrictEqual(stkv.clasesDeSticker('dallon'), ['stkv-dallon', 'stkv-pos-br'], 'clases del slot transparente (sin die-cut)');
+  assert.deepStrictEqual(stkv.clasesDeSticker('basura'), [], 'clasesDeSticker: id desconocido → []');
+  const modulo = read('src/views/stickerCore.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, ''); // sin comentarios: la prohibición es de CÓDIGO (el encabezado documenta el patrón mencionando window/document)
+  assert.strictEqual(count(modulo, 'window') + count(modulo, 'document'), 0, 'stickerCore.js: módulo PURO — 0 window/document en código (importable desde Node)');
+});
+
+// v6stkv:layer — V6-STICK: la banda HTML+CSS disciplinada (capa z-40, die-cut, responsive,
+// reduced-motion) — needsFiles v6.css (crea 05-03): nace PENDING hasta que exista la capa
+await check('v6stkv:layer', ['src/styles/v6.css'], async () => {
+  const html = read('index.html');
+  const v6 = read('src/styles/v6.css');
+  const stkv = await import('../src/views/stickerCore.js');
+  // index.html — la capa va DESPUÉS de la ♪ (jamás perturba el orden aside</aside<♪ de v5note:pin)
+  const capa = html.indexOf('class="stkv-layer"');
+  const iToggle = html.indexOf('<button class="player-toggle"');
+  assert.ok(capa !== -1, 'index.html: falta la capa .stkv-layer');
+  assert.ok(html.includes('<div class="stkv-layer" aria-hidden="true">'), 'index.html: la capa es decorativa (aria-hidden)');
+  assert.ok(iToggle !== -1 && iToggle < capa, `index.html: la capa stkv va DESPUÉS del botón ♪ (toggle=${iToggle}, capa=${capa})`);
+  // EXACTO 5 slots estáticos (mus05: jamás generados por JS)
+  const slots = (html.match(/<img class="stkv /g) || []).length;
+  assert.strictEqual(slots, 5, `index.html: EXACTO 5 slots <img class="stkv …"> (hay ${slots})`);
+  // cada slot lleva las clases EXACTAS del registro + src del asset + atributos decorativos
+  for (const s of stkv.STICKERS_V6) {
+    assert.ok(html.includes(`src="${s.src}"`), `index.html: falta el slot con src="${s.src}"`);
+    assert.ok(html.includes(`class="stkv ${s.clase} ${s.pos}`), `index.html: el slot de ${s.id} debe llevar class="stkv ${s.clase} ${s.pos}"`);
+    if (s.dieCut) assert.ok(html.includes(`class="stkv ${s.clase} ${s.pos} stkv-diecut"`), 'index.html: die-cut como clase MODIFICADORA en el slot de chico-gafas');
+  }
+  const tags = html.match(/<img class="stkv [^>]*>/g) || [];
+  assert.strictEqual(tags.length, 5, 'los 5 slots son <img> completos');
+  for (const t of tags) {
+    assert.ok(t.includes('aria-hidden="true"'), `sticker SIN aria-hidden="true": ${t.slice(0, 90)}`);
+    assert.ok(t.includes('tabindex="-1"'), `sticker SIN tabindex="-1" (decorativo, no focuseable): ${t.slice(0, 90)}`);
+    assert.ok(t.includes('draggable="false"'), `sticker SIN draggable="false" (drag nativo interfiere): ${t.slice(0, 90)}`);
+    assert.ok(t.includes('alt=""'), `sticker SIN alt="" (decorativo): ${t.slice(0, 90)}`);
+  }
+  // v6.css — la capa: fixed + inset 0 + z EXACTO 40 + contenedor que jamás roba clicks
+  const reglaCapa = /\.stkv-layer \{[^}]*\}/.exec(v6);
+  assert.ok(reglaCapa && /position:\s*fixed/.test(reglaCapa[0]) && /inset:\s*0/.test(reglaCapa[0]) && /z-index:\s*40/.test(reglaCapa[0]) && /pointer-events:\s*none/.test(reglaCapa[0]), 'v6.css: .stkv-layer position:fixed inset:0 z-index:40 pointer-events:none (patrón #nav-arrows — debajo del player z-65 y flechas z-60)');
+  assert.ok(/\.stkv \{[^}]*pointer-events:\s*auto/.test(v6), 'v6.css: .stkv re-habilita pointer-events (SOLO las cajas de los stickers capturan)');
+  // die-cut (LOCKED): borde blanco 3px via token + radius + sombra + rotación
+  const diecut = /\.stkv-diecut \{[^}]*\}/.exec(v6);
+  assert.ok(diecut && /border:\s*3px solid var\(--punk-white\)/.test(diecut[0]), 'v6.css: .stkv-diecut border 3px solid var(--punk-white) (LOCKED idea v6 — via token, 0 hex)');
+  assert.ok(diecut && /border-radius/.test(diecut[0]) && /box-shadow/.test(diecut[0]) && /transform:\s*rotate/.test(diecut[0]), 'v6.css: die-cut = border-radius + box-shadow + leve rotación (sticker físico pegado)');
+  // interacción CSS pura: wiggle SOLO en hover + clase glitch que el wiring togglea
+  const hover = /\.stkv:hover \{[^}]*\}/.exec(v6);
+  assert.ok(hover && /animation/.test(hover[0]), 'v6.css: .stkv:hover con animation (wiggle SOLO en hover — sin animación idle)');
+  assert.ok(/\.stkv\.is-glitch \{[^}]*animation/.test(v6), 'v6.css: .stkv.is-glitch existe (la clase que stickers.js togglea)');
+  // @keyframes SOLO compositables (mismo walker que est03/uiux)
+  const kfRe = /@keyframes\s+[\w-]+\s*\{/g;
+  let kf;
+  while ((kf = kfRe.exec(v6)) !== null) {
+    let depth = 1, i = kfRe.lastIndex;
+    while (depth > 0 && i < v6.length) {
+      if (v6[i] === '{') depth++;
+      else if (v6[i] === '}') depth--;
+      i++;
+    }
+    const block = v6.slice(kfRe.lastIndex, i - 1);
+    for (const prohibido of ['background-position', 'width:', 'height:', 'clip-path', 'background:', 'top:', 'left:', 'right:', 'bottom:']) {
+      assert.strictEqual(count(block, prohibido), 0, `@keyframes de v6.css anima "${prohibido}" — SOLO transform/opacity/rotate/translate compositables`);
+    }
+    assert.ok(/transform|opacity/.test(block), '@keyframes de v6.css sin transform/opacity → vacía/inválida');
+  }
+  // disciplina global del archivo
+  assert.strictEqual(count(v6, 'display: none') + count(v6, 'display:none'), 0, 'PROHIBIDO display:none en v6.css (disciplina del proyecto: visibility/pointer-events)');
+  assert.strictEqual(count(v6, 'transition: all'), 0, 'PROHIBIDO transition: all en v6.css (fade corporativo)');
+  const hexes = v6.match(/#[0-9a-fA-F]{3,6}\b/g) || [];
+  assert.strictEqual(hexes.length, 0, `cero hex en v6.css (todo via var(--punk-*) / rgba; en data-URI usar %23) — encontrados: ${hexes.join(', ')}`);
+  assert.strictEqual(count(v6, 'touch-action'), 0, 'PROHIBIDO touch-action en v6.css (el swipe del carrusel y el canvas quedan como están — disciplina v4stick/resp)');
+  // reduced-motion (LOCKED: sin wiggle/glitch)
+  assert.ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.stkv[^{]*\{[^}]*animation:\s*none/.test(v6), 'v6.css: reduced-motion — .stkv sin animation (wiggle/glitch fuera)');
+  assert.ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.stkv[^{]*\{[^}]*transition:\s*none/.test(v6), 'v6.css: reduced-motion — transition none (patrón uiux/v5)');
+  // responsive <768px (LOCKED: esconder los OCULTOS_EN_MOBILE + reducir el resto)
+  const idxMovil = v6.indexOf('@media (max-width: 768px)');
+  assert.ok(idxMovil !== -1, 'v6.css: falta @media (max-width: 768px) (responsive LOCKED)');
+  const bloqueMovil = v6.slice(idxMovil);
+  for (const p of stkv.OCULTOS_EN_MOBILE) {
+    assert.ok(new RegExp(p.replace(/-/g, '\\-') + '[^}]*visibility:\\s*hidden').test(bloqueMovil), `v6.css: la posición ${p} se OCULTA en móvil (visibility hidden — OCULTOS_EN_MOBILE del registro)`);
+    assert.ok(new RegExp(p.replace(/-/g, '\\-') + '[^}]*pointer-events:\\s*none').test(bloqueMovil), `v6.css: la posición ${p} NO captura clicks en móvil`);
+  }
+  assert.ok(/\.stkv \{[^}]*height:\s*\d+px/.test(bloqueMovil), 'v6.css: los stickers visibles se REDUCEN en móvil (height menor)');
+});
+
+// v6stkv:wire — V6-STICK: wiring class-only con el SFX del SISTEMA EXISTENTE (mus05) —
+// needsFiles stickers.js (crea 05-04): nace PENDING hasta que exista el wiring
+await check('v6stkv:wire', ['src/views/stickers.js'], async () => {
+  const js = read('src/views/stickers.js');
+  const main = read('src/main.js');
+  const html = read('index.html');
+  const stkv = await import('../src/views/stickerCore.js');
+  // stickers.js — SFX del SISTEMA EXISTENTE (LOCKED idea v6): import + disparo, 0 AudioContext propio
+  assert.ok(js.includes("from '../player/sfx.js'") && js.includes('dispararSfx('), 'stickers.js: el click dispara dispararSfx (SFX WebAudio sistema existente — jamás duplicar WebAudio)');
+  assert.strictEqual(count(js, 'AudioContext'), 0, 'PROHIBIDO AudioContext en stickers.js (el sistema LAZY vive en sfx.js)');
+  assert.ok(js.includes("querySelectorAll('.stkv')") || js.includes('querySelectorAll(".stkv")'), 'stickers.js: consulta la banda .stkv');
+  assert.ok(/if \(!\w+\.length\) return/.test(js), 'stickers.js: guard no-op honesto (sin slots → jamás rompe el boot)');
+  assert.ok(js.includes("classList.add('is-glitch')"), "stickers.js: el click agrega .is-glitch (glitch/jump de v6.css)");
+  assert.ok(js.includes("classList.remove('is-glitch')"), 'stickers.js: la clase glitch se limpia');
+  assert.ok(js.includes('animationend'), 'stickers.js: limpieza en animationend (patrón slider.js nav05)');
+  assert.ok(js.includes('animationcancel'), 'stickers.js: limpieza también en animationcancel (tab/interrupción)');
+  assert.strictEqual(count(js, 'appendChild') + count(js, 'innerHTML') + count(js, 'removeChild') + count(js, 'createElement'), 0, 'mus05: stickers.js JAMÁS genera DOM (slots estáticos, wiring class-only)');
+  // main.js — cascada contractual + boot cableado
+  const idxV6 = main.indexOf('styles/v6.css');
+  const idxV5 = main.indexOf('styles/v5.css');
+  assert.ok(idxV5 !== -1 && idxV6 !== -1 && idxV6 > idxV5, 'main.js: v6.css importada DESPUÉS de v5.css (última capa de la cascada)');
+  const idxSw = main.indexOf('swRegister.js');
+  assert.ok(idxSw !== -1 && idxSw > idxV6, 'main.js: el registro del SW corre al final del bloque de imports (v6 antes de sw)');
+  assert.ok(main.includes("from './views/stickers.js'") && main.includes('initStkv('), 'main.js: initStkv importado Y llamado en el boot');
+  // index.html — re-afirmación en profundidad: la capa existe y tiene los 5 slots del registro
+  assert.strictEqual((html.match(/<img class="stkv /g) || []).length, 5, 'index.html: los 5 slots siguen presentes (defensa del wiring)');
+  for (const s of stkv.STICKERS_V6) {
+    assert.ok(html.includes(`src="${s.src}"`), `index.html: falta el slot con src="${s.src}" (el wiring consulta la banda entera)`);
+  }
+});
+
 // ── Reporte final ─────────────────────────────────────────────────────────────────
 let fail = 0, ok = 0, pend = 0;
 for (const r of results) {
