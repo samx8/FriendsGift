@@ -1095,6 +1095,132 @@ await check('v4sfx:unit', ['src/player/sfxCore.js'], async () => {
   assert.strictEqual(count(read('src/player/sfxCore.js'), 'AudioContext'), 0, 'PROHIBIDO AudioContext en sfxCore.js (módulo puro — el wiring vive en sfx.js)');
 });
 
+// v4player:unit — V4-TRACK/V4-DRAG (núcleo puro v4: rect ventana real + track inicial + uri de track)
+await check('v4player:unit', ['src/player/playerV4.js'], async () => {
+  const { rectVentana, trackInicialDe, uriDeTrack } = await import('../src/player/playerV4.js');
+  assert.deepStrictEqual(rectVentana({ querySelector: () => ({ offsetWidth: 260, offsetHeight: 180 }) }), { w: 260, h: 180 }, 'rectVentana: mide la VENTANA (.player-panel) — no el host full-height (bug solo-horizontal v4)');
+  assert.strictEqual(rectVentana({ querySelector: () => null }), null, 'rectVentana: sin .player-panel → null (el caller usa su fallback)');
+  assert.strictEqual(rectVentana(null), null, 'rectVentana: layer ausente → null');
+  assert.strictEqual(rectVentana({ querySelector: () => ({ offsetWidth: NaN, offsetHeight: 100 }) }), null, 'rectVentana: medidas no-numéricas → null (Pitfall 16)');
+  assert.strictEqual(trackInicialDe(['AAAAAAAAAAAAAAAAAAAAAA', 'BBBBBBBBBBBBBBBBBBBBBB']), 'AAAAAAAAAAAAAAAAAAAAAA', 'trackInicialDe: boot = track[0] del sync (oEmbed verificado: "Brutal Love")');
+  assert.strictEqual(trackInicialDe([]), null, 'trackInicialDe: lista vacía → null (no-op honesto)');
+  assert.strictEqual(trackInicialDe('no-array'), null, 'trackInicialDe: no-array → null');
+  assert.strictEqual(trackInicialDe([42, 'x']), null, 'trackInicialDe: primer elemento no-string → null');
+  assert.strictEqual(uriDeTrack('7iXP6euYfDfeiD36vQlfnn'), 'spotify:track:7iXP6euYfDfeiD36vQlfnn', 'uriDeTrack: ID de 22 chars → URI completa (anti Pitfall 5 del oEmbed)');
+  assert.strictEqual(uriDeTrack('corto'), null, 'uriDeTrack: ID inválido → null');
+  assert.strictEqual(uriDeTrack(null), null, 'uriDeTrack: null → null');
+});
+
+// v4drag:rect — V4-DRAG (el clamp mide la ventana real .player-panel, NO el host full-height — root cause del bug "solo horizontal")
+await check('v4drag:rect', ['src/player/playerV4.js'], () => {
+  const js = read('src/player/drag.js');
+  assert.ok(js.includes('rectVentana'), 'drag.js: falta rectVentana (el rect del clamp es la ventana real)');
+  assert.ok(js.includes("'player-panel'") || js.includes('.player-panel'), 'drag.js: el rect debe apuntar a .player-panel');
+  assert.strictEqual(count(js, 'medidas = () => ({ w: layer.offsetWidth, h: layer.offsetHeight })'), 0, 'drag.js: la línea vieja media el HOST full-height (offsetHeight=viewport → maxY=0 → Y siempre 0) — debe estar reemplazada por rectVentana');
+  for (const conservado of ['coercePos', 'clampPos', 'UMBRAL_DRAG', "'playerPos'", "addEventListener('resize'", 'setPointerCapture', 'pointercancel']) {
+    assert.ok(js.includes(conservado), `drag.js: contrato v3 perdido — falta "${conservado}" (clampPos/coercePos/persist/resize intocables)`);
+  }
+});
+
+// v4track:always — V4-TRACK (SIEMPRE track actual: boot=track[0] del sync + shuffle=id conocido; el bridge NO trae metadata — verificado HOY)
+await check('v4track:always', ['src/player/playerV4.js'], () => {
+  const js = read('src/player/playerCard.js');
+  assert.ok(js.includes('from \'./playerV4.js\''), 'playerCard.js: falta el import del núcleo puro v4');
+  assert.ok(js.includes('trackInicialDe('), 'playerCard.js: falta el boot-track (track[0] del JSON del sync → oEmbed al boot)');
+  assert.ok(js.includes('uriDeTrack('), 'playerCard.js: falta uriDeTrack (track → spotify:track:ID para el oEmbed)');
+  assert.ok(count(js, 'uriDeTrack(') >= 2, 'playerCard.js: uriDeTrack debe usarse en boot Y en el shuffle (el shuffle CONOCE su id — pickRandomTrack)');
+  for (const conservado of ['playback_started', 'playback_update', 'togglePlay', 'restart', 'resolveMeta', 'goToSpotify', 'ultimaUri']) {
+    assert.ok(js.includes(conservado), `playerCard.js: superficie real v3 perdida — falta "${conservado}"`);
+  }
+  assert.strictEqual(count(js, 'track_changed'), 0, 'PROHIBIDO track_changed (NO existe en el bridge — 0 ocurrencias, verificado hoy)');
+});
+
+// v4size:compacto — V4-SIZE (player chico en estado card: scale transform-only + carátula 64px; embed 352 INTACTO)
+await check('v4size:compacto', ['src/player/playerV4.js'], () => {
+  const css = read('src/styles/player.css');
+  assert.ok(/\.player-layer\.embed-hidden \.player-panel \{[^}]*transform:\s*scale\(/.test(css), 'player.css: falta la escala compacta del panel en estado card (.embed-hidden → scale — transform-only)');
+  assert.ok(/\.player-cover \{[^}]*width: 64px/.test(css), 'player.css: la carátula de la card debe quedar a 64px (chico)');
+  assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (contrato de colapso R2: el iframe vive — solo opacity/visibility/transform)');
+  assert.ok(/\.player-btn \{[^}]*width: 44px/.test(css), 'player.css: los .player-btn conservan 44px (WCAG 2.5.5 — el chico es el chrome, no los targets)');
+  const layer = read('src/player/playerLayer.js');
+  assert.ok(layer.includes("width: '352'") && layer.includes("height: '352'"), 'playerLayer.js: options 352×352 INTACTO (MUS-01: el embed grande sigue en banda sonora)');
+});
+
+// v4hide:postgate — V4-HIDE (player oculto hasta el gate: clase-only, jamás display:none)
+await check('v4hide:postgate', ['src/player/playerV4.js'], () => {
+  const collapse = read('src/player/collapse.js');
+  const gate = read('src/player/gate.js');
+  assert.ok(collapse.includes("classList.add('is-boot-hidden')"), 'collapse.js: initCollapse debe OCULTAR el player al boot (is-boot-hidden — aparece solo post-gate)');
+  assert.ok(gate.includes("classList.remove('is-boot-hidden')"), 'gate.js: el click del gate debe REVELAR el player (post-gate = arranca la música)');
+  assert.ok(gate.indexOf('requestPlay()') < gate.indexOf("classList.remove('is-boot-hidden')"), 'gate.js: el reveal va DESPUÉS de requestPlay (la música fue pedida primero)');
+  const css = read('src/styles/player.css');
+  assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*opacity:\s*0/.test(css), 'player.css: falta la regla is-boot-hidden (opacity 0)');
+  assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*visibility:\s*hidden/.test(css), 'player.css: is-boot-hidden debe usar visibility:hidden (no display:none)');
+  assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2: el iframe vive)');
+});
+
+// v4nav:arrows — V4-NAV (flechas punk FIJAS a los lados + continuar → ×5; prev/next QUITADOS — requisito literal)
+await check('v4nav:arrows', ['src/player/sfx.js'], () => {
+  const html = read('index.html');
+  assert.strictEqual(count(html, 'nav-prev'), 0, 'index.html: QUEDAN botones nav-prev — el requisito v4 dice QUITAR prev/next');
+  assert.strictEqual(count(html, 'nav-next'), 0, 'index.html: QUEDAN botones nav-next — el requisito v4 dice QUITAR prev/next');
+  assert.ok(html.includes('id="nav-arrows"'), 'index.html: falta el contenedor de flechas punk laterales (#nav-arrows)');
+  assert.ok(html.includes('nav-arrow-left') && html.includes('nav-arrow-right'), 'index.html: faltan las flechas left/right fijas');
+  assert.strictEqual(count(html, 'class="view-continue"'), 5, 'index.html: continuar → debe estar en EXACTAMENTE las vistas 1..5 (la 6 es el final — sin botón fake)');
+  assert.ok(html.includes('id="nav-sfx"'), 'index.html: falta el toggle de sonido de navegación (#nav-sfx)');
+  const js = read('src/views/slider.js');
+  assert.strictEqual(count(js, 'nav-prev') + count(js, 'nav-next'), 0, 'slider.js: quedan referencias a prev/next (el guard con nodos viejos mata el initSlider — Pitfall 4)');
+  assert.ok(js.includes("getElementById('nav-arrow-left')") && js.includes("getElementById('nav-arrow-right')"), 'slider.js: falta el wiring de las flechas laterales');
+  assert.ok(js.includes(".view-continue"), 'slider.js: falta el wiring de los botones continuar →');
+  assert.ok(js.includes('dispararSfx'), 'slider.js: falta el disparo del SFX al cambiar de slider');
+  const shell = read('src/styles/shell.css');
+  assert.ok(shell.includes('#nav-dots'), 'shell.css: los dots APG se conservan (solo prev/next se quitan)');
+  const core = read('src/views/sliderCore.js');
+  for (const conservado of ['nextIndex', 'classifySwipe', 'isTypingTarget']) {
+    assert.ok(core.includes(conservado), `sliderCore.js INTACTO — falta "${conservado}" (math vigente, testeada)`);
+  }
+});
+
+// v4sfx:wire — V4-NAV (wiring WebAudio: contexto LAZY post-gate + toggle persistido punk:v1:sfx + jamás lanza)
+await check('v4sfx:wire', ['src/player/sfx.js', 'src/player/sfxCore.js'], () => {
+  const js = read('src/player/sfx.js');
+  assert.ok(js.includes("from './sfxCore.js'"), 'sfx.js: falta el import del núcleo puro (esSfxOn/notasSfx/gananciaEn)');
+  assert.strictEqual(count(js, 'new AudioContext('), 0, 'sfx.js: AudioContext directo = crea el contexto al importar (autoplay bloqueado) — usar alias LAZY dentro del disparo');
+  assert.ok(js.includes('new AC()'), 'sfx.js: el AudioContext se crea LAZY (new AC() dentro de la función — Pitfall 3 del research)');
+  assert.ok(js.includes('resume()') && js.includes("state === 'suspended'"), 'sfx.js: falta el resume del contexto suspendido (autoplay post-gate)');
+  assert.ok(js.includes("load('sfx'") && js.includes("save('sfx'"), "sfx.js: el toggle debe persistir en punk:v1:sfx (load/save con coerce)");
+  assert.ok(js.includes('esSfxOn'), 'sfx.js: falta el coerce del toggle (esSfxOn de sfxCore)');
+  assert.ok(count(js, 'try') >= 2 && count(js, 'catch') >= 2, 'sfx.js: falta try/catch (el SFX jamás rompe la navegación)');
+  assert.strictEqual(count(js, 'AudioContext') - count(js, 'window.AudioContext'), 0, 'sfx.js: AudioContext SOLO vía window.AudioContext (el alias) — 0 menciones sueltas');
+  const main = read('src/main.js');
+  assert.ok(main.includes("from './player/sfx.js'"), 'main.js: falta el import del wiring del SFX');
+});
+
+// v4full:viewport — V4-FULL/V4-UIUX (full viewport: margen 440 destrabado salvo banda sonora + jerarquía clamp)
+await check('v4full:viewport', ['src/styles/v4.css'], () => {
+  const css = read('src/styles/v4.css');
+  assert.ok(css.includes('#view-container') && css.includes('margin-left: 0'), 'v4.css: falta destrabar el margen 440px del contenedor (default full-width)');
+  assert.ok(css.includes('.view') && css.includes('max-width: min(1100px, 100%)'), 'v4.css: falta destrabar el max-width 720px de las vistas (full viewport)');
+  assert.ok(css.includes('#view-container.view-embedded'), 'v4.css: falta la reserva de margen SOLO para banda sonora (view-embedded — el embed grande lo necesita)');
+  assert.ok(css.includes('clamp('), 'v4.css: falta la jerarquía clamp() (tipografía que escala con la pantalla — V4-UIUX)');
+  const main = read('src/main.js');
+  const idxV4 = main.indexOf("styles/v4.css");
+  const idxUiux = main.indexOf("styles/uiux.css");
+  assert.ok(idxV4 > idxUiux && idxV4 !== -1, 'main.js: v4.css debe importarse DESPUÉS de uiux.css (última capa de la cascada)');
+});
+
+// v4stick:margins — V4-STICK (stickers JAMÁS sobre texto: borde inferior + reducidos; canvas del tablero INTOCABLE)
+await check('v4stick:margins', ['src/styles/v4.css'], () => {
+  const css = read('src/styles/v4.css');
+  assert.ok(css.includes('.st-pos-bl') && css.includes('.st-pos-br'), 'v4.css: faltan los overrides de posición de los stickers bottom');
+  assert.ok(css.includes('bottom: 8px'), 'v4.css: los stickers bottom deben ir al BORDE INFERIOR (8px — fuera del área del texto y de #view-nav centrado)');
+  assert.strictEqual(count(css, '#board-canvas'), 0, 'PROHIBIDO tocar #board-canvas en v4.css (guard del tablero: touch-action none es de boards.css)');
+  assert.strictEqual(count(css, 'z-index'), 0, 'PROHIBIDO z-index en v4.css (disciplina stickers: orden de DOM, jamás pisar player/nav/overlay/gate)');
+  assert.strictEqual(count(css, 'touch-action'), 0, 'PROHIBIDO touch-action en v4.css (el swipe del carrusel y el canvas quedan como están)');
+  const imgs = walk('src', ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.mp3', '.wav', '.ogg', '.m4a']);
+  assert.strictEqual(imgs.length, 0, `est02:textures: archivos de imagen/audio en src/ (${imgs.map((f) => f.rel).join(', ')}) — SFX WebAudio, texturas data-URI`);
+});
+
 // ── Reporte final ─────────────────────────────────────────────────────────────────
 let fail = 0, ok = 0, pend = 0;
 for (const r of results) {
