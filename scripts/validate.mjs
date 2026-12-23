@@ -1180,16 +1180,25 @@ await check('v4size:compacto', ['src/player/playerV4.js'], () => {
   assert.ok(layer.includes("width: '352'") && layer.includes("height: '352'"), 'playerLayer.js: options 352×352 INTACTO (MUS-01: el embed grande sigue en banda sonora)');
 });
 
-// v4hide:postgate — V4-HIDE (player oculto hasta el gate: clase-only, jamás display:none)
-await check('v4hide:postgate', ['src/player/playerV4.js'], () => {
+// v4hide:reveal-banda — V4-HIDE (decisión 2026-12-23): el player oculto al boot aparece con la
+// PRIMERA llegada a la vista banda sonora (NO con el click del gate) — flag persistido
+// punk:v1:playerRevealed, clase-only (jamás display:none). El gate SOLO pide la música.
+await check('v4hide:reveal-banda', ['src/player/playerV4.js'], () => {
   const collapse = read('src/player/collapse.js');
   const gate = read('src/player/gate.js');
-  assert.ok(collapse.includes("classList.add('is-boot-hidden')"), 'collapse.js: initCollapse debe OCULTAR el player al boot (is-boot-hidden — aparece solo post-gate)');
-  assert.ok(gate.includes("classList.remove('is-boot-hidden')"), 'gate.js: el click del gate debe REVELAR el player (post-gate = arranca la música)');
-  assert.ok(gate.indexOf('requestPlay()') < gate.indexOf("classList.remove('is-boot-hidden')"), 'gate.js: el reveal va DESPUÉS de requestPlay (la música fue pedida primero)');
-  const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios (idem v4size)
+  const slider = read('src/views/slider.js');
+  assert.ok(collapse.includes("classList.add('is-boot-hidden')"), 'collapse.js: initCollapse debe OCULTAR el player al boot (is-boot-hidden)');
+  assert.strictEqual(count(gate, 'is-boot-hidden'), 0, 'gate.js: el gate YA NO revela el player — el reveal es la PRIMERA llegada a banda sonora (decisión 2026-12-23)');
+  assert.ok(gate.includes('requestPlay'), 'gate.js: el gesto conserva requestPlay (la música se pide igual)');
+  assert.ok(collapse.includes('load(KEY_REVEAL'), 'collapse.js: el boot consulta punk:v1:playerRevealed (ya revelado → arranca sin is-boot-hidden)');
+  assert.ok(/export function revelarBanda\(\)/.test(collapse), 'collapse.js: falta revelarBanda (el reveal de la primera llegada a banda sonora)');
+  assert.ok(/revelarBanda\(\) \{[\s\S]*?classList\.remove\('is-boot-hidden'\)/.test(collapse), 'collapse.js: revelarBanda debe quitar is-boot-hidden (clase-only, jamás display:none)');
+  assert.ok(collapse.includes('save(KEY_REVEAL, { revealed: true })'), 'collapse.js: el flag debe persistirse (v1: la ventana permanece en los demás sliders)');
+  assert.ok(slider.includes('revelarBanda();') && slider.indexOf('prev !== spotifyPos') < slider.indexOf('revelarBanda();'), 'slider.js: el disparo es ENTRAR a la vista banda sonora (current === spotifyPos && prev !== spotifyPos) — trigger DOM-derived, jamás posición congelada');
+  const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios: la prohibición es de DECLARACIONES
   assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*opacity:\s*0/.test(css), 'player.css: falta la regla is-boot-hidden (opacity 0)');
   assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*visibility:\s*hidden/.test(css), 'player.css: is-boot-hidden debe usar visibility:hidden (no display:none)');
+  assert.ok(/\.player-layer\.is-boot-hidden \.player-card \{[^}]*pointer-events:\s*none/.test(css) && /\.player-layer\.is-boot-hidden \.player-toggle \{[^}]*pointer-events:\s*none/.test(css), 'player.css: la card y la ♪ también ocultas/no-clickeables hasta la primera llegada (la card es visibility:visible en embed-hidden — esta regla gana por cascada)');
   assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2: el iframe vive)');
 });
 

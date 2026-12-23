@@ -93,6 +93,13 @@
   transform: scale(1);
 }
 
+/* ── V4-HIDE (decisión 2026-12-23): hasta la PRIMERA llegada a banda sonora, la card y la ♪ TAMBIÉN
+   quedan ocultas/no-clickeables — la card es visibility:visible en embed-hidden (regla de arriba):
+   estas ganan por cascada (misma especificidad, después en el archivo). Solo propiedades compositadas
+   + pointer-events, JAMÁS display:none (R2: el iframe vive). ── */
+.player-layer.is-boot-hidden .player-card { opacity: 0; visibility: hidden; pointer-events: none; }
+.player-layer.is-boot-hidden .player-toggle { opacity: 0; visibility: hidden; pointer-events: none; }
+
 /* Modo offline (sin controller): sin card — solo queda el mensaje punk de body.player-offline. */
 body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-events: none; }
 

@@ -5,7 +5,7 @@
 // lados de la pantalla (#nav-arrows), botón "continuar →" al final de cada texto (vistas 1..5) y SFX
 // al cambiar de slider (dispararSfx — WebAudio post-gate). Dots APG + teclado + swipe quedan intactos.
 import { nextIndex, classifySwipe, isTypingTarget } from './sliderCore.js';
-import { revealPlayer } from '../player/collapse.js';
+import { revealPlayer, revelarBanda } from '../player/collapse.js';
 import { dispararSfx } from '../player/sfx.js';
 import { DEFAULT_PHOTOS } from '../config.js';
 
@@ -72,7 +72,10 @@ export function initSlider() {
     dots.forEach((d, i) => d.setAttribute('aria-disabled', i === current - 1 ? 'true' : 'false'));
     counter.textContent = `${current}/${total}`;
     // Slide Spotify (derivado del DOM) REVELA el player persistente — una clase CSS, el iframe ni se entera (R2-safe)
-    if (current === spotifyPos && prev !== spotifyPos) revealPlayer();
+    if (current === spotifyPos && prev !== spotifyPos) {
+      revelarBanda(); // V4-HIDE (decisión 2026-12-23): la PRIMERA llegada a banda sonora revela la ventana (persistido punk:v1:playerRevealed)
+      revealPlayer(); // v2: entrar al slide también re-revela un player colapsado (intención del usuario)
+    }
     // V2-EMBED: el recuadro grande SOLO en su slider — toggle SIMÉTRICO (entra Y sale, Pitfall 10).
     // Clase ortogonal .embed-hidden (hecho de navegación), jamás display:none (R2: el iframe vive).
     const layer = document.querySelector('.player-layer');
