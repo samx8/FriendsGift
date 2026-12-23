@@ -1215,6 +1215,24 @@ await check('v4boot:offline-honesto', ['src/player/playerLayer.js'], () => {
   assert.ok(iFallback !== -1 && iReady !== -1 && iLimpia !== -1 && iFallback < iReady && iReady < iLimpia, 'playerLayer.js: orden — fallback 8s declarado antes de ready; ready agrega player-ready y LUEGO limpia player-offline');
 });
 
+// v4z:player-arrows — FIX overlap (debug 2026-12-23, captura esc-A.png): #nav-arrows (z-60) se
+// superponía a la ventana del player (z-50). Decisión: la ventana flotante queda ARRIBA de la nav
+// (z-65) y el HOST (franja fija full-height) NO captura clicks — solo la ventana y la ♪ (jamás
+// bloquear la navegación: en móvil el strip cubriría #view-nav).
+await check('v4z:player-arrows', ['src/styles/player.css', 'src/styles/shell.css', 'index.html'], () => {
+  const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios
+  const shell = read('src/styles/shell.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const html = read('index.html');
+  const zPlayer = Number(/z-index:\s*(\d+)/.exec(/\.player-layer \{[^}]*\}/.exec(css)[0])[1]);
+  const zArrows = Number(/z-index:\s*(\d+)/.exec(/#nav-arrows \{[^}]*\}/.exec(shell)[0])[1]);
+  assert.ok(zPlayer > zArrows, `player.css: la ventana del player (z-${zPlayer}) debe quedar POR ENCIMA de #nav-arrows (z-${zArrows}) — overlap capturado en el debug`);
+  assert.ok(zPlayer < 90, `player.css: la ventana (z-${zPlayer}) queda DEBAJO del wipe/overlay (z-90) — el wipe cubre la transición y el overlay es modal`);
+  assert.ok(/\.player-layer \{[^}]*pointer-events:\s*none/.test(css), 'player.css: el HOST (franja full-height) NO captura clicks — con z alto taparía la navegación (móvil: #view-nav)');
+  assert.ok(/\.player-panel \{[^}]*pointer-events:\s*auto/.test(css) && /\.player-toggle \{[^}]*pointer-events:\s*auto/.test(css), 'player.css: la ventana y la ♪ re-habilitan pointer-events (el none es SOLO del host vacío)');
+  assert.ok(/\.player-layer \{ position: fixed; left: 0; top: 0; z-index: 65; \}/.test(html), 'index.html: el CSS crítico inline conserva el z del player (primer paint coherente con la cascada)');
+  assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2)');
+});
+
 // v4nav:arrows — V4-NAV (flechas punk FIJAS a los lados + continuar → ×5; prev/next QUITADOS — requisito literal)
 await check('v4nav:arrows', ['src/player/sfx.js'], () => {
   const html = read('index.html');

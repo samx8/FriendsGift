@@ -1,13 +1,16 @@
 /* Player raíz persistente (R2) — layout base. Colores vía var(--punk-*) de tokens.css (EST-01). */
-.player-layer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; display: flex; align-items: stretch; gap: 8px; }
-.player-panel { width: 380px; padding: 12px; background: var(--punk-charcoal); border: 3px solid var(--punk-red); }
+/* V4-Z (decisión 2026-12-23): la ventana flotante queda POR ENCIMA de la nav (#view-nav y #nav-arrows
+   z-60) — y el HOST (franja fija full-height) NO captura clicks (solo la ventana y la ♪ re-habilitan):
+   el strip vacío deja pasar flechas/nav/contenido — jamás bloquea la navegación (móvil incluido). */
+.player-layer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 65; pointer-events: none; display: flex; align-items: stretch; gap: 8px; }
+.player-panel { width: 380px; padding: 12px; background: var(--punk-charcoal); border: 3px solid var(--punk-red); pointer-events: auto; }
 .player-embed-slot { width: 352px; height: 352px; }
 #embed-iframe { width: 352px; height: 352px; }
 .player-toggle {
   align-self: flex-start; width: 36px; padding: 12px 4px;
   background: rgba(13, 13, 13, .7); color: var(--punk-white);
   border: 2px solid var(--punk-gray); cursor: pointer; font-size: 18px;
-  font-family: inherit;
+  font-family: inherit; pointer-events: auto;
 }
 
 /* Form provisional de playlists (MUS-03/04) — UI definitiva en Phase 2. */
