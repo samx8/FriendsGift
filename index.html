@@ -247,6 +247,19 @@
        ni se entera (R2). collapse.js la encuentra igual con querySelector('.player-toggle'). -->
   <button class="player-toggle" aria-label="Abrir/cerrar música">♪</button>
 
+  <!-- V6-STICK: stickers interactivos de personajes (capa fija de bordes, z-40 bajo el player z-65).
+       Slots ESTÁTICOS (mus05: jamás JS genera DOM) — clases/src EXACTAS del registro stickerCore.js.
+       Decorativos: aria-hidden + tabindex="-1" + alt="" + draggable="false". Interactivos vía
+       pointer-events auto (CSS) + wiring class-only en stickers.js (plan 05-04). Posiciones en
+       zonas libres verificadas (05-RESEARCH): jamás sobre texto, ♪, flechas, dots ni el player. -->
+  <div class="stkv-layer" aria-hidden="true">
+    <img class="stkv stkv-billie stkv-pos-tr" src="img/stickers/billie.png" alt="" aria-hidden="true" tabindex="-1" draggable="false">
+    <img class="stkv stkv-kira stkv-pos-tl" src="img/stickers/kira.png" alt="" aria-hidden="true" tabindex="-1" draggable="false">
+    <img class="stkv stkv-chico-gafas stkv-pos-bl stkv-diecut" src="img/stickers/chico-gafas.png" alt="" aria-hidden="true" tabindex="-1" draggable="false">
+    <img class="stkv stkv-chica-bate stkv-pos-mr" src="img/stickers/chica-bate.png" alt="" aria-hidden="true" tabindex="-1" draggable="false">
+    <img class="stkv stkv-dallon stkv-pos-br" src="img/stickers/dallon.webp" alt="" aria-hidden="true" tabindex="-1" draggable="false">
+  </div>
+
   <!-- GRAF-05: overlay punk de confirmación (a nivel body: los position:fixed dentro de .view
        se comportan mal mientras la animación glitch aplica transform al ancestro) -->
   <div id="clear-overlay" role="dialog" aria-modal="true" aria-labelledby="clear-title" hidden>
