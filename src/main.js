@@ -9,6 +9,7 @@ import { initSfx } from './player/sfx.js'; // V4-NAV: toggle del SFX de navegaci
 import { initSlider } from './views/slider.js';
 import { initBoards } from './views/boards/boards.js';
 import { initBanda } from './playlists/banda.js';
+import { initStkv } from './views/stickers.js'; // V6-STICK: click → SFX sistema + glitch (wiring class-only)
 import { playlistUri } from './playlists/normalize.js';
 import './styles/player.css';
 import './styles/shell.css';
@@ -21,6 +22,7 @@ import './styles/responsive.css';  // V2-RESP: capa responsive (después de stic
 import './styles/uiux.css';  // V2-UIUX: ÚLTIMA capa (focus/hover/micro-detalles transversales)
 import './styles/v4.css';  // V4-FULL/UIUX/STICK: ÚLTIMA capa (full viewport + jerarquía clamp + stickers sin overlap)
 import './styles/v5.css';  // V5-NOTE/V5-BG: ÚLTIMA capa de la cascada (pineado + backgrounds)
+import './styles/v6.css';  // V6-STICK: ÚLTIMA capa de la cascada (stickers interactivos de personajes)
 import './player/swRegister.js';  // V2-PWA: registro SW con guard file:// (bajo file:// ni se intenta)
 
 // ── Boot (todo síncrono, en este orden) ──
@@ -34,6 +36,7 @@ initPlayerDrag(); // V3-DRAG: clamp de boot del player (posición persistida pun
 // 4) sliders de contenido (nav botones/dots/teclado/swipe + fotos + reveal del player en la vista 5)
 initSlider();
 initSfx(); // V4-NAV: wiring del toggle de sonido (el AudioContext es LAZY en el primer disparo post-gate)
+initStkv(); // V6-STICK: stickers interactivos (click → dispararSfx + is-glitch — LAZY post-gate por el sistema)
 // 5) tableros grafiti + notas (canvas/notas wiring toggle-only — el guard NAV-03 ya cubre canvas/textarea)
 initBoards();
 // 6) banda sonora bajo el embed (V3-BANDA: activa oEmbed + guardadas clickeables, slots estáticos)
