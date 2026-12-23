@@ -1542,12 +1542,14 @@ await check('v6stkv:layer', ['src/styles/v6.css'], async () => {
     }
     assert.ok(/transform|opacity/.test(block), '@keyframes de v6.css sin transform/opacity → vacía/inválida');
   }
-  // disciplina global del archivo
-  assert.strictEqual(count(v6, 'display: none') + count(v6, 'display:none'), 0, 'PROHIBIDO display:none en v6.css (disciplina del proyecto: visibility/pointer-events)');
-  assert.strictEqual(count(v6, 'transition: all'), 0, 'PROHIBIDO transition: all en v6.css (fade corporativo)');
+  // disciplina global del archivo (patrón v4size/v4stick: las prohibiciones son de DECLARACIONES —
+  // el conteo corre sobre el archivo SIN comentarios; el encabezado documenta la regla con palabras)
+  const reglas = v6.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.strictEqual(count(reglas, 'display: none') + count(reglas, 'display:none'), 0, 'PROHIBIDO display:none en v6.css (disciplina del proyecto: visibility/pointer-events)');
+  assert.strictEqual(count(reglas, 'transition: all'), 0, 'PROHIBIDO transition: all en v6.css (fade corporativo)');
   const hexes = v6.match(/#[0-9a-fA-F]{3,6}\b/g) || [];
   assert.strictEqual(hexes.length, 0, `cero hex en v6.css (todo via var(--punk-*) / rgba; en data-URI usar %23) — encontrados: ${hexes.join(', ')}`);
-  assert.strictEqual(count(v6, 'touch-action'), 0, 'PROHIBIDO touch-action en v6.css (el swipe del carrusel y el canvas quedan como están — disciplina v4stick/resp)');
+  assert.strictEqual(count(reglas, 'touch-action'), 0, 'PROHIBIDO touch-action en v6.css (el swipe del carrusel y el canvas quedan como están — disciplina v4stick/resp)');
   // reduced-motion (LOCKED: sin wiggle/glitch)
   assert.ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.stkv[^{]*\{[^}]*animation:\s*none/.test(v6), 'v6.css: reduced-motion — .stkv sin animation (wiggle/glitch fuera)');
   assert.ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.stkv[^{]*\{[^}]*transition:\s*none/.test(v6), 'v6.css: reduced-motion — transition none (patrón uiux/v5)');

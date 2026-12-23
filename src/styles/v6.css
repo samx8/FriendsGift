@@ -1,0 +1,57 @@
+/* ═══ V6 — última capa de la cascada (después de v5.css) ══════════════════════════
+   V6-STICK: stickers interactivos de personajes en los bordes (idea v6).
+   Capa fija z-40: DEBAJO del player (z-65) y de #nav-arrows (z-60), ENCIMA del contenido.
+   Contenedor pointer-events:none (jamás roba clicks — patrón #nav-arrows) y SOLO las cajas
+   de los stickers capturan (pointer-events:auto). Cero display:none (disciplina del proyecto:
+   visibility/pointer-events). Zero hex: todo via var(--punk-*). Keyframes SOLO propiedades
+   compositables (transform/opacity + rotate/translate individuales — jamás layout). */
+.stkv-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.stkv {
+  pointer-events: auto; height: 120px; width: auto;
+  user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(13, 13, 13, .45));
+  rotate: 0deg;                                    /* base de composición: el wiggle anima rotate() INDIVIDUAL y no pelea con el transform de la posición */
+}
+.stkv-pos-tr { position: absolute; top: 12px; right: 12px; }
+.stkv-pos-tl { position: absolute; top: 12px; left: 12px; }
+.stkv-pos-bl { position: absolute; left: 10px; bottom: 64px; }  /* POR ENCIMA de la ♪ (10 margen + 44 botón + 10 aire) */
+.stkv-pos-mr { position: absolute; right: 10px; top: calc(50% + 48px); }  /* POR DEBAJO de la flecha (top:50% ±32px) */
+.stkv-pos-br { position: absolute; right: 12px; bottom: 12px; }
+/* Die-cut (LOCKED idea v6): chico-gafas es FONDO BLANCO OPAQUE — borde blanco + radius + sombra +
+   rotación leve = sticker físico pegado. Los transparentes (billie, chica-bate, kira, dallon) flotan libres. */
+.stkv-diecut {
+  border: 3px solid var(--punk-white); border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(13, 13, 13, .5);
+  transform: rotate(-3deg);
+}
+/* Hover wiggle: SOLO en hover (sin animación idle — presupuesto perf). Anima rotate INDIVIDUAL
+   (compone sobre el transform base sin saltos) + scale via transform. */
+.stkv:hover { animation: stkv-wiggle .45s ease; }
+@keyframes stkv-wiggle {
+  0% { rotate: 0deg; transform: scale(1); }
+  25% { rotate: -7deg; transform: scale(1.08); }
+  50% { rotate: 6deg; transform: scale(1.08); }
+  75% { rotate: -4deg; transform: scale(1.03); }
+  100% { rotate: 0deg; transform: scale(1); }
+}
+/* Glitch/jump post-click: clase .is-glitch que el wiring (05-04) agrega y limpia en animationend.
+   translate INDIVIDUAL (compone con el transform de posición) + opacity — feel punk discreto. */
+.stkv.is-glitch { animation: stkv-glitch .5s steps(2, jump-none); }
+@keyframes stkv-glitch {
+  0% { translate: 0 0; opacity: 1; }
+  20% { translate: -6px 2px; opacity: .85; }
+  40% { translate: 5px -3px; opacity: 1; }
+  60% { translate: -3px 1px; opacity: .9; }
+  80% { translate: 2px -2px; opacity: 1; }
+  100% { translate: 0 0; opacity: 1; }
+}
+/* Responsive <768px (LOCKED idea v6): esconder los 2 stickers más grandes (posiciones mr y tr —
+   OCULTOS_EN_MOBILE del registro) y reducir el resto — nada tapa contenido móvil. */
+@media (max-width: 768px) {
+  .stkv-pos-mr, .stkv-pos-tr { visibility: hidden; pointer-events: none; }
+  .stkv { height: 84px; }
+}
+/* Reduced-motion (vigente del proyecto): sin wiggle ni glitch. */
+@media (prefers-reduced-motion: reduce) {
+  .stkv, .stkv:hover, .stkv.is-glitch { animation: none; transition: none; rotate: 0deg; }
+}
