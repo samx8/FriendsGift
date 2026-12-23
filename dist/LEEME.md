@@ -1,5 +1,29 @@
 # LEEME — tu regalo punk 🎸
 
+## Novedades v4 — pantalla completa, reproductor chico con el tema real y sonido
+- **Pantalla completa**: el contenido usa TODO el viewport (adiós al contenido
+  encogido al centro). Solo el slide de la banda sonora reserva su margen
+  para el reproductor grande.
+- **Flechas punk a los lados**: los botones "← PREV / NEXT →" de abajo se
+  fueron. Ahora navegás con las flechas gigantes FIJAS a los lados de la
+  pantalla, con el botón "continuar →" al final de cada texto (y los dots y
+  el swipe de siempre siguen funcionando).
+- **Sonido al cambiar**: cada cambio de slide suena (un blip punk sintetizado
+  — no lleva archivos). ¿Molesta? El botón "sfx" de abajo (al lado del
+  contador) lo apaga y lo prende. El sonido solo arranca después del
+  "TOCÁ PARA ABRIR" (respetamos el autoplay del navegador).
+- **Reproductor chico**: la ventana del reproductor ahora es compacta
+  (carátula y tipografías escaladas down). El reproductor GRANDE sigue
+  apareciendo solo en el slide banda sonora, como siempre.
+- **El tema SIEMPRE visible**: la ventana muestra el nombre y la carátula del
+  tema que está sonando — también al abrir el regalo (el primer tema de la
+  playlist) y al tocar ⚄ (tema aleatorio).
+- **El reproductor aparece al abrir**: antes de "TOCÁ PARA ABRIR" no se ve
+  nada del reproductor; aparece justo cuando arranca la música.
+- **Drag en todas las direcciones**: el bug que hacía que la ventana solo se
+  moviera de lado a lado está corregido — arrastrala por la barra de título
+  hacia arriba, abajo y los lados. Donde la dejes, queda.
+
 ## Cómo abrirlo
 Abrilo con doble click en `index.html` (el que está al lado de este archivo).
 No hace falta instalar nada ni tener servidor: es una sola página que vive en
