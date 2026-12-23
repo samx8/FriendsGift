@@ -5,6 +5,7 @@ import { initPlayerLayer } from './player/playerLayer.js';
 import { initGate } from './player/gate.js';
 import { initCollapse } from './player/collapse.js';
 import { initPlayerDrag } from './player/drag.js';
+import { initSfx } from './player/sfx.js'; // V4-NAV: toggle del SFX de navegación (el disparo lo hace slider.js)
 import { initSlider } from './views/slider.js';
 import { initBoards } from './views/boards/boards.js';
 import { initBanda } from './playlists/banda.js';
@@ -30,6 +31,7 @@ initCollapse();
 initPlayerDrag(); // V3-DRAG: clamp de boot del player (posición persistida punk:v1:playerPos)
 // 4) sliders de contenido (nav botones/dots/teclado/swipe + fotos + reveal del player en la vista 5)
 initSlider();
+initSfx(); // V4-NAV: wiring del toggle de sonido (el AudioContext es LAZY en el primer disparo post-gate)
 // 5) tableros grafiti + notas (canvas/notas wiring toggle-only — el guard NAV-03 ya cubre canvas/textarea)
 initBoards();
 // 6) banda sonora bajo el embed (V3-BANDA: activa oEmbed + guardadas clickeables, slots estáticos)

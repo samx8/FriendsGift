@@ -1,8 +1,12 @@
-// src/views/slider.js — navegación del carrusel (NAV-01..05). HTML estático + toggles: el JS SOLO
+// src/views/slider.js — navegación del carrusel (NAV-01..05 + V4-NAV). HTML estático + toggles: el JS SOLO
 // alterna hidden/clases/atributos/textContent — NUNCA genera marcado ni toca el subárbol .player-layer
 // (R1-R3: el slide Spotify REVELA el player con revealPlayer, jamás monta embed propio).
+// V4-NAV: los botones prev/next se QUITARON (requisito literal) — ahora hay flechas punk FIJAS a los
+// lados de la pantalla (#nav-arrows), botón "continuar →" al final de cada texto (vistas 1..5) y SFX
+// al cambiar de slider (dispararSfx — WebAudio post-gate). Dots APG + teclado + swipe quedan intactos.
 import { nextIndex, classifySwipe, isTypingTarget } from './sliderCore.js';
 import { revealPlayer } from '../player/collapse.js';
+import { dispararSfx } from '../player/sfx.js';
 import { DEFAULT_PHOTOS } from '../config.js';
 
 const DURACION_ANIM = 350; // ms — timeout de seguridad si animationend no llega (pestaña en background)
@@ -14,11 +18,12 @@ export function goToSpotify() { if (irASpotify) irASpotify(); }
 export function initSlider() {
   const views = Array.from(document.querySelectorAll('.view'));
   const dots = Array.from(document.querySelectorAll('.nav-dot'));
-  const prevBtn = document.getElementById('nav-prev');
-  const nextBtn = document.getElementById('nav-next');
+  const arrowLeft = document.getElementById('nav-arrow-left');
+  const arrowRight = document.getElementById('nav-arrow-right');
+  const continues = Array.from(document.querySelectorAll('.view-continue'));
   const counter = document.getElementById('nav-counter');
   const cont = document.getElementById('view-container');
-  if (!views.length || !prevBtn || !nextBtn || !counter || !cont) return;
+  if (!views.length || !counter || !cont) return; // V4-NAV: los nodos viejos prev/next ya NO participan del guard
 
   const total = views.length; // derivado del DOM — sin constante ni número congelado que se queden viejos
   // La vista Spotify se DERIVA DEL DOM (la .view que contiene #playlist-form) — jamás de la posición:
@@ -82,12 +87,17 @@ export function initSlider() {
       wipe.classList.remove('go');
       void wipe.offsetWidth;
       wipe.classList.add('go');
+      // V4-NAV: SFX al cambiar de slider — un SOLO punto de disparo (flechas, continuar, dots,
+      // teclado y swipe pasan todos por show()). show(1) del boot: current===prev → sin SFX.
+      dispararSfx(dir === 'prev' ? 'prev' : 'next');
     }
   };
 
-  // NAV-01: botones nativos — la activación NO mueve el foco (regla APG; sin .focus() tras navegar)
-  prevBtn.addEventListener('click', () => show(current - 1, 'prev'));
-  nextBtn.addEventListener('click', () => show(current + 1, 'next'));
+  // V4-NAV: flechas punk FIJAS laterales — la activación NO mueve el foco (regla APG vigente)
+  if (arrowLeft) arrowLeft.addEventListener('click', () => show(current - 1, 'prev'));
+  if (arrowRight) arrowRight.addEventListener('click', () => show(current + 1, 'next'));
+  // continuar → al final de cada texto (vistas 1..5): avanza UN slider con la dirección next
+  continues.forEach((b) => b.addEventListener('click', () => show(current + 1, 'next')));
 
   // NAV-02: salto directo al slide clicado; la dirección elige el lado de entrada del glitch
   dots.forEach((d, i) => d.addEventListener('click', () => show(i + 1, i + 1 > current ? 'next' : 'prev')));

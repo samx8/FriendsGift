@@ -37,6 +37,27 @@
 #view-nav > button:active { transform: rotate(-2deg) scale(.96); }
 #nav-counter { font-family: var(--font-body); color: var(--punk-gray-light); letter-spacing: 2px; }
 
+/* ── V4-NAV: flechas punk FIJAS a los lados de la pantalla (reemplazan a los botones prev/next,
+   que se QUITARON del HTML). El contenedor es pointer-events:none y solo los botones capturan —
+   el swipe del carrusel (que vive en #view-container) ni las ve. Hovers/active SOLO transform
+   (presupuesto perf). Botones reales operables por teclado/AT (no pseudo-elementos). ── */
+#nav-arrows {
+  position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%);
+  display: flex; justify-content: space-between; pointer-events: none; z-index: 60;
+}
+.nav-arrow {
+  pointer-events: auto; min-width: 48px; min-height: 64px; padding: 10px 14px;
+  background: var(--punk-charcoal); color: var(--punk-white);
+  border: 3px solid var(--punk-red); cursor: pointer;
+  font-family: var(--font-gd); font-size: 22px; line-height: 1;
+  transform: skewX(-6deg) rotate(-2deg);
+}
+.nav-arrow:hover { background: var(--punk-red); transform: skewX(-6deg) rotate(2deg) scale(1.08); }
+.nav-arrow:active { transform: skewX(-6deg) rotate(-2deg) scale(.94); }
+.nav-arrow:focus-visible { outline: 2px solid var(--punk-white); outline-offset: 2px; }
+/* El toggle de sonido (V4-NAV) hereda el estilo hand-drawn de #view-nav > button; un solo detalle: */
+#nav-sfx { opacity: .85; }
+
 /* ── Modo offline (playerLayer agrega .player-offline al body si el embed no cargó en 8s) ── */
 body.player-offline::after {
   content: 'sin conexión pa la música 🎸 — recargá con internet';

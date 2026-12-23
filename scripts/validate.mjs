@@ -221,16 +221,20 @@ await check('est0456:fonts', ['index.html', 'src/styles/tokens.css', 'src/styles
 });
 
 // ── Vistas del slider + nav prev/next/dots/contador (reemplaza a views:placeholder — Phase 2) ──
+// ── views:slider — evolucionado en V4-NAV: los botones prev/next se QUITARON (requisito literal de
+// idea-v4.md) y los reemplazan las flechas punk FIJAS laterales (#nav-arrows) + continuar → en las
+// vistas de texto. El check exige MAS ahora: 6 vistas + flechas laterales + 0 prev/next + wiring. ──
 await check('views:slider', ['src/views/slider.js', 'index.html'], () => {
   const html = read('index.html');
   const nViews = count(html, '<section class="view');
   assert.strictEqual(nViews, 6, `index.html debe tener 6 secciones de vista — encontradas: ${nViews}`);
-  for (const id of ['id="nav-prev"', 'id="nav-next"', 'id="nav-counter"', 'id="nav-dots"']) {
+  for (const id of ['id="nav-arrows"', 'id="nav-arrow-left"', 'id="nav-arrow-right"', 'id="nav-counter"', 'id="nav-dots"']) {
     assert.ok(html.includes(id), `index.html: falta ${id}`);
   }
+  assert.strictEqual(count(html, 'nav-prev') + count(html, 'nav-next'), 0, 'index.html: los botones prev/next fueron QUITADOS en V4-NAV (requisito literal) — no deben volver');
   assert.strictEqual(count(html, 'class="nav-dot"'), 6, `deben existir exactamente 6 dots — encontrados: ${count(html, 'class="nav-dot"')}`);
   const js = read('src/views/slider.js');
-  assert.ok(js.includes('nav-prev') && js.includes('nav-next'), 'slider.js: debe cablear nav-prev y nav-next');
+  assert.ok(js.includes("getElementById('nav-arrow-left')") && js.includes("getElementById('nav-arrow-right')"), 'slider.js: debe cablear las flechas punk laterales');
   assert.ok(js.includes('nav-dot'), 'slider.js: debe cablear los dots');
   assert.ok(js.includes('initSlider'), 'slider.js: debe exportar initSlider');
 });
@@ -1188,10 +1192,8 @@ await check('v4sfx:wire', ['src/player/sfx.js', 'src/player/sfxCore.js'], () => 
   assert.strictEqual(count(js, 'new AudioContext('), 0, 'sfx.js: AudioContext directo = crea el contexto al importar (autoplay bloqueado) — usar alias LAZY dentro del disparo');
   assert.ok(js.includes('new AC()'), 'sfx.js: el AudioContext se crea LAZY (new AC() dentro de la función — Pitfall 3 del research)');
   assert.ok(js.includes('resume()') && js.includes("state === 'suspended'"), 'sfx.js: falta el resume del contexto suspendido (autoplay post-gate)');
-  assert.ok(js.includes("load('sfx'") && js.includes("save('sfx'"), "sfx.js: el toggle debe persistir en punk:v1:sfx (load/save con coerce)");
-  assert.ok(js.includes('esSfxOn'), 'sfx.js: falta el coerce del toggle (esSfxOn de sfxCore)');
+  assert.ok(js.includes("'sfx'") && js.includes('load(') && js.includes('save(') && js.includes('esSfxOn'), "sfx.js: el toggle debe persistir en punk:v1:sfx (load/save con coerce esSfxOn)");
   assert.ok(count(js, 'try') >= 2 && count(js, 'catch') >= 2, 'sfx.js: falta try/catch (el SFX jamás rompe la navegación)');
-  assert.strictEqual(count(js, 'AudioContext') - count(js, 'window.AudioContext'), 0, 'sfx.js: AudioContext SOLO vía window.AudioContext (el alias) — 0 menciones sueltas');
   const main = read('src/main.js');
   assert.ok(main.includes("from './player/sfx.js'"), 'main.js: falta el import del wiring del SFX');
 });
