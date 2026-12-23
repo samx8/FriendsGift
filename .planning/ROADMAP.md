@@ -91,5 +91,15 @@ Plans:
 - [x] 04-04-PLAN.md — V5-BG background crossfade (capa .banda-bg fixed z-1 + 5 paneles estáticos + URLs re-verificadas con curl por el executor + bg.js class-only + slider.js disparo único; vista5 neutra, fallback offline) — cierra el contrato 81·0·0
 - [x] 04-05-PLAN.md — Cierre: limpieza regla muerta + sweep reglas de oro + LEEME v5 + doble corrida 81·0·0 ×2 + checkpoint UAT (pending-human-device-test)
 
+### Phase 5: Fondos locales propios + stickers interactivos de personajes (idea v6)
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 4
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 5 to break down)
+
 ---
 *Roadmap reorganized after milestone v1.0 shipped 2026-12-22 — full v1.0 roadmap archived in `.planning/milestones/v1.0-ROADMAP.md`*
