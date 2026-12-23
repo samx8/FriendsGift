@@ -1093,6 +1093,12 @@ await check('v4sfx:unit', ['src/player/sfxCore.js'], async () => {
   assert.strictEqual(gananciaEn(-1), 0.12, 'gananciaEn: t negativo → nivel inicial');
   assert.strictEqual(gananciaEn(DURACION_SFX), 0.0001, 'gananciaEn: al final → piso 0.0001');
   assert.strictEqual(gananciaEn(999), 0.0001, 'gananciaEn: t enorme → clamp al piso (jamás 0 exacto)');
+  assert.strictEqual(gananciaEn(Infinity), 0.12, 'gananciaEn: t NO-finito (NaN/Infinity) → nivel inicial (contrato no-finite → 0 base)');
+  assert.strictEqual(gananciaEn(NaN), 0.12, 'gananciaEn: NaN → nivel inicial (sin lanzar)');
+  for (const raro of [{}, [], () => {}, Symbol('x'), 1n, '0.5']) {
+    assert.strictEqual(esSfxOn(raro), false, `esSfxOn: ${typeof raro} → false sin lanzar`);
+  }
+  assert.deepStrictEqual(notasSfx('PREV'), [147, 196], 'notasSfx: case-sensitive — solo "prev" desciende');
   const mitad = gananciaEn(DURACION_SFX / 2);
   const esperado = 0.12 * Math.pow(0.0001 / 0.12, 0.5);
   assert.ok(Math.abs(mitad - esperado) < 1e-6, `gananciaEn: decay exponencial en t=dur/2 (${mitad} ≈ ${esperado})`);
@@ -1113,6 +1119,11 @@ await check('v4player:unit', ['src/player/playerV4.js'], async () => {
   assert.strictEqual(uriDeTrack('7iXP6euYfDfeiD36vQlfnn'), 'spotify:track:7iXP6euYfDfeiD36vQlfnn', 'uriDeTrack: ID de 22 chars → URI completa (anti Pitfall 5 del oEmbed)');
   assert.strictEqual(uriDeTrack('corto'), null, 'uriDeTrack: ID inválido → null');
   assert.strictEqual(uriDeTrack(null), null, 'uriDeTrack: null → null');
+  assert.strictEqual(uriDeTrack('A'.repeat(22)), 'spotify:track:' + 'A'.repeat(22), 'uriDeTrack: mayúsculas base62 válidas');
+  for (const raro of [0, [], {}, Symbol('x'), 1n]) assert.strictEqual(uriDeTrack(raro), null, 'uriDeTrack: no-string → null sin lanzar');
+  const sparse = new Array(3); sparse[1] = 'x';
+  assert.strictEqual(trackInicialDe(sparse), null, 'trackInicialDe: sparse array (primer elemento undefined) → null');
+  assert.strictEqual(trackInicialDe({ length: 1, 0: 'a'.repeat(22) }), null, 'trackInicialDe: array-like no-array → null');
 });
 
 // v4drag:rect — V4-DRAG (el clamp mide la ventana real .player-panel, NO el host full-height — root cause del bug "solo horizontal")
