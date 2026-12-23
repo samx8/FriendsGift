@@ -5,14 +5,14 @@ milestone_name: milestone
 current_phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
 current_plan: 5 (último — fase completa)
 status: verifying
-stopped_at: Completed 05-02-PLAN.md (bg-local + precache, suite 82·2·0 x2)
-last_updated: "2026-12-23T16:57:48.120Z"
+stopped_at: Completed 05-03-PLAN.md (stkv html+css, suite 83·1·0)
+last_updated: "2026-12-23T16:59:43.294Z"
 last_activity: 2026-12-23
 progress:
   total_phases: 5
   completed_phases: 4
   total_plans: 25
-  completed_plans: 22
+  completed_plans: 23
 ---
 
 ---
@@ -98,6 +98,7 @@ Progress: [██████████] 100%
 | Phase 03 P01 | 4 min | 2 tasks | 2 files |
 | Phase 05 P05-01 | 4 min | 2 tasks | 2 files |
 | Phase 05 P05-02 | 6 min | 2 tasks | 4 files |
+| Phase 05 P05-03 | 6 min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -169,6 +170,7 @@ Recent decisions affecting current work:
 - [Phase 04 v5]: 2 lecciones de gates needsFiles para la retrospectiva: (1) la aserción de pureza debe contar código SIN comentarios (patrón v4size, no texto crudo); (2) NO gatear un check sobre el archivo que crea OTRO plan distinto del que aporta el contenido (v5bg:urls gated en v5.css dio frontera roja transitoria en 04-03 — corregido a gate bg.js)
 - [Phase 05]: Registro stickerCore CONGELADO como unica fuente de verdad (5 stickers: billie=tr, kira=tl, chico-gafas=bl+diecut, chica-bate=mr, dallon=br; OCULTOS_EN_MOBILE=mr+tr; Z_CAPA_STKV=40) - el HTML, el CSS y el wiring cruzan contra el registro (Wave 0 v6: contrato antes del artefacto; checks exact-string de v5 viajan atomicos en 05-02, jamas en Wave 0)
 - [Phase 05]: Los fondos de .banda-bg son archivos LOCALES de public/img/bg con rutas relativas peladas (img/bg/dookie.jpg) y globPatterns PWA con jpg+webp - includeAssets prohibido (Pitfall 7); vista6=in-rainbows (LOCKED idea v6, cambia vs Black Parade v5) — Beneficio offline REAL bajo file:// (verificado con build experimental en research); los checks exact-string v5bg:urls y pwa:manifest-config viajaron atomicos con cada artefacto (swap 05-02 T1, precache T2) - suite 82-2-0 en ambas fronteras, jamas roja
+- [Phase 05]: Wiggle con rotate individual y glitch con translate individual (propiedades CSS que COMPONEN con el transform de posicion) - sin saltos visuales al animar stickers rotados; namespace stkv-* aislado del sistema decorativo est03 — El wiggle/glitch que anima transform pisaria la rotacion base de las posiciones (bl/mr/diecut); las propiedades individuales rotate/translate se suman al transform - patron verificado en vivo; leccion v4size aplicada: conteo de display:none sin comentarios en el check
 
 ### Roadmap Evolution
 
@@ -190,6 +192,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-23T16:57:48.104Z
-Stopped at: Completed 05-02-PLAN.md (bg-local + precache, suite 82·2·0 x2)
+Last session: 2026-12-23T16:59:43.278Z
+Stopped at: Completed 05-03-PLAN.md (stkv html+css, suite 83·1·0)
 Resume file: None
