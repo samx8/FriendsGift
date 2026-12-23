@@ -1183,7 +1183,7 @@ await check('v4size:compacto', ['src/player/playerV4.js'], () => {
 // v4hide:reveal-banda — V4-HIDE (decisión 2026-12-23): el player oculto al boot aparece con la
 // PRIMERA llegada a la vista banda sonora (NO con el click del gate) — flag persistido
 // punk:v1:playerRevealed, clase-only (jamás display:none). El gate SOLO pide la música.
-await check('v4hide:reveal-banda', ['src/player/playerV4.js'], () => {
+await check('v4hide:reveal-banda', ['src/player/playerV4.js', 'src/styles/v5.css'], () => {
   const collapse = read('src/player/collapse.js');
   const gate = read('src/player/gate.js');
   const slider = read('src/views/slider.js');
@@ -1198,7 +1198,11 @@ await check('v4hide:reveal-banda', ['src/player/playerV4.js'], () => {
   const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios: la prohibición es de DECLARACIONES
   assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*opacity:\s*0/.test(css), 'player.css: falta la regla is-boot-hidden (opacity 0)');
   assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*visibility:\s*hidden/.test(css), 'player.css: is-boot-hidden debe usar visibility:hidden (no display:none)');
-  assert.ok(/\.player-layer\.is-boot-hidden \.player-card \{[^}]*pointer-events:\s*none/.test(css) && /\.player-layer\.is-boot-hidden \.player-toggle \{[^}]*pointer-events:\s*none/.test(css), 'player.css: la card y la ♪ también ocultas/no-clickeables hasta la primera llegada (la card es visibility:visible en embed-hidden — esta regla gana por cascada)');
+  // v4hide evolucionado V5-NOTE: la ♪ es HERMANA del aside (position:fixed dentro del HOST transformado
+  // se ancla al host — 04-RESEARCH Pitfall 1); el V4-HIDE de la ♪ vive en v5.css con selector hermano.
+  const v5 = read('src/styles/v5.css');
+  assert.ok(/\.player-layer\.is-boot-hidden \.player-card \{[^}]*pointer-events:\s*none/.test(css), 'player.css: la card también oculta/no-clickeable hasta la primera llegada (la card es visibility:visible en embed-hidden — esta regla gana por cascada)');
+  assert.ok(/\.player-layer\.is-boot-hidden \+ \.player-toggle \{[^}]*pointer-events:\s*none/.test(v5), 'v5.css: la ♪ pineada también oculta bajo is-boot-hidden (selector hermano adyacente — el botón SALIÓ del HOST transformado, V5-NOTE)');
   assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2: el iframe vive)');
 });
 
@@ -1292,6 +1296,138 @@ await check('v4stick:margins', ['src/styles/v4.css'], () => {
   assert.strictEqual(count(reglas, 'touch-action'), 0, 'PROHIBIDO touch-action en v4.css (el swipe del carrusel y el canvas quedan como están)');
   const imgs = walk('src', ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.mp3', '.wav', '.ogg', '.m4a']);
   assert.strictEqual(imgs.length, 0, `est02:textures: archivos de imagen/audio en src/ (${imgs.map((f) => f.rel).join(', ')}) — SFX WebAudio, texturas data-URI`);
+});
+
+// ══════════════════════════════════════════════════════════════════════════════════
+// ── V5: Player proporcionado + nota fija + backgrounds de banda por slider (idea v5) ──
+// Wave 0 (5ta vez del proyecto): el contrato de la fase se declara ANTES de que exista
+// cualquier artefacto — los checks nacen PENDING needsFiles-gated sobre archivos que los
+// planes 04-02 (player.css), 04-03 (v5.css) y 04-04 (bg.js) crean. Anti false-completion.
+// ══════════════════════════════════════════════════════════════════════════════════
+
+// v5bg:unit — V5-BG: el mapeo puro vista→cover es CONTRATO testeado (GREEN en Wave 0)
+await check('v5bg:unit', ['src/views/bgCore.js'], async () => {
+  const bg = await import('../src/views/bgCore.js');
+  // claseBgDeVista: 1..6 → clase del panel; vista5 → null (canvas del tablero neutro)
+  assert.strictEqual(bg.claseBgDeVista(1), 'bg-v1', 'vista1 → bg-v1 (Dookie)');
+  assert.strictEqual(bg.claseBgDeVista(2), 'bg-v2', 'vista2 → bg-v2 (PERSONA5)');
+  assert.strictEqual(bg.claseBgDeVista(3), 'bg-v3', 'vista3 → bg-v3 (OK Computer)');
+  assert.strictEqual(bg.claseBgDeVista(4), 'bg-v4', 'vista4 → bg-v4 (The Bends)');
+  assert.strictEqual(bg.claseBgDeVista(5), null, 'vista5 → null (tableros: el canvas necesita fondo neutro)');
+  assert.strictEqual(bg.claseBgDeVista(6), 'bg-v6', 'vista6 → bg-v6 (The Black Parade)');
+  // todo lo demás → null (idempotente, jamás lanza)
+  assert.strictEqual(bg.claseBgDeVista(0), null, '0 → null');
+  assert.strictEqual(bg.claseBgDeVista(7), null, '7 → null');
+  assert.strictEqual(bg.claseBgDeVista(-1), null, '-1 → null');
+  assert.strictEqual(bg.claseBgDeVista(3.5), null, '3.5 → null');
+  assert.strictEqual(bg.claseBgDeVista('3'), null, "'3' → null (Number.isInteger de string es false)");
+  assert.strictEqual(bg.claseBgDeVista(null), null, 'null → null');
+  assert.strictEqual(bg.claseBgDeVista(undefined), null, 'undefined → null');
+  assert.strictEqual(bg.claseBgDeVista(NaN), null, 'NaN → null');
+  assert.deepStrictEqual(bg.CLASES_BG, ['bg-v1', 'bg-v2', 'bg-v3', 'bg-v4', null, 'bg-v6'], 'CLASES_BG = mapeo congelado de la decisión del usuario');
+  const modulo = read('src/views/bgCore.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, ''); // sin comentarios: la prohibición es de CÓDIGO (el encabezado documenta el patrón mencionando window/document)
+  assert.strictEqual(count(modulo, 'window') + count(modulo, 'document'), 0, 'bgCore.js: módulo PURO — 0 window/document en código (importable desde Node)');
+});
+
+// v5note:pin — V5-NOTE: la ♪ pineada FIJA en esquina inferior izquierda, fuera del HOST transformado
+await check('v5note:pin', ['src/styles/v5.css'], () => {
+  const html = read('index.html');
+  const v5 = read('src/styles/v5.css');
+  const main = read('src/main.js');
+  const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  // Estructura: la ♪ es HERMANA POSTERIOR del aside (jamás descendiente del HOST con transform del drag)
+  const iAside = html.indexOf('<aside class="player-layer"');
+  const iAsideEnd = html.indexOf('</aside>');
+  const iToggle = html.indexOf('class="player-toggle"');
+  assert.ok(iAside !== -1 && iAside < iAsideEnd && iAsideEnd < iToggle, `index.html: la ♪ debe ser HERMANA POSTERIOR del aside (aside=${iAside}, cierre=${iAsideEnd}, toggle=${iToggle}) — position:fixed dentro del HOST transformado se ancla AL HOST (04-RESEARCH Pitfall 1)`);
+  assert.ok(html.includes('aria-label="Abrir/cerrar música"'), 'index.html: el toggle conserva su accesibilidad');
+  // Pin REAL al viewport: esquina inferior izquierda (decisión del usuario)
+  const reglaToggle = /\.player-toggle \{[^}]*\}/.exec(v5);
+  assert.ok(reglaToggle && /position:\s*fixed/.test(reglaToggle[0]) && /left:\s*10px/.test(reglaToggle[0]) && /bottom:\s*10px/.test(reglaToggle[0]), 'v5.css: la ♪ pineada position:fixed left:10px bottom:10px (esquina inferior izquierda — siempre accesible, no flota con el drag)');
+  assert.ok(reglaToggle && /z-index:\s*65/.test(reglaToggle[0]), 'v5.css: la ♪ en z-65 (misma capa que el player — sobre flechas z-60, bajo wipe z-90)');
+  assert.ok(reglaToggle && /writing-mode:\s*horizontal-tb/.test(reglaToggle[0]), 'v5.css: override del vertical-rl viejo — botón horizontal');
+  assert.ok(reglaToggle && /width:\s*44px/.test(reglaToggle[0]), 'v5.css: la ♪ a 44px (WCAG 2.5.5 touch target — antes 36px)');
+  // V4-HIDE preservado por HERMANO adyacente (el descendente viejo quedó sin efecto)
+  assert.ok(/\.player-layer\.is-boot-hidden \+ \.player-toggle \{[^}]*pointer-events:\s*none/.test(v5), 'v5.css: la ♪ pineada oculta bajo is-boot-hidden vía selector hermano adyacente');
+  assert.strictEqual(count(v5, 'display: none') + count(v5, 'display:none'), 0, 'PROHIBIDO display:none en v5.css (R2: solo opacity/visibility/pointer-events/transform)');
+  // Cascada: v5.css = ÚLTIMA capa (después de v4.css)
+  const idxV5 = main.indexOf('styles/v5.css');
+  const idxV4 = main.indexOf('styles/v4.css');
+  assert.ok(idxV5 !== -1 && idxV4 !== -1 && idxV5 > idxV4, 'main.js: v5.css debe importarse DESPUÉS de v4.css (última capa de la cascada)');
+  // Contrato v4z intacto: la regla vieja de player.css conserva pointer-events auto (la ♪ re-habilita clicks)
+  assert.ok(/\.player-toggle \{[^}]*pointer-events:\s*auto/.test(css), 'player.css: .player-toggle conserva pointer-events auto (contrato v4z)');
+});
+
+// v5prop:geometry — V5-PROP: geometría del panel bien proporcionada (gate en bg.js: crea 04-04 —
+// cuando exista, la geometría de 04-02 ya pasó su frontera)
+await check('v5prop:geometry', ['src/views/bg.js'], () => {
+  const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(/\.player-panel \{[^}]*width:\s*382px/.test(css), 'player.css: panel a 382px (352 embed + 2×12 padding + 2×3 border → el embed entra EXACTO, fin del desborde de 2px del box content-box)');
+  assert.ok(/\.player-cover \{[^}]*width:\s*64px/.test(css) && /\.player-cover \{[^}]*height:\s*64px/.test(css), 'player.css: carátula CUADRADA 64×64');
+  assert.ok(css.includes('text-overflow: ellipsis') && css.includes('overflow: hidden'), 'player.css: texto sin overflow (ellipsis + hidden)');
+  assert.ok(/\.player-track-info \{[^}]*max-width:\s*336px/.test(css) && /#player-track-title \{[^}]*max-width:\s*336px/.test(css) && /\.punk-progress \{[^}]*max-width:\s*336px/.test(css), 'player.css: texto y progreso a 336px (ancho pleno de la card: 352 − 2×8)');
+  assert.ok(/\.player-btns \{[^}]*flex-wrap:\s*nowrap/.test(css) && /\.player-btns \{[^}]*justify-content:\s*center/.test(css), 'player.css: 5 botones en UNA fila nowrap centrada (5×44 + 4×8 = 252px < 336px — el wrap era el desalineo)');
+  assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2)');
+});
+
+// v5bg:layer — V5-BG: capa .banda-bg fija bajo el contenido con 5 paneles estáticos (sin vista5)
+await check('v5bg:layer', ['src/views/bg.js', 'src/styles/v5.css'], () => {
+  const html = read('index.html');
+  const v5 = read('src/styles/v5.css');
+  assert.ok(html.includes('class="banda-bg"'), 'index.html: falta la capa .banda-bg');
+  assert.ok(/<div class="banda-bg" aria-hidden="true">/.test(html), 'index.html: la capa es decorativa (aria-hidden)');
+  const paneles = (html.match(/class="banda-bg-pane bg-/g) || []).length;
+  assert.strictEqual(paneles, 5, `index.html: EXACTO 5 paneles estáticos (hay ${paneles}) — SIN pane para vista5/tableros (canvas neutro)`);
+  for (const clase of ['bg-v1', 'bg-v2', 'bg-v3', 'bg-v4', 'bg-v6']) {
+    assert.ok(html.includes(`banda-bg-pane ${clase}`), `index.html: falta el panel ${clase}`);
+  }
+  assert.ok(!html.includes('bg-v5'), 'index.html: bg-v5 NO existe (vista5 sin cover)');
+  const reglaCapa = /\.banda-bg \{[^}]*\}/.exec(v5);
+  assert.ok(reglaCapa && /position:\s*fixed/.test(reglaCapa[0]) && /inset:\s*0/.test(reglaCapa[0]) && /z-index:\s*-1/.test(reglaCapa[0]) && /pointer-events:\s*none/.test(reglaCapa[0]), 'v5.css: .banda-bg position:fixed inset:0 z-index:-1 pointer-events:none (pinta sobre el fondo del body y BAJO todo el contenido, jamás roba clicks)');
+});
+
+// v5bg:crossfade — V5-BG: crossfade SOLO propiedades compositadas + overlay oscuro + grain + reduced-motion
+await check('v5bg:crossfade', ['src/styles/v5.css', 'src/views/bg.js'], () => {
+  const v5 = read('src/styles/v5.css');
+  const reglaPane = /\.banda-bg-pane \{[^}]*\}/.exec(v5);
+  assert.ok(reglaPane && /transition:[^}]*opacity/.test(reglaPane[0]) && /transition:[^}]*transform/.test(reglaPane[0]), 'v5.css: crossfade con transition de opacity + transform SOLO (propiedades compositadas — jamás width/height/left)');
+  assert.ok(reglaPane && /opacity:\s*0/.test(reglaPane[0]) && /transform:\s*scale\(1\.05/.test(reglaPane[0]), 'v5.css: pane apagado opacity 0 + zoom sutil 1.05 (entrada con vida punk)');
+  assert.ok(/\.banda-bg-pane\.is-on \{[^}]*opacity:\s*1/.test(v5) && /\.banda-bg-pane\.is-on \{[^}]*transform:\s*scale\(1\)/.test(v5), 'v5.css: .is-on enciende el panel (opacity 1 + scale 1)');
+  assert.ok(/\.banda-bg-pane::after \{[^}]*rgba\(13,\s*13,\s*13,\s*\.72\)/.test(v5), 'v5.css: overlay oscuro rgba(13,13,13,.72) por panel (legibilidad del texto — estética decidida)');
+  assert.ok(v5.includes('feTurbulence'), 'v5.css: grain sobre la capa (patrón textures.css)');
+  assert.ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.banda-bg-pane \{[^}]*transition:\s*none/.test(v5), 'v5.css: reduced-motion respeta el patrón uiux.css (transition none)');
+  assert.strictEqual(count(v5, 'display: none') + count(v5, 'display:none'), 0, 'PROHIBIDO display:none en v5.css (crossfade = opacity/transform)');
+});
+
+// v5bg:urls — V5-BG: EXACTAMENTE las 5 URLs verificadas EN VIVO (hi-res PROHIBIDA — 404 verificado)
+await check('v5bg:urls', ['src/styles/v5.css'], () => {
+  const v5 = read('src/styles/v5.css');
+  const urls = [
+    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02db89b08034de626ebee6823d', // Dookie (vista1)
+    'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c8329930b500b5603a4482a2', // PERSONA5 OST (vista2 — host FA verificado)
+    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c8b444df094279e70d0ed856', // OK Computer (vista3)
+    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029293c743fa542094336c5e12', // The Bends (vista4)
+    'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02883c54c541f95644f7ae2ba3', // The Black Parade (vista6)
+  ];
+  for (const u of urls) {
+    assert.ok(v5.includes(u), `v5.css: falta la URL verificada EN VIVO ${u} (curl 200 image/jpeg — 04-RESEARCH)`);
+  }
+  assert.strictEqual(count(v5, 'ab67616d00008274'), 0, 'PROHIBIDA la variante hi-res ab67616d00008274 (404 verificado en ak Y fa — constraint CDN)');
+  assert.strictEqual((v5.match(/image-cdn-/g) || []).length, 5, `v5.css: EXACTAMENTE 5 URLs CDN (hay ${(v5.match(/image-cdn-/g) || []).length}) — cero URLs inventadas`);
+});
+
+// v5bg:offline — V5-BG: wiring class-only (mus05) + disparo único en show() + vista5 neutra
+await check('v5bg:offline', ['src/views/bg.js', 'src/views/bgCore.js', 'src/styles/v5.css'], () => {
+  const bg = read('src/views/bg.js');
+  const slider = read('src/views/slider.js');
+  const html = read('index.html');
+  const v5 = read('src/styles/v5.css');
+  assert.ok(bg.includes("from './bgCore.js'") && bg.includes('claseBgDeVista'), 'bg.js: consume el mapeo puro (jamás duplica CLASES_BG)');
+  assert.ok(bg.includes('querySelector') && bg.includes('classList.toggle'), 'bg.js: wiring CLASS-ONLY (toggle de .is-on sobre los paneles estáticos)');
+  assert.strictEqual(count(bg, 'appendChild') + count(bg, 'innerHTML') + count(bg, 'removeChild') + count(bg, 'createElement'), 0, 'mus05: bg.js JAMÁS genera DOM (0 appendChild/innerHTML/removeChild/createElement)');
+  assert.ok(bg.includes("if (!capa) return"), 'bg.js: guard de capa ausente (no-op honesto — jamás rompe el boot)');
+  assert.ok(slider.includes("from './bg.js'") && slider.includes('aplicarVistaBg('), 'slider.js: importa bg.js y llama aplicarVistaBg (disparo ÚNICO en show() — patrón dispararSfx)');
+  assert.ok(slider.indexOf('aplicarVistaBg(current)') > slider.indexOf('counter.textContent'), 'slider.js: la llamada vive dentro de show() (tras el contador, antes del reveal)');
 });
 
 // ── Reporte final ─────────────────────────────────────────────────────────────────
