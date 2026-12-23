@@ -22,6 +22,19 @@
 #playlist-form.paper { padding: 10px; border: 2px solid var(--punk-black); color: var(--punk-charcoal); }
 #playlist-form.paper button { color: var(--punk-white); } /* el botón rojo conserva contraste sobre papel */
 
+/* ── V4-SIZE: player CHICO en estado card (fuera del slide banda sonora) — scale transform-only.
+   El embed grande (352px, MUS-01) queda intacto: SOLO el estado card escala down (requisito v4:
+   ventana XP chica, tipografías y carátula escaladas down). Insertado ANTES del bloque MUS-06
+   para que .is-collapsed (translateX) siga ganando la cascada. ── */
+.player-layer.embed-hidden .player-panel { transform: scale(.8); transform-origin: top left; }
+.player-layer.embed-hidden .player-card { gap: 6px; }
+
+/* ── V4-HIDE: boot oculto hasta el gate — SOLO propiedades compositadas, jamás display:none (R2).
+   initCollapse agrega .is-boot-hidden al boot; el click del gate lo quita (post-gate = la música
+   fue pedida). El estado NO se persiste: es "cada carga", como el gate. ── */
+.player-layer.is-boot-hidden .player-panel { opacity: 0; visibility: hidden; pointer-events: none; }
+.player-layer { transition: opacity .25s ease, visibility .25s ease; }
+
 /* ── Colapso (MUS-06): clase sobre .player-layer; el panel sale de pantalla pero SIGUE VIVO ── */
 .player-panel {
   transition: transform .25s ease, opacity .25s ease; /* solo propiedades compositadas */
@@ -53,7 +66,7 @@
   transition: transform .25s ease, opacity .25s ease;  /* solo propiedades compositadas */
   cursor: pointer;
 }
-.player-cover { width: 96px; height: 96px; border: 3px solid var(--punk-red); background: var(--punk-black); }
+.player-cover { width: 64px; height: 64px; border: 3px solid var(--punk-red); background: var(--punk-black); } /* V4-SIZE: carátula escalada down (era 96px) */
 #player-track {
   font-family: var(--font-body); font-size: 12px; color: var(--punk-white);
   text-align: center; max-width: 320px; overflow: hidden;
@@ -94,12 +107,12 @@ body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-event
 /* ── V3-PLAYER: card ampliada — track prominente + barra de progreso REAL (transform-only) ── */
 .player-track-info { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 320px; }
 #player-track-title {
-  font-family: var(--font-body); font-size: 14px; color: var(--punk-white);
+  font-family: var(--font-body); font-size: 12px; color: var(--punk-white);
   text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 320px;
 }
-#player-track-artist { font-size: 11px; color: var(--punk-gray-light); text-align: center; }
+#player-track-artist { font-size: 10px; color: var(--punk-gray-light); text-align: center; } /* V4-SIZE: down (era 11px) */
 .punk-progress {
-  width: 100%; max-width: 320px; height: 8px;
+  width: 100%; max-width: 320px; height: 6px; /* V4-SIZE: down (era 8px) */
   background: rgba(13, 13, 13, .6); border: 1px solid var(--punk-gray); overflow: hidden;
 }
 .punk-progress-fill {

@@ -1137,7 +1137,7 @@ await check('v4track:always', ['src/player/playerV4.js'], () => {
 
 // v4size:compacto — V4-SIZE (player chico en estado card: scale transform-only + carátula 64px; embed 352 INTACTO)
 await check('v4size:compacto', ['src/player/playerV4.js'], () => {
-  const css = read('src/styles/player.css');
+  const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios: la prohibición es de DECLARACIONES (el archivo v3 ya menciona "JAMÁS display:none" en comentarios)
   assert.ok(/\.player-layer\.embed-hidden \.player-panel \{[^}]*transform:\s*scale\(/.test(css), 'player.css: falta la escala compacta del panel en estado card (.embed-hidden → scale — transform-only)');
   assert.ok(/\.player-cover \{[^}]*width: 64px/.test(css), 'player.css: la carátula de la card debe quedar a 64px (chico)');
   assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (contrato de colapso R2: el iframe vive — solo opacity/visibility/transform)');
@@ -1153,7 +1153,7 @@ await check('v4hide:postgate', ['src/player/playerV4.js'], () => {
   assert.ok(collapse.includes("classList.add('is-boot-hidden')"), 'collapse.js: initCollapse debe OCULTAR el player al boot (is-boot-hidden — aparece solo post-gate)');
   assert.ok(gate.includes("classList.remove('is-boot-hidden')"), 'gate.js: el click del gate debe REVELAR el player (post-gate = arranca la música)');
   assert.ok(gate.indexOf('requestPlay()') < gate.indexOf("classList.remove('is-boot-hidden')"), 'gate.js: el reveal va DESPUÉS de requestPlay (la música fue pedida primero)');
-  const css = read('src/styles/player.css');
+  const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios (idem v4size)
   assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*opacity:\s*0/.test(css), 'player.css: falta la regla is-boot-hidden (opacity 0)');
   assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*visibility:\s*hidden/.test(css), 'player.css: is-boot-hidden debe usar visibility:hidden (no display:none)');
   assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2: el iframe vive)');

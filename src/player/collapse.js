@@ -16,6 +16,10 @@ export function initCollapse() {
   const estado = load(KEY, { collapsed: false });
   if (esTrue(estado && estado.collapsed)) layer.classList.add('is-collapsed');
 
+  // V4-HIDE: el player NO se ve hasta que arranca la música — el gate lo quita en su click
+  // (post-gate). Clase-only como el colapso: JAMÁS display:none, el iframe vive (R2).
+  layer.classList.add('is-boot-hidden');
+
   toggle.addEventListener('click', () => {
     const collapsed = layer.classList.toggle('is-collapsed');
     save(KEY, { collapsed });

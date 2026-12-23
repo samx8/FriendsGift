@@ -9,6 +9,7 @@
 import { resolveMeta, CARATULA_PUNK } from './trackMeta.js';
 import { goToSpotify } from '../views/slider.js';
 import { seekSeconds, pickRandomTrack } from './seekCore.js';
+import { trackInicialDe, uriDeTrack } from './playerV4.js'; // V4-TRACK: boot track[0] + shuffle id conocido
 import TRACKS_IDS from '../data/playlist-tracks.json' with { type: 'json' }; // cache del sync prebuild (V3-SYNC, plan 02-01)
 
 export function initPlayerCard(controller) {
@@ -100,6 +101,10 @@ export function initPlayerCard(controller) {
     random.addEventListener('click', () => {
       if (!TRACKS_IDS.length) return;
       const id = pickRandomTrack(TRACKS_IDS);
+      // V4-TRACK: el shuffle CONOCE su track — nombre+carátula al instante vía oEmbed
+      // (el playback_started después confirma con el playingURI real; el dedupe por URI evita el doble fetch).
+      const uriRandom = uriDeTrack(id);
+      if (uriRandom) cargarMeta(uriRandom);
       if (id) controller.loadEntity('spotify:track:' + id); // método del controller ÚNICO — jamás destruir ni recrear el embed (R3)
     });
   }
@@ -110,6 +115,19 @@ export function initPlayerCard(controller) {
     goToSpotify();
   });
 
-  // Estado inicial: carátula punk hasta el primer playback_started.
+  // V4-TRACK: boot SIEMPRE con el track real — el embed arranca en track[0] del sync
+  // (src/data/playlist-tracks.json, primer track de la playlist). oEmbed del track verificado en
+  // vivo (03-RESEARCH.md): track[0] → title "Brutal Love" + thumbnail_url. Sin bloquear el boot:
+  // si la red falla, la card conserva la carátula punk hasta el primer playback_started (honesto).
+  const uriInicial = uriDeTrack(trackInicialDe(TRACKS_IDS));
+  if (uriInicial && !ultimaUri) {
+    track.textContent = uriInicial; // provisional mientras llega el oEmbed
+    if (title) title.textContent = uriInicial;
+    resolveMeta(uriInicial).then((meta) => {
+      if (!ultimaUri) mostrar(meta, uriInicial); // llegó la metadata del track de boot
+    });
+  }
+
+  // Estado inicial: carátula punk hasta que llegue el oEmbed del track de boot (V4-TRACK).
   cover.setAttribute('src', CARATULA_PUNK);
 }

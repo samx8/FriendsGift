@@ -7,6 +7,9 @@ export function initGate() {
   if (!gate) return;
   gate.addEventListener('click', () => {
     requestPlay(); // play directo si ready; si no, pendingPlay (el handler de 'ready' lo ejecuta)
+    // V4-HIDE: post-gate — la música fue pedida → el player aparece (clase-only, jamás display:none)
+    const layer = document.querySelector('.player-layer');
+    if (layer) layer.classList.remove('is-boot-hidden');
     gate.classList.add('is-leaving'); // salida con transform/opacity (solo propiedades compositadas)
     setTimeout(() => gate.remove(), 320); // remove() está OK: el gate NO es el iframe del player
   }, { once: true });

@@ -1,11 +1,14 @@
 // src/player/drag.js — V3-DRAG: el reproductor (ventana XP) es ARRASTRABLE por toda la pantalla.
-// El HOST .player-layer se mueve con transform: translate3d(var(--punk-x), var(--punk-y)) — el iframe
-// JAMÁS se recrea, reparenta ni desmonta (R2/R3/mus05: el drag solo setea custom properties).
+// V4-DRAG: el clamp usa rectVentana (playerV4.js) — el rect es la VENTANA real (.player-panel);
+// con el HOST full-height el eje Y quedaba clamp a 0 (bug "solo horizontal"). El HOST se mueve
+// con transform: translate3d(var(--punk-x), var(--punk-y)) — el iframe JAMÁS se recrea, reparenta
+// ni desmonta (R2/R3/mus05: el drag solo setea custom properties).
 // Posición persistida en punk:v1:playerPos = { x, y } vía la facade storage.js (coerce + clamp).
 // Patrón collapse.js: top-level 100% libre de window/document (importable desde Node/validate.mjs).
 // Pitfalls cubiertos (02-RESEARCH.md): umbral click-vs-drag (P2), setPointerCapture + pointercancel
 // (P3), clamp boot/drag/resize (P4).
 import { load, save } from '../storage.js';
+import { rectVentana } from './playerV4.js';
 
 const KEY = 'playerPos'; // → punk:v1:playerPos = { x: number, y: number }
 const UMBRAL_DRAG = 4;   // px — menos que esto fue un click, no un drag (Pitfall 2)
@@ -39,7 +42,11 @@ export function initPlayerDrag() {
     layer.style.setProperty('--punk-x', `${pos.x}px`);
     layer.style.setProperty('--punk-y', `${pos.y}px`);
   };
-  const medidas = () => ({ w: layer.offsetWidth, h: layer.offsetHeight });
+  // V4-DRAG: el rect del clamp es la VENTANA real (.player-panel) — NO el HOST. El host es
+  // fixed top:0;bottom:0 → su offsetHeight = viewport → clampPos daba maxY=0 y el eje Y quedaba
+  // SIEMPRE clamp a 0 (bug "solo horizontal" — root cause en 03-RESEARCH.md Pitfall 1). Fallback
+  // defensivo: si no hubiera .player-panel, se mide el host como antes (jamás romper el boot).
+  const medidas = () => rectVentana(layer) || { w: layer.offsetWidth, h: layer.offsetHeight };
   const viewport = () => ({ w: window.innerWidth, h: window.innerHeight });
 
   // Clamp de boot ANTES de quitar el gate (patrón initCollapse — sin FOUC). `actual` es la ÚNICA
