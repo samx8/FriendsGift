@@ -4,8 +4,8 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
 current_plan: 5 (último — fase completa)
-status: verifying
-stopped_at: "Completed 03-01-PLAN.md (Wave 0 v4: contrato 10 checks, suite 62·9·0 ×2)"
+status: complete
+stopped_at: "Phase 03 idea v4 COMPLETA: 5/5 planes, suite 71·0·0 ×2, Mia VOBO + Zoe VOBO, verifier 8/8 must-haves (human_needed → sensorial en 03-05-UAT.md)"
 last_updated: "2026-12-23T14:10:07.464Z"
 last_activity: 2026-12-23
 progress:
@@ -27,10 +27,10 @@ See: .planning/PROJECT.md (updated 2026-12-21)
 
 ## Current Position
 
-Current Phase: 1 of 1 (Responsive + PWA + rejigue UI/UX idea v2 — apertura post-v1.0)
+Current Phase: Phase 3 (Layout full-screen + player chico + flechas SFX + stickers sin overlap — idea v4) COMPLETA
 Total Plans in Phase: 5
 Current Plan: 5 (último — fase completa)
-Status: Phase complete — ready for verification (01-05 completo → 5/5 planes con SUMMARY)
+Status: Phase complete — verifier 8/8 must-haves (human_needed), sensorial en 03-05-UAT.md (pending-human-device-test)
 Last activity: 2026-12-23
 
 Progress: [██████████] 100%
