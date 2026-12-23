@@ -5,14 +5,14 @@ milestone_name: milestone
 current_phase: Phase 4 (Player proporcionado + nota musical fija + backgrounds de banda por slider — idea v5) COMPLETA
 current_plan: 5 (último — fase completa)
 status: verifying
-stopped_at: Completed 05-03-PLAN.md (stkv html+css, suite 83·1·0)
-last_updated: "2026-12-23T16:59:43.294Z"
+stopped_at: Completed 05-04-PLAN.md (wiring, contrato v6 completo 84·0·0 x2)
+last_updated: "2026-12-23T17:01:25.729Z"
 last_activity: 2026-12-23
 progress:
   total_phases: 5
   completed_phases: 4
   total_plans: 25
-  completed_plans: 23
+  completed_plans: 24
 ---
 
 ---
@@ -99,6 +99,7 @@ Progress: [██████████] 100%
 | Phase 05 P05-01 | 4 min | 2 tasks | 2 files |
 | Phase 05 P05-02 | 6 min | 2 tasks | 4 files |
 | Phase 05 P05-03 | 6 min | 2 tasks | 3 files |
+| Phase 05 P05-04 | 4 min | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -171,6 +172,7 @@ Recent decisions affecting current work:
 - [Phase 05]: Registro stickerCore CONGELADO como unica fuente de verdad (5 stickers: billie=tr, kira=tl, chico-gafas=bl+diecut, chica-bate=mr, dallon=br; OCULTOS_EN_MOBILE=mr+tr; Z_CAPA_STKV=40) - el HTML, el CSS y el wiring cruzan contra el registro (Wave 0 v6: contrato antes del artefacto; checks exact-string de v5 viajan atomicos en 05-02, jamas en Wave 0)
 - [Phase 05]: Los fondos de .banda-bg son archivos LOCALES de public/img/bg con rutas relativas peladas (img/bg/dookie.jpg) y globPatterns PWA con jpg+webp - includeAssets prohibido (Pitfall 7); vista6=in-rainbows (LOCKED idea v6, cambia vs Black Parade v5) — Beneficio offline REAL bajo file:// (verificado con build experimental en research); los checks exact-string v5bg:urls y pwa:manifest-config viajaron atomicos con cada artefacto (swap 05-02 T1, precache T2) - suite 82-2-0 en ambas fronteras, jamas roja
 - [Phase 05]: Wiggle con rotate individual y glitch con translate individual (propiedades CSS que COMPONEN con el transform de posicion) - sin saltos visuales al animar stickers rotados; namespace stkv-* aislado del sistema decorativo est03 — El wiggle/glitch que anima transform pisaria la rotacion base de las posiciones (bl/mr/diecut); las propiedades individuales rotate/translate se suman al transform - patron verificado en vivo; leccion v4size aplicada: conteo de display:none sin comentarios en el check
+- [Phase 05]: El click de stickers REUTILIZA dispararSfx del sistema v4 (LAZY post-gate + toggle punk:v1:sfx) - 0 AudioContext propio; limpieza de is-glitch en animationend + animationcancel (patron slider.js) — Idea v6 LOCKED: SFX WebAudio sistema existente; duplicar WebAudio violaria la superficie unica del SFX y el toggle compartido; el gate cubre la pantalla al boot asi que los clicks de stickers son siempre post-gate
 
 ### Roadmap Evolution
 
@@ -192,6 +194,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-23T16:59:43.278Z
-Stopped at: Completed 05-03-PLAN.md (stkv html+css, suite 83·1·0)
+Last session: 2026-12-23T17:01:25.714Z
+Stopped at: Completed 05-04-PLAN.md (wiring, contrato v6 completo 84·0·0 x2)
 Resume file: None
