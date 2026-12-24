@@ -6,6 +6,7 @@
 // al cambiar de slider (dispararSfx — WebAudio post-gate). Dots APG + teclado + swipe quedan intactos.
 import { nextIndex, classifySwipe, isTypingTarget } from './sliderCore.js';
 import { revealPlayer, revelarBanda } from '../player/collapse.js';
+import { requestPlay } from '../player/playerLayer.js'; // V7-GATE: el click de navegación ES el gesto de autoplay
 import { dispararSfx } from '../player/sfx.js';
 import { aplicarVistaBg } from './bg.js'; // V5-BG: el fondo crossfada a la carátula de la vista activa
 import { DEFAULT_PHOTOS } from '../config.js';
@@ -77,6 +78,7 @@ export function initSlider() {
     // Slide Spotify (derivado del DOM) REVELA el player persistente — una clase CSS, el iframe ni se entera (R2-safe)
     if (current === spotifyPos && prev !== spotifyPos) {
       revelarBanda(); // V4-HIDE (decisión 2026-12-23): la PRIMERA llegada a banda sonora revela la ventana (persistido punk:v1:playerRevealed)
+      requestPlay(); // V7-GATE: la música arranca SOLO acá (llegada a banda sonora) — play directo si ready, si no pendingPlay
       revealPlayer(); // v2: entrar al slide también re-revela un player colapsado (intención del usuario)
     }
     // V2-EMBED: el recuadro grande SOLO en su slider — toggle SIMÉTRICO (entra Y sale, Pitfall 10).

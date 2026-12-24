@@ -41,7 +41,7 @@ initStkv(); // V6-STICK: stickers interactivos (click → dispararSfx + is-glitc
 initBoards();
 // 6) banda sonora bajo el embed (V3-BANDA: activa oEmbed + guardadas clickeables, slots estáticos)
 initBanda(state);
-// 7) Welcome Gate AL FINAL: ya está todo listo detrás; su click → requestPlay()
+// 7) Welcome Gate AL FINAL: entrada UI — la música arranca al llegar al slide banda sonora (V7-GATE)
 initGate();
 
 // ── Selector provisional de playlists (MUS-03/04). UI definitiva: Phase 2. Sin alert/confirm nativos. ──
