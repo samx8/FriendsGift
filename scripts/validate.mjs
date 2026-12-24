@@ -869,7 +869,7 @@ await check('pwa:dist-artifacts', ['dist/sw.js'], () => {
   assert.ok(walk('dist', ['.js']).filter((f) => f.rel.startsWith('dist/workbox-')).length >= 1, 'dist/: falta el runtime workbox-*.js');
   assert.ok(sw.includes('img/bg/dookie.jpg'), 'dist/sw.js: el precache NO manifiesta los fondos locales (build sin el globPatterns v6 o dist rancio)');
   assert.ok(existsSync(join(ROOT, 'dist/img/bg/dookie.jpg')) && existsSync(join(ROOT, 'dist/img/stickers/billie.png')), 'dist/: public/img NO viajó al build (Vite copia public/ as-is)');
-  assert.ok(existsSync(join(ROOT, 'dist/img/stickers/chico-gafas.png')), 'dist/: falta el sticker die-cut en el dist');
+  assert.ok(existsSync(join(ROOT, 'dist/img/stickers/gerard.png')), 'dist/: falta el sticker die-cut en el dist');
 });
 
 // ── 13. Criterio de éxito #1: dist de UN solo HTML (file://) ──────────────────────
@@ -1463,7 +1463,7 @@ await check('v6stkv:unit', ['src/views/stickerCore.js'], async () => {
   // registro congelado: EXACTO 5 stickers, ids/srcs/posiciones en el orden LOCKED de idea v6
   assert.strictEqual(stkv.STICKERS_V6.length, 5, 'EXACTO 5 stickers (los 5 assets de la idea v6)');
   assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.id), ['billie', 'kira', 'chico-gafas', 'chica-bate', 'dallon'], 'orden congelado del registro');
-  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.src), ['img/stickers/billie.png', 'img/stickers/kira.png', 'img/stickers/chico-gafas.png', 'img/stickers/chica-bate.png', 'img/stickers/dallon.webp'], 'srcs EXACTOS de los assets (commit 3858ab3)');
+  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.src), ['img/stickers/billie.png', 'img/stickers/kira.png', 'img/stickers/gerard.png', 'img/stickers/chica-bate.png', 'img/stickers/dallon.webp'], 'srcs EXACTOS de los assets (commit 3858ab3)');
   for (const s of stkv.STICKERS_V6) {
     assert.ok(existsSync(join(ROOT, 'public', s.src)), `asset del registro NO existe en public/: ${s.src} (la suite verifica los assets EN DISCO)`);
   }

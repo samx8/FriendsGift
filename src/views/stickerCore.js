@@ -11,7 +11,7 @@
 export const STICKERS_V6 = [
   { id: 'billie', clase: 'stkv-billie', src: 'img/stickers/billie.png', pos: 'stkv-pos-tr', dieCut: false },
   { id: 'kira', clase: 'stkv-kira', src: 'img/stickers/kira.png', pos: 'stkv-pos-tl', dieCut: false },
-  { id: 'chico-gafas', clase: 'stkv-chico-gafas', src: 'img/stickers/chico-gafas.png', pos: 'stkv-pos-bl', dieCut: true },
+  { id: 'chico-gafas', clase: 'stkv-chico-gafas', src: 'img/stickers/gerard.png', pos: 'stkv-pos-bl', dieCut: true },
   { id: 'chica-bate', clase: 'stkv-chica-bate', src: 'img/stickers/chica-bate.png', pos: 'stkv-pos-mr', dieCut: false },
   { id: 'dallon', clase: 'stkv-dallon', src: 'img/stickers/dallon.webp', pos: 'stkv-pos-br', dieCut: false },
 ];
