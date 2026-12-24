@@ -45,3 +45,8 @@
   .photo-card:hover, .note-card:hover, .clear-actions button:hover,
   #welcome-gate:hover h1 { transform: none; }
 }
+
+/* V7-EMBED: handle de la ventana playlist (touch-action FUERA de player.css: el check player:drag
+   exige EXACTAMENTE 1 touch-action ahí — solo el handle del player roba el swipe) */
+.embed-drag-handle { cursor: grab; touch-action: none; }
+.embed-drag-handle:active { cursor: grabbing; }

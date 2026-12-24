@@ -206,7 +206,7 @@
        Cambiar de vista jamás toca este subárbol. Colapsar = clase CSS, nunca remover/reparentar.
        V3-DRAG: la ventana XP con title-bar es el HANDLE de drag (drag.js mueve el HOST con
        transform — el iframe jamás se recrea/reparenta). -->
-  <aside class="player-layer">
+  <aside class="player-layer embed-hidden">
     <div class="player-panel cardboard punk-window">
       <div class="punk-title-bar player-drag-handle">
         <span class="punk-title-bar-text">♪ LA BANDA SONORA — ARRASTRÁME</span>
@@ -246,6 +246,15 @@
       </div>
     </div>
   </aside>
+  <!-- V7-EMBED: ventana SEPARADA (solo slide banda sonora) que MUESTRA la playlist de Spotify.
+       iframe PLANO display-only: sin autoplay jamas (el audio vive en el iframe del player, oculto y vivo, R2).
+       Draggable por su title bar (embedDrag.js), posicion persistida punk:v1:embedPos. -->
+  <div class="embed-layer" aria-label="Playlist de Spotify">
+    <div class="embed-panel cardboard punk-window">
+      <div class="punk-title-bar embed-drag-handle"><span class="punk-title-bar-text">LA BANDA — PLAYLIST</span><span class="punk-title-bar-controls" aria-hidden="true"><span></span><span></span><span></span></span></div>
+      <div class="punk-window-body embed-body"><iframe id="embed-display" title="Playlist de Spotify" loading="lazy" width="352" height="352" allow="encrypted-media"></iframe></div>
+    </div>
+  </div>
 
   <!-- V5-NOTE: la ♪ es HERMANA del aside (jamás descendiente): el HOST lleva transform del drag y un
        position:fixed dentro se anclaría AL HOST (flotaría con el drag). Pineada al viewport en v5.css.

@@ -4,6 +4,7 @@ import { DEFAULT_PLAYLIST_URL } from '../config.js';
 import { normalizePlaylistId, playlistUri } from './normalize.js';
 import { load, save } from '../storage.js';
 import { requestLoad } from '../player/playerLayer.js';
+import { setEmbedPlaylist } from '../player/embedWindow.js'; // V7-EMBED: la ventana muestra la playlist activa
 
 function estadoDefault() {
   return { activeId: normalizePlaylistId(DEFAULT_PLAYLIST_URL), defaultId: normalizePlaylistId(DEFAULT_PLAYLIST_URL), saved: [] };

@@ -1,5 +1,4 @@
-/* Player raíz persistente (R2) — layout base. Colores vía var(--punk-*) de tokens.css (EST-01). */
-/* V4-Z (decisión 2026-12-23): la ventana flotante queda POR ENCIMA de la nav (#view-nav y #nav-arrows
+/* Player raíz persistente (R2) — layout base. Colores vía var(--punk-*) de tokens.css (EST-01). *//* V4-Z (decisión 2026-12-23): la ventana flotante queda POR ENCIMA de la nav (#view-nav y #nav-arrows
    z-60) — y el HOST (franja fija full-height) NO captura clicks (solo la ventana y la ♪ re-habilitan):
    el strip vacío deja pasar flechas/nav/contenido — jamás bloquea la navegación (móvil incluido). */
 .player-layer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 65; pointer-events: none; display: flex; align-items: stretch; gap: 8px; }
@@ -140,3 +139,16 @@ body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-event
 .player-card { height: 0; min-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; }
 .player-layer.embed-hidden .player-card { height: auto; padding: 8px; }
 .player-layer.embed-hidden .player-embed-slot { height: 0; min-height: 0; aspect-ratio: auto; overflow: hidden; }
+
+/* ================ V7-EMBED: ventana aparte con la playlist de Spotify (display-only, sin autoplay) ================ */
+.embed-layer {
+  position: fixed; left: 0; top: 0; z-index: 63;
+  transform: translate3d(var(--embed-x, 460px), var(--embed-y, 0px), 0);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s ease, visibility 0s linear .25s;
+}
+.embed-layer.is-band-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .25s ease; }
+.embed-panel { width: min(380px, calc(100vw - 40px)); }
+.embed-body { padding: 8px; }
+.embed-body iframe { display: block; width: 100%; height: min(352px, calc(100vh - 220px)); border: 0; border-radius: 3px; background: var(--punk-charcoal); }
+@media (prefers-reduced-motion: reduce) { .embed-layer { transition: none; } }

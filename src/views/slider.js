@@ -81,15 +81,14 @@ export function initSlider() {
       requestPlay(); // V7-GATE: la música arranca SOLO acá (llegada a banda sonora) — play directo si ready, si no pendingPlay
       revealPlayer(); // v2: entrar al slide también re-revela un player colapsado (intención del usuario)
     }
-    // V2-EMBED: el recuadro grande SOLO en su slider — toggle SIMÉTRICO (entra Y sale, Pitfall 10).
-    // Clase ortogonal .embed-hidden (hecho de navegación), jamás display:none (R2: el iframe vive).
-    const layer = document.querySelector('.player-layer');
-    if (layer) {
-      const esSpotify = current === spotifyPos;
-      layer.classList.toggle('embed-hidden', !esSpotify);
-      // V4-FULL: el contenedor reserva margen SOLO en el slide banda sonora (embed grande lo necesita)
-      cont.classList.toggle('view-embedded', esSpotify);
-    }
+    // V7-CARD: el reproductor MANTIENE la card punk SIEMPRE (el swap al embed crudo bugeaba).
+    // .embed-hidden queda permanente desde el HTML; el iframe vive oculto (R2) y el audio sigue.
+    const esSpotify = current === spotifyPos;
+    // V7-EMBED: la playlist de Spotify vive en su VENTANA APARTE (visible SOLO en banda sonora)
+    const embedCapa = document.querySelector('.embed-layer');
+    if (embedCapa) embedCapa.classList.toggle('is-band-on', esSpotify);
+    // V4-FULL: el contenedor reserva margen SOLO en el slide banda sonora (la ventana del player lo necesita)
+    cont.classList.toggle('view-embedded', esSpotify);
     // V3-P5: wipe de transición entre slides (panes estáticos + animación transform-only en p5.css).
     // Reflow para reiniciar la animación (patrón anti clase-zombi del proyecto).
     const wipe = document.getElementById('punk-wipe');

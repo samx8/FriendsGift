@@ -6,6 +6,8 @@ import { initPlayerLayer } from './player/playerLayer.js';
 import { initGate } from './player/gate.js';
 import { initCollapse } from './player/collapse.js';
 import { initPlayerDrag } from './player/drag.js';
+import { initEmbedWindow } from './player/embedWindow.js'; // V7-EMBED: ventana playlist display-only
+import { initEmbedDrag } from './player/embedDrag.js'; // V7-EMBED: arrastrable como el player
 import { initSfx } from './player/sfx.js'; // V4-NAV: toggle del SFX de navegación (el disparo lo hace slider.js)
 import { initSlider } from './views/slider.js';
 import { initBoards } from './views/boards/boards.js';
@@ -35,6 +37,8 @@ initPlayerLayer(state.activeId ? playlistUri(state.activeId) : null);
 // 3) colapso persistido — aplicar MIENTRAS el gate cubre la pantalla (sin FOUC)
 initCollapse();
 initPlayerDrag(); // V3-DRAG: clamp de boot del player (posición persistida punk:v1:playerPos)
+initEmbedWindow(state.activeId); // V7-EMBED: la playlist visible en su ventana propia (sin autoplay)
+initEmbedDrag(); // V7-EMBED: posicion persistida punk:v1:embedPos
 // 4) sliders de contenido (nav botones/dots/teclado/swipe + fotos + reveal del player en la vista 5)
 initSlider();
 initSfx(); // V4-NAV: wiring del toggle de sonido (el AudioContext es LAZY en el primer disparo post-gate)

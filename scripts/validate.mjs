@@ -768,7 +768,8 @@ await check('embed:css-only', ['src/player/playerCard.js'], () => {
   }
   assert.strictEqual(count(css, 'display: none'), 0, 'PROHIBIDO display:none en player.css (el iframe del embed jamás se display:none — R2)');
   const js = read('src/views/slider.js');
-  assert.ok(/toggle\('embed-hidden',\s*!/.test(js), "slider.js: toggle SIMÉTRICO classList.toggle('embed-hidden', !esSpotify) dentro de show() (Pitfall 10: una sola dirección = recuadro invisible para siempre)");
+  assert.ok(!/toggle\('embed-hidden'/.test(js), 'slider.js: el swap embed/card quedo en el PASADO (V7-CARD: el reproductor mantiene la card punk SIEMPRE - el iframe vive oculto y el audio sigue)');
+  assert.ok(/\.embed-layer/.test(js) && /is-band-on/.test(js), 'slider.js: la ventana de playlist aparte se muestra SOLO en banda sonora (toggle is-band-on simetrico)');
 });
 
 // player:card — V2-PLAYER (gate: playerCard.js, plan 01-03)
