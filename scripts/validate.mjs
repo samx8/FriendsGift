@@ -1586,8 +1586,8 @@ await check('v6stkv:wire', ['src/views/stickers.js'], async () => {
   assert.strictEqual(count(js, 'AudioContext'), 0, 'PROHIBIDO AudioContext en stickers.js (el sistema LAZY vive en sfx.js)');
   assert.ok(js.includes("querySelectorAll('.stkv')") || js.includes('querySelectorAll(".stkv")'), 'stickers.js: consulta la banda .stkv');
   assert.ok(/if \(!\w+\.length\) return/.test(js), 'stickers.js: guard no-op honesto (sin slots → jamás rompe el boot)');
-  assert.ok(js.includes("classList.add('is-glitch')"), "stickers.js: el click agrega .is-glitch (glitch/jump de v6.css)");
-  assert.ok(js.includes("classList.remove('is-glitch')"), 'stickers.js: la clase glitch se limpia');
+  assert.ok(js.includes("classList.add('is-glitch', 'is-wobbling')"), 'stickers.js: el click agrega glitch + wobble grande (V7-MOVE: en touch no hay hover, el movimiento vive en el click)');
+  assert.ok(js.includes("classList.remove('is-glitch', 'is-wobbling')"), "stickers.js: las clases de movimiento se limpian (glitch + wobble)");
   assert.ok(js.includes('animationend'), 'stickers.js: limpieza en animationend (patrón slider.js nav05)');
   assert.ok(js.includes('animationcancel'), 'stickers.js: limpieza también en animationcancel (tab/interrupción)');
   assert.strictEqual(count(js, 'appendChild') + count(js, 'innerHTML') + count(js, 'removeChild') + count(js, 'createElement'), 0, 'mus05: stickers.js JAMÁS genera DOM (slots estáticos, wiring class-only)');

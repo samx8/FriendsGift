@@ -38,6 +38,16 @@
 /* Glitch/jump post-click: clase .is-glitch que el wiring (05-04) agrega y limpia en animationend.
    translate INDIVIDUAL (compone con el transform de posición) + opacity — feel punk discreto. */
 .stkv.is-glitch { animation: stkv-glitch .5s steps(2, jump-none); }
+/* V7-MOVE: wobble GRANDE disparado por CLICK — en touch no existe :hover (el wiggle no
+   dispara ahí); este es el movimiento principal del sticker en el celular. transform-only. */
+.stkv.is-wobbling { animation: stkv-wobble-hit .65s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes stkv-wobble-hit {
+  0%   { rotate: 0deg;   transform: scale(1) translateY(0); }
+  20%  { rotate: -12deg; transform: scale(1.16) translateY(-10px); }
+  45%  { rotate: 10deg;  transform: scale(1.1) translateY(-5px); }
+  70%  { rotate: -6deg;  transform: scale(1.06) translateY(-2px); }
+  100% { rotate: 0deg;   transform: scale(1) translateY(0); }
+}
 @keyframes stkv-glitch {
   0% { translate: 0 0; opacity: 1; }
   20% { translate: -6px 2px; opacity: .85; }
@@ -55,4 +65,8 @@
 /* Reduced-motion (vigente del proyecto): sin wiggle ni glitch. */
 @media (prefers-reduced-motion: reduce) {
   .stkv, .stkv:hover, .stkv.is-glitch { animation: none; transition: none; rotate: 0deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stkv.is-wobbling { animation: none; }
 }

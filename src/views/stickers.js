@@ -19,9 +19,9 @@ export function initStkv() {
     const clase = [...st.classList].find((c) => SFX_STICKERS[c]);
     st.addEventListener('click', () => {
       dispararSfxArchivo(SFX_STICKERS[clase] || null); // mp3 del personaje (variante al azar)
-      st.classList.add('is-glitch');
+      st.classList.add('is-glitch', 'is-wobbling'); // V7-MOVE: wobble grande (gana al glitch en la cascada)
     });
-    st.addEventListener('animationend', () => st.classList.remove('is-glitch'));
-    st.addEventListener('animationcancel', () => st.classList.remove('is-glitch'));
+    st.addEventListener('animationend', () => st.classList.remove('is-glitch', 'is-wobbling'));
+    st.addEventListener('animationcancel', () => st.classList.remove('is-glitch', 'is-wobbling'));
   });
 }
