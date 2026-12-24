@@ -77,7 +77,7 @@
   scroll-snap-type: x mandatory; padding-bottom: 8px;
 }
 .photo-strip figure, .dibujo-strip figure { scroll-snap-align: center; flex: 0 0 auto; margin: 0; }
-.photo-strip img, .dibujo-strip img { display: block; border: 2px solid var(--punk-white); } /* V7: mini borde */
+.photo-strip img, .dibujo-strip img { display: block; border: 2px solid var(--punk-white); width: 240px; height: 180px; object-fit: cover; object-position: center; } /* V7: mini borde */
 
 /* Captions zine: typewriter + rotación + tape de cinta en la esquina (pseudo-elemento estático) */
 .photo-card, .dibujo-card { position: relative; padding-top: 10px; }
