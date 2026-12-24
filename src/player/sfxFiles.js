@@ -22,7 +22,7 @@ export function dispararSfxArchivo(archivos) {
   ultimoPlay = ahora;
   try {
     const nombre = lista[Math.floor(Math.random() * lista.length)];
-    const audio = new Audio('/sfx/' + encodeURIComponent(nombre));
+    const audio = new Audio('sfx/' + encodeURIComponent(nombre));
     audio.volume = 0.55;
     const p = audio.play();
     if (p && typeof p.catch === "function") p.catch(() => {}); // autoplay denegado = silencio
