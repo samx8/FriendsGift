@@ -3,7 +3,7 @@
 // storage — importable desde Node/validate.mjs). El wiring class-only vive en stickers.js (05-04);
 // el HTML (5 slots estáticos) y la capa v6.css en 05-03.
 // Registro FIJO (decisión del usuario, idea-v6 item 2 — assets YA PREPARADOS commit 3858ab3):
-//   billie=tr · kira=tl · chico-gafas=bl die-cut (FONDO BLANCO OPAQUE) · chica-bate=mr · dallon=br
+//   billie=tr · kira=tl · chico-gafas(HERO)=bl die-cut · chica-bate=mr · dallon=br · gerard=ml
 // Posiciones en las zonas LIBRES verificadas (05-RESEARCH): jamás sobre texto, ♪, flechas, dots.
 
 // Registro congelado de los 5 stickers (orden = orden de los slots en index.html). pos = clase de
@@ -11,9 +11,10 @@
 export const STICKERS_V6 = [
   { id: 'billie', clase: 'stkv-billie', src: 'img/stickers/billie.png', pos: 'stkv-pos-tr', dieCut: false },
   { id: 'kira', clase: 'stkv-kira', src: 'img/stickers/kira.png', pos: 'stkv-pos-tl', dieCut: false },
-  { id: 'chico-gafas', clase: 'stkv-chico-gafas', src: 'img/stickers/gerard.png', pos: 'stkv-pos-bl', dieCut: true },
+  { id: 'chico-gafas', clase: 'stkv-chico-gafas', src: 'img/stickers/chico-gafas.png', pos: 'stkv-pos-bl', dieCut: true },
   { id: 'chica-bate', clase: 'stkv-chica-bate', src: 'img/stickers/chica-bate.png', pos: 'stkv-pos-mr', dieCut: false },
   { id: 'dallon', clase: 'stkv-dallon', src: 'img/stickers/dallon.webp', pos: 'stkv-pos-br', dieCut: false },
+  { id: 'gerard', clase: 'stkv-gerard', src: 'img/stickers/gerard.png', pos: 'stkv-pos-ml', dieCut: false }, // V7-SFX: 6to sticker (imagen del usuario)
 ];
 
 // Las 2 posiciones que se esconden en móvil <768px (LOCKED idea v6: esconder 1-2 — son los dos

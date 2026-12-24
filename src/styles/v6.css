@@ -17,6 +17,7 @@
 .stkv-pos-bl { position: absolute; left: 10px; bottom: 64px; }  /* POR ENCIMA de la ♪ (10 margen + 44 botón + 10 aire) */
 .stkv-pos-mr { position: absolute; right: 10px; top: calc(50% + 48px); }  /* POR DEBAJO de la flecha (top:50% ±32px) */
 .stkv-pos-br { position: absolute; right: 12px; bottom: 12px; }
+.stkv-pos-ml { position: absolute; left: 10px; top: calc(50% + 48px); }  /* V7-SFX: gerard — espejo de mr */
 /* Die-cut (LOCKED idea v6): chico-gafas es FONDO BLANCO OPAQUE — borde blanco + radius + sombra +
    rotación leve = sticker físico pegado. Los transparentes (billie, chica-bate, kira, dallon) flotan libres. */
 .stkv-diecut {

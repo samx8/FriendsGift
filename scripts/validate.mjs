@@ -1461,16 +1461,16 @@ await check('v5bg:offline', ['src/views/bg.js', 'src/views/bgCore.js', 'src/styl
 await check('v6stkv:unit', ['src/views/stickerCore.js'], async () => {
   const stkv = await import('../src/views/stickerCore.js');
   // registro congelado: EXACTO 5 stickers, ids/srcs/posiciones en el orden LOCKED de idea v6
-  assert.strictEqual(stkv.STICKERS_V6.length, 5, 'EXACTO 5 stickers (los 5 assets de la idea v6)');
-  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.id), ['billie', 'kira', 'chico-gafas', 'chica-bate', 'dallon'], 'orden congelado del registro');
-  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.src), ['img/stickers/billie.png', 'img/stickers/kira.png', 'img/stickers/gerard.png', 'img/stickers/chica-bate.png', 'img/stickers/dallon.webp'], 'srcs EXACTOS de los assets (commit 3858ab3)');
+  assert.strictEqual(stkv.STICKERS_V6.length, 6, 'EXACTO 6 stickers (5 de la idea v6 + gerard V7-SFX)');
+  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.id), ['billie', 'kira', 'chico-gafas', 'chica-bate', 'dallon', 'gerard'], 'orden congelado del registro');
+  assert.deepStrictEqual(stkv.STICKERS_V6.map((s) => s.src), ['img/stickers/billie.png', 'img/stickers/kira.png', 'img/stickers/chico-gafas.png', 'img/stickers/chica-bate.png', 'img/stickers/dallon.webp', 'img/stickers/gerard.png'], 'srcs EXACTOS de los assets (commit 3858ab3)');
   for (const s of stkv.STICKERS_V6) {
     assert.ok(existsSync(join(ROOT, 'public', s.src)), `asset del registro NO existe en public/: ${s.src} (la suite verifica los assets EN DISCO)`);
   }
   assert.deepStrictEqual(stkv.STICKERS_V6.filter((s) => s.dieCut).map((s) => s.id), ['chico-gafas'], 'SOLO chico-gafas die-cut (FONDO BLANCO OPAQUE — LOCKED idea v6)');
   const poses = stkv.STICKERS_V6.map((s) => s.pos);
-  assert.strictEqual(new Set(poses).size, 5, 'posiciones ÚNICAS (5 posiciones distintas en zonas libres)');
-  assert.deepStrictEqual([...poses].sort(), ['stkv-pos-bl', 'stkv-pos-br', 'stkv-pos-mr', 'stkv-pos-tl', 'stkv-pos-tr'], 'las 5 posiciones de la idea (bl/br/mr/tl/tr)');
+  assert.strictEqual(new Set(poses).size, 6, 'posiciones ÚNICAS (6 posiciones distintas en zonas libres)');
+  assert.deepStrictEqual([...poses].sort(), ['stkv-pos-bl', 'stkv-pos-br', 'stkv-pos-ml', 'stkv-pos-mr', 'stkv-pos-tl', 'stkv-pos-tr'], 'las 6 posiciones (bl/br/ml/mr/tl/tr)');
   for (const p of stkv.OCULTOS_EN_MOBILE) {
     assert.ok(poses.includes(p), `posición oculta en móvil ${p} no existe en el registro`);
   }
@@ -1507,7 +1507,7 @@ await check('v6stkv:layer', ['src/styles/v6.css'], async () => {
   assert.ok(iToggle !== -1 && iToggle < capa, `index.html: la capa stkv va DESPUÉS del botón ♪ (toggle=${iToggle}, capa=${capa})`);
   // EXACTO 5 slots estáticos (mus05: jamás generados por JS)
   const slots = (html.match(/<img class="stkv /g) || []).length;
-  assert.strictEqual(slots, 5, `index.html: EXACTO 5 slots <img class="stkv …"> (hay ${slots})`);
+  assert.strictEqual(slots, 6, `index.html: EXACTO 6 slots <img class="stkv …"> (hay ${slots})`);
   // cada slot lleva las clases EXACTAS del registro + src del asset + atributos decorativos
   for (const s of stkv.STICKERS_V6) {
     assert.ok(html.includes(`src="${s.src}"`), `index.html: falta el slot con src="${s.src}"`);
@@ -1515,7 +1515,7 @@ await check('v6stkv:layer', ['src/styles/v6.css'], async () => {
     if (s.dieCut) assert.ok(html.includes(`class="stkv ${s.clase} ${s.pos} stkv-diecut"`), 'index.html: die-cut como clase MODIFICADORA en el slot de chico-gafas');
   }
   const tags = html.match(/<img class="stkv [^>]*>/g) || [];
-  assert.strictEqual(tags.length, 5, 'los 5 slots son <img> completos');
+  assert.strictEqual(tags.length, 6, 'los 6 slots son <img> completos');
   for (const t of tags) {
     assert.ok(t.includes('aria-hidden="true"'), `sticker SIN aria-hidden="true": ${t.slice(0, 90)}`);
     assert.ok(t.includes('tabindex="-1"'), `sticker SIN tabindex="-1" (decorativo, no focuseable): ${t.slice(0, 90)}`);
@@ -1597,7 +1597,7 @@ await check('v6stkv:wire', ['src/views/stickers.js'], async () => {
   assert.ok(idxSw !== -1 && idxSw > idxV6, 'main.js: el registro del SW corre al final del bloque de imports (v6 antes de sw)');
   assert.ok(main.includes("from './views/stickers.js'") && main.includes('initStkv('), 'main.js: initStkv importado Y llamado en el boot');
   // index.html — re-afirmación en profundidad: la capa existe y tiene los 5 slots del registro
-  assert.strictEqual((html.match(/<img class="stkv /g) || []).length, 5, 'index.html: los 5 slots siguen presentes (defensa del wiring)');
+  assert.strictEqual((html.match(/<img class="stkv /g) || []).length, 6, 'index.html: los 6 slots siguen presentes (defensa del wiring)');
   for (const s of stkv.STICKERS_V6) {
     assert.ok(html.includes(`src="${s.src}"`), `index.html: falta el slot con src="${s.src}" (el wiring consulta la banda entera)`);
   }

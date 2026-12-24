@@ -6,9 +6,10 @@ import { dispararSfxArchivo } from '../player/sfxFiles.js';
 const SFX_STICKERS = {
   'stkv-billie': ['billie joe.mp3'],
   'stkv-kira': ['killer queen.mp3'],
-  'stkv-chico-gafas': ['gerard1.mp3', 'gerard2.mp3'],
+  'stkv-chico-gafas': ['aubrey1.mp3', 'aubrey2.mp3'], // chico-gafas = HERO: suena Aubrey (decisión del usuario)
   'stkv-chica-bate': ['aubrey1.mp3', 'aubrey2.mp3'],
   'stkv-dallon': ['Dallon1.mp3', 'Dallon2.mp3'],
+  'stkv-gerard': ['gerard1.mp3', 'gerard2.mp3'],
 };
 
 export function initStkv() {
