@@ -8,7 +8,7 @@
 // El JS SOLO setea atributos/textContent/estilos-inline sobre slots ESTÁTICOS del index.html (mus05).
 import { resolveMeta, CARATULA_PUNK } from './trackMeta.js';
 import { goToSpotify } from '../views/slider.js';
-import { seekSeconds, pickRandomTrack, trackVecino } from './seekCore.js';
+import { seekSeconds, pickRandomTrack, trackVecino, idDeUri } from './seekCore.js';
 import { trackInicialDe, uriDeTrack } from './playerV4.js'; // V4-TRACK: boot track[0] + shuffle id conocido
 import TRACKS_IDS from '../data/playlist-tracks.json' with { type: 'json' }; // cache del sync prebuild (V3-SYNC, plan 02-01)
 
@@ -111,7 +111,7 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
     if (!TRACKS_IDS.length) random.setAttribute('aria-disabled', 'true'); // lista vacía → no-op honesto
     random.addEventListener('click', () => {
       if (!TRACKS_IDS.length) return;
-      const id = pickRandomTrack(TRACKS_IDS);
+      const id = pickRandomTrack(TRACKS_IDS, Math.random, idDeUri(ultimaUri)); // V7-FIX: jamas repetir el tema en curso
       // V4-TRACK: el shuffle CONOCE su track — nombre+carátula al instante vía oEmbed
       // (el playback_started después confirma con el playingURI real; el dedupe por URI evita el doble fetch).
       const uriRandom = uriDeTrack(id);

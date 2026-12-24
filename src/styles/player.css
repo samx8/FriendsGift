@@ -148,7 +148,7 @@ body.player-offline .player-card { opacity: 0; visibility: hidden; pointer-event
   transition: opacity .25s ease, visibility 0s linear .25s;
 }
 .embed-layer.is-band-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .25s ease; }
-.embed-panel { width: min(380px, calc(100vw - 40px)); }
+.embed-panel { width: min(540px, calc(100vw - 40px)); }
 .embed-body { padding: 8px; }
-.embed-body iframe { display: block; width: 100%; height: min(352px, calc(100vh - 220px)); border: 0; border-radius: 3px; background: var(--punk-charcoal); }
+.embed-body iframe { display: block; width: 100%; height: min(620px, calc(100vh - 200px)); border: 0; border-radius: 3px; background: var(--punk-charcoal); }
 @media (prefers-reduced-motion: reduce) { .embed-layer { transition: none; } }

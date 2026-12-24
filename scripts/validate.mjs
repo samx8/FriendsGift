@@ -154,7 +154,7 @@ await check('mus05:player-static', ['src/player/playerLayer.js', 'index.html'], 
   const html = read('index.html');
   const iMain = html.indexOf('<main id="view-container"');
   const iMainEnd = html.indexOf('</main>');
-  const iAside = html.indexOf('<aside class="player-layer"');
+  const iAside = html.indexOf('<aside class="player-layer');
   assert.ok(iMain !== -1 && iMainEnd !== -1 && iAside !== -1, 'index.html: faltan #view-container o .player-layer');
   assert.ok(iMain < iMainEnd && iMainEnd < iAside, `R2: .player-layer debe ser HERMANO posterior de #view-container (main=${iMain}, cierre=${iMainEnd}, aside=${iAside})`);
   assert.ok(html.includes('id="embed-iframe"'), 'index.html: falta id="embed-iframe" (host del embed)');
@@ -1344,7 +1344,7 @@ await check('v5note:pin', ['src/styles/v5.css'], () => {
   const main = read('src/main.js');
   const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, '');
   // Estructura: la ♪ es HERMANA POSTERIOR del aside (jamás descendiente del HOST con transform del drag)
-  const iAside = html.indexOf('<aside class="player-layer"');
+  const iAside = html.indexOf('<aside class="player-layer');
   const iAsideEnd = html.indexOf('</aside>');
   const iToggle = html.indexOf('class="player-toggle"');
   assert.ok(iAside !== -1 && iAside < iAsideEnd && iAsideEnd < iToggle, `index.html: la ♪ debe ser HERMANA POSTERIOR del aside (aside=${iAside}, cierre=${iAsideEnd}, toggle=${iToggle}) — position:fixed dentro del HOST transformado se ancla AL HOST (04-RESEARCH Pitfall 1)`);

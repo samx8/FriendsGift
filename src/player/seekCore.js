@@ -15,9 +15,18 @@ export function seekSeconds({ positionMs, durationMs, delta }) {
 
 // Track aleatorio del JSON del sync (V3-SYNC). rand inyectable para el unit. Lista vacía / no-array
 // → null (no-op honesto: el botón queda deshabilitado en la UI, jamás finge comportamiento).
-export function pickRandomTrack(ids, rand = Math.random) {
+// V7-FIX: id de 22 chars desde una URI spotify:track:ID (o null)
+export function idDeUri(uri) {
+  return typeof uri === 'string' ? (uri.match(/[A-Za-z0-9]{22}(?![A-Za-z0-9])/) || [])[0] : null;
+}
+
+// V7-FIX: excludeId = el track ACTUAL (ultimaUri) - sin esto el azar podia repetir el tema en
+// curso (loadEntity al mismo track = nada perceptible = el usuario clickeaba 2 veces).
+export function pickRandomTrack(ids, rand = Math.random, excludeId = null) {
   if (!Array.isArray(ids) || ids.length === 0) return null;
-  return ids[Math.floor(rand() * ids.length)];
+  const resto = excludeId ? ids.filter((x) => x !== excludeId) : ids;
+  if (resto.length === 0) return null; // lista de 1 = sin alternativa honesta
+  return resto[Math.floor(rand() * resto.length)];
 }
 
 // Track vecino para next/prev (wrap-around). uri actual (playingURI 'spotify:track:ID') → índice en
@@ -26,7 +35,7 @@ export function pickRandomTrack(ids, rand = Math.random) {
 export function trackVecino(uri, ids, dir) {
   if (!Array.isArray(ids) || ids.length === 0) return null;
   const paso = dir >= 0 ? 1 : -1;
-  const id = typeof uri === 'string' ? (uri.match(/[A-Za-z0-9]{22}(?![A-Za-z0-9])/) || [])[0] : null;
+  const id = idDeUri(uri);
   const i = id ? ids.indexOf(id) : -1;
   if (i === -1) return paso > 0 ? ids[0] : ids[ids.length - 1];
   return ids[(i + paso + ids.length) % ids.length];
