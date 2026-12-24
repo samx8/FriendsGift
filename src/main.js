@@ -13,7 +13,8 @@ import { initSlider } from './views/slider.js';
 import { initBoards } from './views/boards/boards.js';
 import { initBanda } from './playlists/banda.js';
 import { initStkv } from './views/stickers.js';
-import { initParallax } from './views/parallax.js'; // V7-PARALLAX: fondos que siguen al mouse // V6-STICK: click → SFX sistema + glitch (wiring class-only)
+import { initParallax } from './views/parallax.js';
+import { initLightbox } from './views/lightbox.js'; // V7: zoom de fotos/dibujos // V7-PARALLAX: fondos que siguen al mouse // V6-STICK: click → SFX sistema + glitch (wiring class-only)
 import { playlistUri } from './playlists/normalize.js';
 import './styles/player.css';
 import './styles/shell.css';
@@ -43,6 +44,7 @@ initEmbedDrag(); // V7-EMBED: posicion persistida punk:v1:embedPos
 initSlider();
 initSfx(); // V4-NAV: wiring del toggle de sonido (el AudioContext es LAZY en el primer disparo post-gate)
 initStkv(); // V6-STICK: stickers interactivos (click → dispararSfx + is-glitch — LAZY post-gate por el sistema)
+initLightbox(); // V7: zoom de fotos/dibujos
 initParallax(); // V7-PARALLAX: fondos que siguen al mouse (solo listeners + rAF, pasivo)
 // 5) tableros grafiti + notas (canvas/notas wiring toggle-only — el guard NAV-03 ya cubre canvas/textarea)
 initBoards();

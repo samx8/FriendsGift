@@ -40,7 +40,7 @@
 /* ── Opt-out reduced-motion (obligatorio: hay transitions acá arriba) ── */
 @media (prefers-reduced-motion: reduce) {
   #view-nav > button, #playlist-form button, .photo-card, .note-card,
-  .player-toggle, .clear-actions button, .view-continue, #welcome-gate h1 { transition: none; }
+  .player-toggle, .clear-actions button, .view-continue, .photo-card, .dibujo-card, #welcome-gate h1 { transition: none; }
   #view-nav > button:hover, #playlist-form button:hover, #playlist-form button:active,
   .photo-card:hover, .note-card:hover, .clear-actions button:hover,
   #welcome-gate:hover h1 { transform: none; }

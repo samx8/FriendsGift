@@ -18,20 +18,16 @@ const punkFoto = (label) => 'data:image/svg+xml,' + encodeURIComponent(
   `<text x="240" y="180" text-anchor="middle" fill="#f2efe9" font-size="26" font-family="monospace" transform="rotate(-3 240 180)">${label}</text>` +
   `</svg>`);
 export const DEFAULT_PHOTOS = [
-  { src: punkFoto('FOTO 1 — pegá tu foto acá'), caption: 'la primera vez que...', alt: 'Foto 1 pendiente' },
-  { src: punkFoto('FOTO 2 — pegá tu foto acá'), caption: 'ese recital que...', alt: 'Foto 2 pendiente' },
-  { src: punkFoto('FOTO 3 — pegá tu foto acá'), caption: 'remera pintada a mano...', alt: 'Foto 3 pendiente' },
-  { src: punkFoto('FOTO 4 — pegá tu foto acá'), caption: 'el muro del ensayo...', alt: 'Foto 4 pendiente' },
-  { src: punkFoto('FOTO 5 — pegá tu foto acá'), caption: 'afiche de la primera...', alt: 'Foto 5 pendiente' },
-  { src: punkFoto('FOTO 6 — pegá tu foto acá'), caption: 'nosotros, ruidosos...', alt: 'Foto 6 pendiente' },
+  { src: 'img/fotos/foto1.jpg', alt: 'Foto 1' },
+  { src: 'img/fotos/foto2.jpg', alt: 'Foto 2' },
+  { src: 'img/fotos/foto3.jpg', alt: 'Foto 3' },
+  { src: 'img/fotos/foto4.jpg', alt: 'Foto 4' },
 ];
 
 // V7: dibujos de Ale para la ventana DIBUJOS ENERGY (slide fotos) — pegá las imágenes acá
 export const DEFAULT_DIBUJOS = [
-  { src: punkFoto('DIBUJO 1 - pegá tu dibujo acá'), caption: 'el dibujito de navidad pasada...', alt: 'Dibujo 1 pendiente' },
-  { src: punkFoto('DIBUJO 2 - pegá tu dibujo acá'), caption: 'el de la guitarra...', alt: 'Dibujo 2 pendiente' },
-  { src: punkFoto('DIBUJO 3 - pegá tu dibujo acá'), caption: 'nosotros dos...', alt: 'Dibujo 3 pendiente' },
-  { src: punkFoto('DIBUJO 4 - pegá tu dibujo acá'), caption: 'el que hiciste en el rato libre...', alt: 'Dibujo 4 pendiente' },
-  { src: punkFoto('DIBUJO 5 - pegá tu dibujo acá'), caption: 'cualquier garabato lindo...', alt: 'Dibujo 5 pendiente' },
-  { src: punkFoto('DIBUJO 6 - pegá tu dibujo acá'), caption: 'el próximo que hagas...', alt: 'Dibujo 6 pendiente' },
+  { src: 'img/dibujos/dibujo1.jpg', alt: 'Dibujo 1' },
+  { src: 'img/dibujos/dibujo2.jpg', alt: 'Dibujo 2' },
+  { src: 'img/dibujos/dibujo3.jpg', alt: 'Dibujo 3' },
+  { src: 'img/dibujos/dibujo4.jpg', alt: 'Dibujo 4' },
 ];

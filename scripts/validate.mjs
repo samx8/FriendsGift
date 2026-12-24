@@ -338,8 +338,8 @@ await check('nav07:photos', ['src/styles/slides.css', 'index.html', 'src/config.
   const nLazy = count(html, 'loading="lazy"');
   assert.ok(nLazy >= 6, `index.html: se esperaban ≥6 <img loading="lazy"> — encontradas: ${nLazy}`);
   assert.ok(html.includes('<figure'), 'index.html: faltan elementos figure en el carrusel');
-  assert.strictEqual(count(html, 'class="photo-card"'), 6, `deben existir exactamente 6 figures .photo-card — encontradas: ${count(html, 'class="photo-card"')}`);
-  assert.strictEqual(count(html, 'class="dibujo-card"'), 6, 'deben existir exactamente 6 figures .dibujo-card (ventana DIBUJOS ENERGY)');
+  assert.strictEqual(count(html, 'class="photo-card"'), 4, `deben existir exactamente 6 figures .photo-card — encontradas: ${count(html, 'class="photo-card"')}`);
+  assert.strictEqual(count(html, 'class="dibujo-card"'), 4, 'deben existir exactamente 4 figures .dibujo-card (ventana DIBUJOS ENERGY)');
   const cfg = read('src/config.js');
   assert.ok(cfg.includes('export const DEFAULT_PHOTOS'), 'config.js: falta export const DEFAULT_PHOTOS');
   assert.ok(cfg.includes('PEGÁ ACÁ TUS FOTOS'), 'config.js: falta el comentario prominente PEGÁ ACÁ TUS FOTOS');

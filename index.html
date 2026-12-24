@@ -135,23 +135,19 @@
         <div class="punk-window fotos-win"><div class="punk-title-bar"><span class="punk-title-bar-text">FOTOS</span><span class="punk-title-bar-controls" aria-hidden="true"><span></span><span></span><span></span></span></div>
         <div class="punk-window-body fotos-win-body">
 <div class="photo-strip">
-          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
+          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
+          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
+          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
+          <figure class="photo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
         </div>
         </div></div>
         <div class="punk-window fotos-win dibujos-win"><div class="punk-title-bar"><span class="punk-title-bar-text">DIBUJOS ENERGY</span><span class="punk-title-bar-controls" aria-hidden="true"><span></span><span></span><span></span></span></div>
         <div class="punk-window-body fotos-win-body">
 <div class="photo-strip dibujo-strip">
-          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
-          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"><figcaption></figcaption></figure>
+          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
+          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
+          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
+          <figure class="dibujo-card"><img alt="" loading="lazy" width="480" height="360"></figure>
         </div>
         </div></div>
         <button type="button" class="view-continue" aria-label="Continuar al siguiente slider">continuar →</button>
@@ -304,6 +300,8 @@
     <img class="stkv stkv-gerard stkv-pos-ml" src="img/stickers/gerard.png" alt="" aria-hidden="true" tabindex="-1" draggable="false">
   </div>
 
+  <!-- V7-LIGHTBOX: zoom punk de fotos/dibujos (click en la card abre, click/Esc cierra) -->
+  <div id="foto-lightbox" hidden><img alt=""></div>
   <!-- GRAF-05: overlay punk de confirmación (a nivel body: los position:fixed dentro de .view
        se comportan mal mientras la animación glitch aplica transform al ancestro) -->
   <div id="clear-overlay" role="dialog" aria-modal="true" aria-labelledby="clear-title" hidden>
