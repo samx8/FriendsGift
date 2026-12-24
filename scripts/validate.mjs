@@ -1268,14 +1268,16 @@ await check('v4nav:arrows', ['src/player/sfx.js'], () => {
 });
 
 // v4sfx:wire — V4-NAV (wiring WebAudio: contexto LAZY post-gate + toggle persistido punk:v1:sfx + jamás lanza)
-await check('v4sfx:wire', ['src/player/sfx.js', 'src/player/sfxCore.js'], () => {
+await check('v4sfx:wire', ['src/player/sfx.js', 'src/player/sfxFiles.js', 'src/player/sfxCore.js'], () => {
   const js = read('src/player/sfx.js');
-  assert.ok(js.includes("from './sfxCore.js'"), 'sfx.js: falta el import del núcleo puro (esSfxOn/notasSfx/gananciaEn)');
-  assert.strictEqual(count(js, 'new AudioContext('), 0, 'sfx.js: AudioContext directo = crea el contexto al importar (autoplay bloqueado) — usar alias LAZY dentro del disparo');
-  assert.ok(js.includes('new AC()'), 'sfx.js: el AudioContext se crea LAZY (new AC() dentro de la función — Pitfall 3 del research)');
-  assert.ok(js.includes('resume()') && js.includes("state === 'suspended'"), 'sfx.js: falta el resume del contexto suspendido (autoplay post-gate)');
-  assert.ok(js.includes("'sfx'") && js.includes('load(') && js.includes('save(') && js.includes('esSfxOn'), "sfx.js: el toggle debe persistir en punk:v1:sfx (load/save con coerce esSfxOn)");
-  assert.ok(count(js, 'try') >= 2 && count(js, 'catch') >= 2, 'sfx.js: falta try/catch (el SFX jamás rompe la navegación)');
+  const files = read('src/player/sfxFiles.js');
+  assert.ok(js.includes("from './sfxFiles.js'"), 'sfx.js: delega en sfxFiles (V7-SFX: sonidos = mp3 del repo)');
+  assert.ok(!js.includes('AudioContext') && !files.includes('AudioContext'), 'PROHIBIDO AudioContext (V7-SFX: archivos, no sintetizador)');
+  assert.ok(js.includes("closest('button')") || js.includes('closest("button")'), 'sfx.js: delegación global — TODO botón suena persona-select');
+  assert.ok(js.includes("'sfx'") && js.includes('load(') && js.includes('save(') && js.includes('esSfxOn'), 'toggle persistido punk:v1:sfx (load/save con coerce esSfxOn)');
+  assert.ok(files.includes('new Audio('), 'sfxFiles.js: new Audio dentro del disparo (LAZY post-gesto)');
+  assert.ok(files.includes('esSfxOn'), 'sfxFiles.js: respeta el toggle punk:v1:sfx');
+  assert.ok(files.includes('catch'), 'sfxFiles.js: jamás lanza (catch)');
   const main = read('src/main.js');
   assert.ok(main.includes("from './player/sfx.js'"), 'main.js: falta el import del wiring del SFX');
 });
@@ -1578,7 +1580,7 @@ await check('v6stkv:wire', ['src/views/stickers.js'], async () => {
   const html = read('index.html');
   const stkv = await import('../src/views/stickerCore.js');
   // stickers.js — SFX del SISTEMA EXISTENTE (LOCKED idea v6): import + disparo, 0 AudioContext propio
-  assert.ok(js.includes("from '../player/sfx.js'") && js.includes('dispararSfx('), 'stickers.js: el click dispara dispararSfx (SFX WebAudio sistema existente — jamás duplicar WebAudio)');
+  assert.ok(js.includes("from '../player/sfxFiles.js'") && js.includes('dispararSfxArchivo('), 'stickers.js: el click dispara el mp3 DEL PERSONAJE (sfxFiles - V7-SFX)');
   assert.strictEqual(count(js, 'AudioContext'), 0, 'PROHIBIDO AudioContext en stickers.js (el sistema LAZY vive en sfx.js)');
   assert.ok(js.includes("querySelectorAll('.stkv')") || js.includes('querySelectorAll(".stkv")'), 'stickers.js: consulta la banda .stkv');
   assert.ok(/if \(!\w+\.length\) return/.test(js), 'stickers.js: guard no-op honesto (sin slots → jamás rompe el boot)');
