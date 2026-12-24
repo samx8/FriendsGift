@@ -174,14 +174,17 @@ await check('mus06:collapse', ['src/player/collapse.js', 'src/styles/player.css'
 });
 
 // ── 8. MUS-07: Welcome Gate con estilos críticos inline ───────────────────────────
-await check('mus07:gate', ['src/player/gate.js', 'index.html'], () => {
+await check('mus07:gate', ['src/player/gate.js', 'src/views/slider.js', 'index.html'], () => {
   const html = read('index.html');
   assert.ok(html.includes('id="welcome-gate"'), 'index.html: falta #welcome-gate');
   assert.ok(html.includes('TOCÁ PARA ABRIR'), 'index.html: falta el texto "TOCÁ PARA ABRIR"');
   assert.ok(html.includes('#0d0d0d'), 'index.html: falta #0d0d0d (estilo crítico inline → sin flash blanco)');
   assert.ok(html.includes('color-scheme'), 'index.html: falta color-scheme');
   const js = read('src/player/gate.js');
-  assert.ok(js.includes('requestPlay'), 'gate.js: el gesto debe llamar requestPlay (desbloquea autoplay)');
+  // V7-GATE (decisión del usuario): el gate es entrada UI pura — la música arranca al llegar al slide banda sonora
+  assert.ok(!js.includes('requestPlay'), 'gate.js: NO debe llamar requestPlay (V7-GATE: la música arranca en el slide 5, no en el gate)');
+  const slider = read('src/views/slider.js');
+  assert.ok(slider.includes('requestPlay'), 'slider.js: la llegada a spotifyPos debe llamar requestPlay (V7-GATE)');
 });
 
 // ── 9. EST-01: tokens de paleta punk ──────────────────────────────────────────────
@@ -313,16 +316,15 @@ await check('nav05:transition', ['src/styles/slides.css', 'src/views/slider.js']
   assert.ok(js.includes('offsetWidth'), 'slider.js: falta el reflow (offsetWidth) que reinicia la animación');
 });
 
-// ── NAV-06: 3 sliders de texto en 3 fuentes distintas via tokens (estático; PENDING hasta 02-03) ──
-await check('nav06:fonts-slides', ['src/styles/slides.css', 'index.html'], () => {
+// NAV-06 (V7-FONTS): titulos P5 locales + textos Champion Gothic (contrato v7)
+await check('nav06:fonts-slides', ['src/styles/slides.css', 'src/styles/fonts.css', 'index.html'], () => {
   const css = read('src/styles/slides.css');
-  const tokenDe = (n) => {
-    const m = css.match(new RegExp(`\\.view\\[data-view="${n}"\\][^{]*\\{[^}]*font-family:\\s*(var\\(--font-[a-z0-9-]+\\))`));
-    return m ? m[1] : null;
-  };
-  const tokens = [1, 2, 3].map(tokenDe);
-  tokens.forEach((t, i) => assert.ok(t, `slides.css: la vista de texto ${i + 1} debe declarar font-family con un token var(--font-*)`));
-  assert.strictEqual(new Set(tokens).size, 3, `las 3 vistas de texto deben usar 3 tokens DISTINTOS — usados: ${tokens.join(', ')}`);
+  assert.ok(/\.view h2\s*\{[^}]*font-family:\s*var\(--font-p5\)/.test(css), 'slides.css: .view h2 debe usar var(--font-p5) (P5 Hatty)');
+  assert.ok(/\.ransom \.ch\s*\{[^}]*font-family:\s*var\(--font-p5-alt\)/.test(css), 'slides.css: .ransom .ch debe usar var(--font-p5-alt) (P5 Menu Proto)');
+  assert.ok(/\.view p\s*\{[^}]*font-family:\s*var\(--font-body\)/.test(css), 'slides.css: .view p debe usar var(--font-body) (Champion Gothic stack)');
+  const fonts = read('src/styles/fonts.css');
+  assert.ok(fonts.includes('p5hatty-1.ttf'), 'fonts.css: falta @font-face de p5hatty-1.ttf');
+  assert.ok(fonts.includes('Persona5MenuFontPrototype-Regular.ttf'), 'fonts.css: falta @font-face de Persona5MenuFontPrototype-Regular.ttf');
   assert.ok(read('index.html').includes('Lorem ipsum'), 'index.html: falta contenido lorem ipsum en las vistas de texto');
 });
 
@@ -1194,11 +1196,11 @@ await check('v4hide:reveal-banda', ['src/player/playerV4.js', 'src/styles/v5.css
   const slider = read('src/views/slider.js');
   assert.ok(collapse.includes("classList.add('is-boot-hidden')"), 'collapse.js: initCollapse debe OCULTAR el player al boot (is-boot-hidden)');
   assert.strictEqual(count(gate, 'is-boot-hidden'), 0, 'gate.js: el gate YA NO revela el player — el reveal es la PRIMERA llegada a banda sonora (decisión 2026-12-23)');
-  assert.ok(gate.includes('requestPlay'), 'gate.js: el gesto conserva requestPlay (la música se pide igual)');
-  assert.ok(collapse.includes('load(KEY_REVEAL'), 'collapse.js: el boot consulta punk:v1:playerRevealed (ya revelado → arranca sin is-boot-hidden)');
+  assert.ok(!gate.includes('requestPlay'), 'gate.js: NO debe pedir música (V7-GATE: el gate es entrada UI pura)');
+  assert.ok(slider.includes('requestPlay'), 'slider.js: la llegada a banda sonora pide la música (V7-GATE: revela Y arranca juntos)');
+  assert.ok(!collapse.includes('KEY_REVEAL'), 'collapse.js: sin bypass persistido (V7-GATE: is-boot-hidden en CADA sesión — el player se oculta siempre al boot)');
   assert.ok(/export function revelarBanda\(\)/.test(collapse), 'collapse.js: falta revelarBanda (el reveal de la primera llegada a banda sonora)');
   assert.ok(/revelarBanda\(\) \{[\s\S]*?classList\.remove\('is-boot-hidden'\)/.test(collapse), 'collapse.js: revelarBanda debe quitar is-boot-hidden (clase-only, jamás display:none)');
-  assert.ok(collapse.includes('save(KEY_REVEAL, { revealed: true })'), 'collapse.js: el flag debe persistirse (v1: la ventana permanece en los demás sliders)');
   assert.ok(slider.includes('revelarBanda();') && slider.indexOf('prev !== spotifyPos') < slider.indexOf('revelarBanda();'), 'slider.js: el disparo es ENTRAR a la vista banda sonora (current === spotifyPos && prev !== spotifyPos) — trigger DOM-derived, jamás posición congelada');
   const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, ''); // sin comentarios: la prohibición es de DECLARACIONES
   assert.ok(/\.player-layer\.is-boot-hidden \.player-panel \{[^}]*opacity:\s*0/.test(css), 'player.css: falta la regla is-boot-hidden (opacity 0)');
@@ -1365,13 +1367,16 @@ await check('v5note:pin', ['src/styles/v5.css'], () => {
 
 // v5prop:geometry — V5-PROP: geometría del panel bien proporcionada (gate en bg.js: crea 04-04 —
 // cuando exista, la geometría de 04-02 ya pasó su frontera)
-await check('v5prop:geometry', ['src/views/bg.js'], () => {
+await check('v5prop:geometry', ['src/views/bg.js', 'index.html'], () => {
   const css = read('src/styles/player.css').replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.ok(/\.player-panel \{[^}]*width:\s*382px/.test(css), 'player.css: panel a 382px (352 embed + 2×12 padding + 2×3 border → el embed entra EXACTO, fin del desborde de 2px del box content-box)');
+  assert.ok(/\.player-panel \{[^}]*width:\s*min\(382px,\s*calc\(100vw - 60px\)\)/.test(css), 'player.css: panel fluido min(382px, calc(100vw - 60px)) (V7-FIT: fin del recuadro gigante/cortado)');
+  assert.ok(/\.player-body \{[^}]*display:\s*grid/.test(css) && /\.player-body \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/.test(css), 'player.css: .player-body grilla de swap minmax(0,1fr) (la card oculta se APILABA bajo el embed)');
+  assert.ok(/\.player-embed-slot \{[^}]*aspect-ratio:\s*1\s*\/\s*1/.test(css) && /\.player-embed-slot \{[^}]*width:\s*min\(100%,\s*352px,\s*calc\(100vh - 160px\)\)/.test(css), 'player.css: embed cuadrado min(100%, 352px, calc(100vh - 160px)) (fin del desborde móvil)');
+  assert.ok(/\.player-embed-slot iframe/.test(css), 'player.css: iframe real via .player-embed-slot iframe (el SDK mata el id #embed-iframe)');
   assert.ok(/\.player-cover \{[^}]*width:\s*64px/.test(css) && /\.player-cover \{[^}]*height:\s*64px/.test(css), 'player.css: carátula CUADRADA 64×64');
   assert.ok(css.includes('text-overflow: ellipsis') && css.includes('overflow: hidden'), 'player.css: texto sin overflow (ellipsis + hidden)');
-  assert.ok(/\.player-track-info \{[^}]*max-width:\s*336px/.test(css) && /#player-track-title \{[^}]*max-width:\s*336px/.test(css) && /\.punk-progress \{[^}]*max-width:\s*336px/.test(css), 'player.css: texto y progreso a 336px (ancho pleno de la card: 352 − 2×8)');
-  assert.ok(/\.player-btns \{[^}]*flex-wrap:\s*nowrap/.test(css) && /\.player-btns \{[^}]*justify-content:\s*center/.test(css), 'player.css: 5 botones en UNA fila nowrap centrada (5×44 + 4×8 = 252px < 336px — el wrap era el desalineo)');
+  assert.ok(css.includes('.player-btn-row') && count(read('index.html'), 'player-btn-row') >= 2, 'player.css: transporte en 2 filas (.player-btn-row: ⏮ ▶ ⏭ + «10 10» ⚄ ⟲)');
+  assert.ok(css.includes('.player-btn-step'), 'player.css: botones de salto de tema (.player-btn-step)');
   assert.strictEqual(count(css, 'display: none') + count(css, 'display:none'), 0, 'PROHIBIDO display:none en player.css (R2)');
 });
 

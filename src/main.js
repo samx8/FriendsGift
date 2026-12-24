@@ -1,3 +1,4 @@
+import './styles/fonts.css';    // V7-FONTS: @font-face locales ANTES de tokens
 import './styles/tokens.css';    // PRIMERO (define las variables EST-01/04/05/06)
 import './styles/textures.css';  // texturas .noise/.cardboard/.paper (EST-02)
 import { initPlaylistState, setPlaylist, resetToDefault } from './playlists/service.js';
@@ -9,7 +10,8 @@ import { initSfx } from './player/sfx.js'; // V4-NAV: toggle del SFX de navegaci
 import { initSlider } from './views/slider.js';
 import { initBoards } from './views/boards/boards.js';
 import { initBanda } from './playlists/banda.js';
-import { initStkv } from './views/stickers.js'; // V6-STICK: click → SFX sistema + glitch (wiring class-only)
+import { initStkv } from './views/stickers.js';
+import { initParallax } from './views/parallax.js'; // V7-PARALLAX: fondos que siguen al mouse // V6-STICK: click → SFX sistema + glitch (wiring class-only)
 import { playlistUri } from './playlists/normalize.js';
 import './styles/player.css';
 import './styles/shell.css';
@@ -37,6 +39,7 @@ initPlayerDrag(); // V3-DRAG: clamp de boot del player (posición persistida pun
 initSlider();
 initSfx(); // V4-NAV: wiring del toggle de sonido (el AudioContext es LAZY en el primer disparo post-gate)
 initStkv(); // V6-STICK: stickers interactivos (click → dispararSfx + is-glitch — LAZY post-gate por el sistema)
+initParallax(); // V7-PARALLAX: fondos que siguen al mouse (solo listeners + rAF, pasivo)
 // 5) tableros grafiti + notas (canvas/notas wiring toggle-only — el guard NAV-03 ya cubre canvas/textarea)
 initBoards();
 // 6) banda sonora bajo el embed (V3-BANDA: activa oEmbed + guardadas clickeables, slots estáticos)

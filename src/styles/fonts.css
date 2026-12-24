@@ -1,0 +1,11 @@
+/* V7-FONTS: fuentes P5 locales (carpeta fonts/ del repo). Ruta relativa ../../ desde src/styles: Vite resuelve y emite el asset en build (compatible dev + singlefile). */
+@font-face {
+  font-family: 'P5 Hatty';
+  src: url('../../fonts/p5hatty/p5hatty/p5hatty-1.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'P5 Menu Proto';
+  src: url('../../fonts/personal-5-menu-font-prototype/personal-5-menu-font-prototype/Persona5MenuFontPrototype-Regular.ttf') format('truetype');
+  font-display: swap;
+}

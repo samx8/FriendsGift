@@ -12,11 +12,12 @@
 
 /* ── NAV-06: cada slider de texto con su propia fuente display (familia GD / P5) ──
    Una regla por línea: el check nav06:fonts-slides extrae el token por data-view. */
-.view[data-view="1"] h2, .view[data-view="1"] p { font-family: var(--font-gd); }
-.view[data-view="2"] h2, .view[data-view="2"] p { font-family: var(--font-p5); }
-.view[data-view="3"] h2, .view[data-view="3"] p { font-family: var(--font-gd-alt); }
-.view[data-view="4"] h2, .view[data-view="4"] p { font-family: var(--font-body); }
-.view[data-view="5"] h2, .view[data-view="5"] p { font-family: var(--font-body); }
+/* V7-FONTS: titulos en las P5 locales (hatty + menu en las letras ransom); textos en Champion Gothic */
+.view h2 { font-family: var(--font-p5); }
+.ransom .ch { font-family: var(--font-p5-alt); }
+.view p { font-family: var(--font-body); }
+
+
 .view[data-view="2"] h2 { transform: rotate(-1deg); }
 .view[data-view="3"] h2 { transform: rotate(1deg); }
 
@@ -101,3 +102,14 @@
 @media (min-width: 769px) {
   .view .punk-window { width: min(100%, calc(100% - 240px)); }
 }
+
+/* V7-CTA: boton continuar con la estetica punk (antes era boton de browser pelado) */
+.view-continue {
+  display: inline-block; margin-top: 10px; padding: 7px 14px;
+  background: var(--punk-charcoal); color: var(--punk-white);
+  border: 2px solid var(--punk-red); cursor: pointer;
+  font-family: var(--font-p5-alt); font-size: 14px; letter-spacing: 1px;
+  transform: rotate(-1deg); transition: transform .18s ease, background-color .18s ease;
+}
+.view-continue:hover { background: var(--punk-red); transform: rotate(1deg) scale(1.04); }
+.view-continue:active { transform: scale(.97); }

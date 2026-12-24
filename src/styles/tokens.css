@@ -11,7 +11,7 @@
   /* fuentes (todas weight 400 — jerarquía por tamaño/rotación/color) */
   --font-gd: 'Permanent Marker', cursive;                /* EST-04 Green Day */
   --font-gd-alt: 'Sedgwick Ave Display', cursive;
-  --font-p5: 'Rubik Glitch', sans-serif;                 /* EST-05 Persona 5 */
-  --font-p5-alt: 'Rubik Distressed', sans-serif;
-  --font-body: 'Special Elite', 'Courier New', monospace; /* EST-06 typewriter zine */
+  --font-p5: 'P5 Hatty', 'Rubik Glitch', sans-serif; /* V7-FONTS: local */                 /* EST-05 Persona 5 */
+  --font-p5-alt: 'P5 Menu Proto', 'Rubik Distressed', sans-serif; /* V7-FONTS: local */
+  --font-body: 'Champion Gothic', 'Special Elite', 'Courier New', monospace; /* V7-FONTS: Champion si hay archivo; fallback zine */ /* EST-06 typewriter zine */
 }

@@ -42,3 +42,14 @@
 .bg-v4 { background-image: url('img/bg/the-bends.jpg'); } /* The Bends (local) */
 .bg-v6 { background-image: url('img/bg/in-rainbows.jpg'); } /* In Rainbows (local — decisión v6; Black Parade/mcr.jpg y American Idiot quedan como alternates sin wire) */
 @media (prefers-reduced-motion: reduce) { .banda-bg-pane { transition: none; } }
+
+/* ================ V7-PARALLAX: la capa de fondos se mueve con el mouse (vars --mx/--my de parallax.js) ================
+   inset negativo = overscan para que el translate no muestre bordes. SOLO transform (presupuesto perf). */
+.banda-bg {
+  inset: -32px;
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -12px), 0);
+}
+.banda-bg::after { transform: translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 10px), 0); } /* grano en contra = profundidad */
+@media (prefers-reduced-motion: reduce) {
+  .banda-bg, .banda-bg::after { transform: none; }
+}

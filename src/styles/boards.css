@@ -92,8 +92,9 @@
   content: ''; position: absolute; top: -6px; left: 18px; width: 60px; height: 14px;
   background: var(--punk-white); opacity: .75; transform: rotate(-3deg);
 }
-.note-date { font-size: .75rem; color: var(--punk-gray); font-family: var(--font-body); }
+.note-date { font-size: .75rem; color: var(--punk-charcoal); opacity: .8; font-family: var(--font-body); } /* V7: gray 6b sobre paper era ilegible */
 .note-text { margin: 4px 0 0; font-family: var(--font-body); overflow-wrap: anywhere; }
+#note-list .note-text { color: var(--punk-black); } /* V7: .view p (slides) pisaba blanco sobre paper (1,1,0) > (0,1,1) */
 .note-del {
   position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; padding: 0; line-height: 1;
   background: transparent; color: var(--punk-red); border: 2px solid var(--punk-red);
