@@ -9,6 +9,7 @@ let pendingLoad = null;   // cambio de playlist pedido antes de 'ready'
 let readyFired = false;
 let iniciado = false;     // GUARD anti doble-createController (Pitfall 7)
 let playlistUriActual = null; // URI que setup() usa en options.uri (MUS-01: 352px)
+let playYaPedido = false; // V7-FIX
 
 export function getPlayerController() { return controller; }
 
@@ -52,6 +53,8 @@ function setup(IFrameAPI) {
 
 // Llamado por el click del Welcome Gate (gesto del usuario → desbloquea autoplay)
 export function requestPlay() {
+  if (playYaPedido) return; // V7-FIX: re-entrar a banda sonora no reinicia nada (una sola petición)
+  playYaPedido = true;
   if (controller && readyFired) controller.play();
   else pendingPlay = true; // el handler de 'ready' lo ejecuta apenas cargue
 }

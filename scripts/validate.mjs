@@ -325,7 +325,7 @@ await check('nav06:fonts-slides', ['src/styles/slides.css', 'src/styles/fonts.cs
   const fonts = read('src/styles/fonts.css');
   assert.ok(fonts.includes('p5hatty-1.ttf'), 'fonts.css: falta @font-face de p5hatty-1.ttf');
   assert.ok(fonts.includes('Persona5MenuFontPrototype-Regular.ttf'), 'fonts.css: falta @font-face de Persona5MenuFontPrototype-Regular.ttf');
-  assert.ok(read('index.html').includes('Lorem ipsum'), 'index.html: falta contenido lorem ipsum en las vistas de texto');
+  assert.ok(read('index.html').includes('recuerdas Ale') && read('index.html').includes('DIBUJOS ENERGY'), 'index.html: falta el contenido real del regalo (V7-CONTENIDO)');
 });
 
 // ── NAV-07: carrusel de fotos lazy + scroll-snap + captions zine (estático; PENDING hasta 02-03) ──
@@ -339,6 +339,7 @@ await check('nav07:photos', ['src/styles/slides.css', 'index.html', 'src/config.
   assert.ok(nLazy >= 6, `index.html: se esperaban ≥6 <img loading="lazy"> — encontradas: ${nLazy}`);
   assert.ok(html.includes('<figure'), 'index.html: faltan elementos figure en el carrusel');
   assert.strictEqual(count(html, 'class="photo-card"'), 6, `deben existir exactamente 6 figures .photo-card — encontradas: ${count(html, 'class="photo-card"')}`);
+  assert.strictEqual(count(html, 'class="dibujo-card"'), 6, 'deben existir exactamente 6 figures .dibujo-card (ventana DIBUJOS ENERGY)');
   const cfg = read('src/config.js');
   assert.ok(cfg.includes('export const DEFAULT_PHOTOS'), 'config.js: falta export const DEFAULT_PHOTOS');
   assert.ok(cfg.includes('PEGÁ ACÁ TUS FOTOS'), 'config.js: falta el comentario prominente PEGÁ ACÁ TUS FOTOS');

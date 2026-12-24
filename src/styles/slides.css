@@ -76,16 +76,16 @@
   display: flex; gap: 16px; overflow-x: auto;
   scroll-snap-type: x mandatory; padding-bottom: 8px;
 }
-.photo-strip figure { scroll-snap-align: center; flex: 0 0 auto; margin: 0; }
-.photo-strip img { display: block; border: 3px solid var(--punk-white); }
+.photo-strip figure, .dibujo-strip figure { scroll-snap-align: center; flex: 0 0 auto; margin: 0; }
+.photo-strip img, .dibujo-strip img { display: block; border: 3px solid var(--punk-white); }
 
 /* Captions zine: typewriter + rotación + tape de cinta en la esquina (pseudo-elemento estático) */
-.photo-card { position: relative; padding-top: 10px; }
-.photo-card::before {
+.photo-card, .dibujo-card { position: relative; padding-top: 10px; }
+.photo-card::before, .dibujo-card::before {
   content: ''; position: absolute; top: 0; left: 24px; width: 70px; height: 16px;
   background: var(--punk-paper); opacity: .75; transform: rotate(-4deg);
 }
-.photo-card figcaption {
+.photo-card figcaption, .dibujo-card figcaption {
   font-family: var(--font-body); font-size: .9rem; color: var(--punk-paper);
   transform: rotate(-1deg); margin-top: 6px; max-width: 480px;
 }
@@ -113,3 +113,11 @@
 }
 .view-continue:hover { background: var(--punk-red); transform: rotate(1deg) scale(1.04); }
 .view-continue:active { transform: scale(.97); }
+
+/* ── V7-CONTENIDO: momentos (notas al margen) + dos ventanas en fotos del anarquismo ── */
+.momentos { padding-left: 18px; margin: 8px 0; display: grid; gap: 8px; }
+.momentos li { color: var(--punk-white); line-height: 1.6; font-size: 1.02rem; }
+.momentos li::marker { color: var(--punk-red); }
+.fotos-win { margin-bottom: 12px; }
+.fotos-win-body { padding: 10px 6px; }
+.dibujos-win .punk-title-bar-text { color: var(--punk-red); }

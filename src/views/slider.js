@@ -9,7 +9,7 @@ import { revealPlayer, revelarBanda } from '../player/collapse.js';
 import { requestPlay } from '../player/playerLayer.js'; // V7-GATE: el click de navegación ES el gesto de autoplay
 import { dispararSfx } from '../player/sfx.js';
 import { aplicarVistaBg } from './bg.js'; // V5-BG: el fondo crossfada a la carátula de la vista activa
-import { DEFAULT_PHOTOS } from '../config.js';
+import { DEFAULT_PHOTOS, DEFAULT_DIBUJOS } from '../config.js';
 
 const DURACION_ANIM = 350; // ms — timeout de seguridad si animationend no llega (pestaña en background)
 
@@ -45,6 +45,18 @@ export function initSlider() {
       const cap = card.querySelector('figcaption');
       if (img) { img.setAttribute('src', foto.src); img.setAttribute('alt', foto.alt); }
       if (cap) cap.textContent = foto.caption;
+    });
+  }
+
+  // V7: poblar la ventana DIBUJOS ENERGY (mismo contrato que las fotos — setea atributos, no genera DOM)
+  const dibujos = document.querySelectorAll('.dibujo-card');
+  if (dibujos.length === DEFAULT_DIBUJOS.length) {
+    dibujos.forEach((card, i) => {
+      const dib = DEFAULT_DIBUJOS[i];
+      const img = card.querySelector('img');
+      const cap = card.querySelector('figcaption');
+      if (img) { img.setAttribute('src', dib.src); img.setAttribute('alt', dib.alt); }
+      if (cap) cap.textContent = dib.caption;
     });
   }
 

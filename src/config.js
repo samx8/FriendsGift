@@ -25,3 +25,13 @@ export const DEFAULT_PHOTOS = [
   { src: punkFoto('FOTO 5 — pegá tu foto acá'), caption: 'afiche de la primera...', alt: 'Foto 5 pendiente' },
   { src: punkFoto('FOTO 6 — pegá tu foto acá'), caption: 'nosotros, ruidosos...', alt: 'Foto 6 pendiente' },
 ];
+
+// V7: dibujos de Ale para la ventana DIBUJOS ENERGY (slide fotos) — pegá las imágenes acá
+export const DEFAULT_DIBUJOS = [
+  { src: punkFoto('DIBUJO 1 - pegá tu dibujo acá'), caption: 'el dibujito de navidad pasada...', alt: 'Dibujo 1 pendiente' },
+  { src: punkFoto('DIBUJO 2 - pegá tu dibujo acá'), caption: 'el de la guitarra...', alt: 'Dibujo 2 pendiente' },
+  { src: punkFoto('DIBUJO 3 - pegá tu dibujo acá'), caption: 'nosotros dos...', alt: 'Dibujo 3 pendiente' },
+  { src: punkFoto('DIBUJO 4 - pegá tu dibujo acá'), caption: 'el que hiciste en el rato libre...', alt: 'Dibujo 4 pendiente' },
+  { src: punkFoto('DIBUJO 5 - pegá tu dibujo acá'), caption: 'cualquier garabato lindo...', alt: 'Dibujo 5 pendiente' },
+  { src: punkFoto('DIBUJO 6 - pegá tu dibujo acá'), caption: 'el próximo que hagas...', alt: 'Dibujo 6 pendiente' },
+];
