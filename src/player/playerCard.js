@@ -8,7 +8,7 @@
 // El JS SOLO setea atributos/textContent/estilos-inline sobre slots ESTÁTICOS del index.html (mus05).
 import { resolveMeta, CARATULA_PUNK } from './trackMeta.js';
 import { goToSpotify } from '../views/slider.js';
-import { seekSeconds, pickRandomTrack, trackVecino, idDeUri } from './seekCore.js';
+import { seekSeconds, pickRandomTrack, trackVecino, idDeUri, mezclarOrden } from './seekCore.js';
 import { trackInicialDe, uriDeTrack } from './playerV4.js'; // V4-TRACK: boot track[0] + shuffle id conocido
 import TRACKS_IDS from '../data/playlist-tracks.json' with { type: 'json' }; // cache del sync prebuild (V3-SYNC, plan 02-01)
 
@@ -39,7 +39,23 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
   // Carátula + título: playingURI → oEmbed (cacheado en trackMeta). Dedupe por URI: playback_update
   // dispara ~1 vez por segundo — solo refrescamos cuando el tema CAMBIA.
   let ultimaUri = null;
-  let metaBootReal = false; // la meta de track[0] (oEmbed del boot) llegó REAL — protegida del pisón de la playlist
+  let metaBootReal = false;
+  // V7-SHUFFLE: modo aleatorio REAL (decisión del usuario) — cola barajada que recorre TODA la
+  // lista sin repetir hasta agotarla. V7-AUTO: un loadEntity de track único crea un contexto de
+  // 1 tema (el embed SE PAUSA al terminar) — detectamos ese fin y saltamos al siguiente.
+  let shuffleOn = false;
+  let cola = [];
+  let colaIdx = -1;
+  let avanzando = false; // guard: el fin dispara ~1 update/seg — cargar un tema UNA sola vez
+  const proximoDeCola = () => {
+    if (colaIdx < 0 || colaIdx >= cola.length - 1) { cola = mezclarOrden(TRACKS_IDS); colaIdx = -1; }
+    colaIdx += 1;
+    if (cola[colaIdx] === idDeUri(ultimaUri)) { // el tema en curso puede caer primero al re-barajar
+      colaIdx += 1;
+      if (colaIdx >= cola.length) { cola = mezclarOrden(TRACKS_IDS); colaIdx = 0; }
+    }
+    return cola[colaIdx];
+  }; // la meta de track[0] (oEmbed del boot) llegó REAL — protegida del pisón de la playlist
   const mostrar = (meta, uri) => {
     cover.setAttribute('src', (meta && meta.thumbnail_url) || CARATULA_PUNK);
     track.textContent = (meta && meta.title) || uri || '';
@@ -78,6 +94,7 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
     if (typeof d.isPaused === 'boolean') {
       playPause.textContent = d.isPaused ? '▶' : '❚❚';
       playPause.setAttribute('aria-label', d.isPaused ? 'Reproducir' : 'Pausar');
+      ultimo.isPaused = d.isPaused;
     }
     // V3-PLAYER: position/duration (ms) alimentan el seek ± y la barra de progreso REAL.
     if (typeof d.position === 'number') ultimo.positionMs = d.position;
@@ -90,6 +107,17 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
       bar.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
     }
     if (typeof d.playingURI === 'string' && d.playingURI) cargarMeta(d.playingURI);
+    // V7-AUTO: fin de tema en contexto de 1 track (tras shuffle/next/prev) = embed SE PAUSA.
+    // En contexto playlist el embed avanza solo (isPaused sigue false) -> no interferimos.
+    const finDeTema = ultimo.durationMs > 0 && Number.isFinite(ultimo.durationMs)
+      && ultimo.positionMs >= ultimo.durationMs - 600
+      && d.isPaused === true;
+    if (finDeTema && !avanzando && TRACKS_IDS.length) {
+      avanzando = true;
+      const id = shuffleOn ? proximoDeCola() : trackVecino(ultimaUri, TRACKS_IDS, 1);
+      if (id) saltarA(id);
+      setTimeout(() => { avanzando = false; }, 2500); // el loadEntity tarda: UNA carga por fin
+    }
   });
 
   // Botones HONESTOS (la superficie REAL del bridge: togglePlay/restart/seek/loadEntity):
@@ -111,12 +139,11 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
     if (!TRACKS_IDS.length) random.setAttribute('aria-disabled', 'true'); // lista vacía → no-op honesto
     random.addEventListener('click', () => {
       if (!TRACKS_IDS.length) return;
-      const id = pickRandomTrack(TRACKS_IDS, Math.random, idDeUri(ultimaUri)); // V7-FIX: jamas repetir el tema en curso
-      // V4-TRACK: el shuffle CONOCE su track — nombre+carátula al instante vía oEmbed
-      // (el playback_started después confirma con el playingURI real; el dedupe por URI evita el doble fetch).
-      const uriRandom = uriDeTrack(id);
-      if (uriRandom) cargarMeta(uriRandom);
-      if (id) controller.loadEntity('spotify:track:' + id); // método del controller ÚNICO — jamás destruir ni recrear el embed (R3)
+      // V7-SHUFFLE: toggle de modo — ON = cola barajada completa (todas, sin repetir hasta
+      // agotar) + salta a la primera al instante; OFF = avance secuencial normal.
+      shuffleOn = !shuffleOn;
+      random.setAttribute('aria-pressed', shuffleOn ? 'true' : 'false');
+      if (shuffleOn) saltarA(proximoDeCola());
     });
   }
 
@@ -126,7 +153,9 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
   const saltarA = (id) => {
     const uri = uriDeTrack(id);
     if (uri) cargarMeta(uri); // nombre+carátula al instante; playback_started confirma después
-    if (id) controller.loadEntity('spotify:track:' + id);
+    if (!id) return;
+    controller.loadEntity('spotify:track:' + id); // contexto de 1 tema: el watcher avanza al terminar (V7-AUTO)
+    if (ultimo.isPaused === true) controller.play(); // V7-FIX: saltar pausado dejaba el tema cargado SIN sonar (los "doble clicks")
   };
   if (next) {
     if (!TRACKS_IDS.length) next.setAttribute('aria-disabled', 'true');

@@ -1028,7 +1028,9 @@ await check('player:shuffle', ['src/player/seekCore.js'], () => {
   const js = read('src/player/playerCard.js');
   assert.ok(js.includes('from \'../data/playlist-tracks.json\''), 'playerCard.js: falta el import estático del JSON del sync');
   assert.ok(js.includes('loadEntity(\'spotify:track:\'') || js.includes('loadUri(\'spotify:track:\''), "playerCard.js: falta la carga del track aleatorio (loadEntity 'spotify:track:'+id)");
-  assert.ok(js.includes('pickRandomTrack('), 'playerCard.js: falta pickRandomTrack (seekCore)');
+  assert.ok(js.includes('mezclarOrden(') && js.includes('proximoDeCola'), 'playerCard.js: modo aleatorio REAL = cola barajada (mezclarOrden + proximoDeCola — V7-SHUFFLE)');
+    assert.ok(js.includes('aria-pressed'), 'playerCard.js: el aleatorio es toggle visible (aria-pressed — V7-SHUFFLE)');
+    assert.ok(js.includes('finDeTema'), 'playerCard.js: auto-avance al terminar el tema (V7-AUTO)');
   assert.ok(js.includes('TRACKS_IDS.length'), 'playerCard.js: falta el no-op honesto con lista vacía (Pitfall: sin fingir)');
   assert.strictEqual(count(js, '.destroy('), 0, 'PROHIBIDO .destroy( en playerCard.js (el shuffle jamás recrea el embed — R3)');
   assert.strictEqual(count(js, 'createController'), 0, 'PROHIBIDO createController en playerCard.js (único call site: playerLayer.js — mus05)');
@@ -1323,7 +1325,7 @@ await check('v5bg:unit', ['src/views/bgCore.js'], async () => {
   assert.strictEqual(bg.claseBgDeVista(2), 'bg-v2', 'vista2 → bg-v2 (PERSONA5)');
   assert.strictEqual(bg.claseBgDeVista(3), 'bg-v3', 'vista3 → bg-v3 (OK Computer)');
   assert.strictEqual(bg.claseBgDeVista(4), 'bg-v4', 'vista4 → bg-v4 (The Bends)');
-  assert.strictEqual(bg.claseBgDeVista(5), null, 'vista5 → null (tableros: el canvas necesita fondo neutro)');
+  assert.strictEqual(bg.claseBgDeVista(5), 'bg-v5', 'vista5 → bg-v5 (American Idiot — banda sonora, V7: era el único slider sin bg)');
   assert.strictEqual(bg.claseBgDeVista(6), 'bg-v6', 'vista6 → bg-v6 (The Black Parade)');
   // todo lo demás → null (idempotente, jamás lanza)
   assert.strictEqual(bg.claseBgDeVista(0), null, '0 → null');
@@ -1334,7 +1336,7 @@ await check('v5bg:unit', ['src/views/bgCore.js'], async () => {
   assert.strictEqual(bg.claseBgDeVista(null), null, 'null → null');
   assert.strictEqual(bg.claseBgDeVista(undefined), null, 'undefined → null');
   assert.strictEqual(bg.claseBgDeVista(NaN), null, 'NaN → null');
-  assert.deepStrictEqual(bg.CLASES_BG, ['bg-v1', 'bg-v2', 'bg-v3', 'bg-v4', null, 'bg-v6'], 'CLASES_BG = mapeo congelado de la decisión del usuario');
+  assert.deepStrictEqual(bg.CLASES_BG, ['bg-v1', 'bg-v2', 'bg-v3', 'bg-v4', 'bg-v5', 'bg-v6'], 'CLASES_BG = mapeo congelado (V7: vista5 = American Idiot)');
   const modulo = read('src/views/bgCore.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, ''); // sin comentarios: la prohibición es de CÓDIGO (el encabezado documenta el patrón mencionando window/document)
   assert.strictEqual(count(modulo, 'window') + count(modulo, 'document'), 0, 'bgCore.js: módulo PURO — 0 window/document en código (importable desde Node)');
 });
@@ -1390,11 +1392,10 @@ await check('v5bg:layer', ['src/views/bg.js', 'src/styles/v5.css'], () => {
   assert.ok(html.includes('class="banda-bg"'), 'index.html: falta la capa .banda-bg');
   assert.ok(/<div class="banda-bg" aria-hidden="true">/.test(html), 'index.html: la capa es decorativa (aria-hidden)');
   const paneles = (html.match(/class="banda-bg-pane bg-/g) || []).length;
-  assert.strictEqual(paneles, 5, `index.html: EXACTO 5 paneles estáticos (hay ${paneles}) — SIN pane para vista5/tableros (canvas neutro)`);
+  assert.strictEqual(paneles, 6, `index.html: EXACTO 6 paneles estáticos (hay ${paneles}) — V7: vista5 (banda sonora) ya tiene bg`);
   for (const clase of ['bg-v1', 'bg-v2', 'bg-v3', 'bg-v4', 'bg-v6']) {
     assert.ok(html.includes(`banda-bg-pane ${clase}`), `index.html: falta el panel ${clase}`);
   }
-  assert.ok(!html.includes('bg-v5'), 'index.html: bg-v5 NO existe (vista5 sin cover)');
   const reglaCapa = /\.banda-bg \{[^}]*\}/.exec(v5);
   assert.ok(reglaCapa && /position:\s*fixed/.test(reglaCapa[0]) && /inset:\s*0/.test(reglaCapa[0]) && /z-index:\s*-1/.test(reglaCapa[0]) && /pointer-events:\s*none/.test(reglaCapa[0]), 'v5.css: .banda-bg position:fixed inset:0 z-index:-1 pointer-events:none (pinta sobre el fondo del body y BAJO todo el contenido, jamás roba clicks)');
 });

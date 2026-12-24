@@ -40,3 +40,15 @@ export function trackVecino(uri, ids, dir) {
   if (i === -1) return paso > 0 ? ids[0] : ids[ids.length - 1];
   return ids[(i + paso + ids.length) % ids.length];
 }
+
+// V7-SHUFFLE: orden aleatorio COMPLETO (Fisher-Yates) — el modo aleatorio recorre TODA la lista
+// sin repetir hasta agotarla (decisión del usuario). No muta el array recibido (pureza).
+export function mezclarOrden(ids, rand = Math.random) {
+  if (!Array.isArray(ids)) return [];
+  const out = [...ids];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}

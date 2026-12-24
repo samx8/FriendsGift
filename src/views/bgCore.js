@@ -3,11 +3,11 @@
 // El wiring class-only vive en bg.js (04-04); el HTML/CSS de la capa .banda-bg también.
 // Mapeo FIJO (decisión del usuario, idea-v5 item 3):
 //   vista1=Dookie · vista2=PERSONA5 OST · vista3=OK Computer · vista4=fotos=The Bends
-//   vista5=tableros → null (el canvas necesita fondo neutro para dibujar — RESEARCH Pitfall 4)
+//   vista5=banda sonora → American Idiot (V7: tenía null — era el único slider sin bg)
 //   vista6=banda → The Black Parade (elegida sobre In Rainbows por variedad de bandas — RESEARCH)
 
 // Clase del panel activo por vista (1..6). null = ningún panel encendido (fallback a texturas punk).
-export const CLASES_BG = ['bg-v1', 'bg-v2', 'bg-v3', 'bg-v4', null, 'bg-v6'];
+export const CLASES_BG = ['bg-v1', 'bg-v2', 'bg-v3', 'bg-v4', 'bg-v5', 'bg-v6']; // V7: vista5 = American Idiot (faltaba bg)
 
 // n (número entero 1..6) → clase del panel de fondo o null. Todo lo demás → null
 // (Number.isInteger('3') es false → strings no pasan; NaN/0/7/3.5/null/undefined → null).

@@ -40,6 +40,7 @@
 .bg-v2 { background-image: url('img/bg/persona5.jpg'); } /* PERSONA5 OST (local) */
 .bg-v3 { background-image: url('img/bg/ok-computer.jpg'); } /* OK Computer (local) */
 .bg-v4 { background-image: url('img/bg/the-bends.jpg'); } /* The Bends (local) */
+.bg-v5 { background-image: url('img/bg/american-idiot.jpg'); } /* V7: banda sonora — American Idiot (alternate que estaba sin wire) */
 .bg-v6 { background-image: url('img/bg/in-rainbows.jpg'); } /* In Rainbows (local — decisión v6; Black Parade/mcr.jpg y American Idiot quedan como alternates sin wire) */
 @media (prefers-reduced-motion: reduce) { .banda-bg-pane { transition: none; } }
 
