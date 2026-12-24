@@ -88,3 +88,16 @@
   font-family: var(--font-body); font-size: .9rem; color: var(--punk-paper);
   transform: rotate(-1deg); margin-top: 6px; max-width: 480px;
 }
+
+/* ── V7-CENTER: texto centrado y columna clara de los stickers de esquina ──
+   Los stickers viven en las esquinas absolutas (top:16 / bottom:70, offset 18px, ancho ≤92px).
+   El h2 pelado y el punk-window a lo ancho eran los que se entremezclaban. La columna de
+   texto se angosta SOLO en desktop (≥769px); en mobile queda 100% (la estética zine pisa
+   esquinas a propósito). Sin tocar .view: los stickers se posicionan contra su padding box. ── */
+.view { margin-inline: auto; } /* V7-CENTER: la columna se centra en el area visible (antes quedaba pegada a la izquierda) */
+.view h2 { text-align: center; }
+.view .punk-window { margin-inline: auto; }
+.punk-window-body > p { text-align: center; }
+@media (min-width: 769px) {
+  .view .punk-window { width: min(100%, calc(100% - 240px)); }
+}
