@@ -91,6 +91,7 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
   controller.addListener('playback_started', (e) => cargarMeta(e && e.data && e.data.playingURI));
   controller.addListener('playback_update', (e) => {
     const d = (e && e.data) || {};
+    const posAnterior = ultimo.positionMs; // V7-AUTO: posición del update ANTERIOR
     if (typeof d.isPaused === 'boolean') {
       playPause.textContent = d.isPaused ? '▶' : '❚❚';
       playPause.setAttribute('aria-label', d.isPaused ? 'Reproducir' : 'Pausar');
@@ -109,10 +110,16 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
     if (typeof d.playingURI === 'string' && d.playingURI) cargarMeta(d.playingURI);
     // V7-AUTO: fin de tema en contexto de 1 track (tras shuffle/next/prev) = embed SE PAUSA.
     // En contexto playlist el embed avanza solo (isPaused sigue false) -> no interferimos.
-    const finDeTema = ultimo.durationMs > 0 && Number.isFinite(ultimo.durationMs)
-      && ultimo.positionMs >= ultimo.durationMs - 600
-      && d.isPaused === true;
-    if (finDeTema && !avanzando && TRACKS_IDS.length) {
+    // V7-AUTO: fin de tema en contexto de 1 track (tras shuffle/next/prev) = embed SE PAUSA.
+    // Dos señales: (a) pausado a <=2500ms del final, (b) se cortó y la posición envuelta a ~0
+    // (pausa nueva + un tema largo antes = terminó y reseteó). En contexto playlist el embed
+    // avanza solo (isPaused sigue false) -> no interferimos.
+    const finDeTema = TRACKS_IDS.length > 0 && !avanzando && d.isPaused === true && (
+      (ultimo.durationMs > 0 && Number.isFinite(ultimo.durationMs)
+        && ultimo.positionMs >= ultimo.durationMs - 2500)
+      || (posAnterior > 5000 && typeof d.position === 'number' && d.position < 1500)
+    );
+    if (finDeTema) {
       avanzando = true;
       const id = shuffleOn ? proximoDeCola() : trackVecino(ultimaUri, TRACKS_IDS, 1);
       if (id) saltarA(id);
@@ -155,7 +162,8 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
     if (uri) cargarMeta(uri); // nombre+carátula al instante; playback_started confirma después
     if (!id) return;
     controller.loadEntity('spotify:track:' + id); // contexto de 1 tema: el watcher avanza al terminar (V7-AUTO)
-    if (ultimo.isPaused === true) controller.play(); // V7-FIX: saltar pausado dejaba el tema cargado SIN sonar (los "doble clicks")
+    ultimo.positionMs = 0; ultimo.durationMs = Infinity; // V7-FIX: reset — nada de un fin viejo dispara de nuevo
+    controller.play(); // V7-FIX: el salto SIEMPRE suena — play tras loadEntity es inofensivo si ya suena
   };
   if (next) {
     if (!TRACKS_IDS.length) next.setAttribute('aria-disabled', 'true');
