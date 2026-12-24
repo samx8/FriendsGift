@@ -9,9 +9,8 @@
 /* ── Móvil (≤768px): el margen del player (440px) no entra en 360px ── */
 @media (max-width: 768px) {
   #view-container { margin-left: 0; padding: 16px; }
-  .player-panel { width: 300px; padding: 10px; }
-  .player-embed-slot, #embed-iframe { width: 100%; height: auto; aspect-ratio: 1 / 1; }  /* embed fluido */
-  #player-track { max-width: 240px; }
+  .player-panel { padding: 10px; }
+  .player-embed-slot { width: min(100%, calc(100vh - 160px)); }
   .view h2 { font-size: clamp(1.4rem, 6vw, 2rem); }              /* tipografía escalable */
   #view-nav { bottom: 10px; gap: 8px; }
   #view-nav > button { min-height: 44px; min-width: 44px; }      /* touch targets ≥44px (WCAG 2.5.5) */

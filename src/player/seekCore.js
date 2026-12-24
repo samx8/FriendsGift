@@ -19,3 +19,15 @@ export function pickRandomTrack(ids, rand = Math.random) {
   if (!Array.isArray(ids) || ids.length === 0) return null;
   return ids[Math.floor(rand() * ids.length)];
 }
+
+// Track vecino para next/prev (wrap-around). uri actual (playingURI 'spotify:track:ID') → índice en
+// ids; uri desconocida/no-listada → next: primera / prev: última (honesto, sin inventar estado).
+// Lista vacía / no-array → null (no-op honesto, patrón pickRandomTrack). dir ≥ 0 → siguiente.
+export function trackVecino(uri, ids, dir) {
+  if (!Array.isArray(ids) || ids.length === 0) return null;
+  const paso = dir >= 0 ? 1 : -1;
+  const id = typeof uri === 'string' ? (uri.match(/[A-Za-z0-9]{22}(?![A-Za-z0-9])/) || [])[0] : null;
+  const i = id ? ids.indexOf(id) : -1;
+  if (i === -1) return paso > 0 ? ids[0] : ids[ids.length - 1];
+  return ids[(i + paso + ids.length) % ids.length];
+}

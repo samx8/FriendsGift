@@ -8,7 +8,7 @@
 // El JS SOLO setea atributos/textContent/estilos-inline sobre slots ESTÁTICOS del index.html (mus05).
 import { resolveMeta, CARATULA_PUNK } from './trackMeta.js';
 import { goToSpotify } from '../views/slider.js';
-import { seekSeconds, pickRandomTrack } from './seekCore.js';
+import { seekSeconds, pickRandomTrack, trackVecino } from './seekCore.js';
 import { trackInicialDe, uriDeTrack } from './playerV4.js'; // V4-TRACK: boot track[0] + shuffle id conocido
 import TRACKS_IDS from '../data/playlist-tracks.json' with { type: 'json' }; // cache del sync prebuild (V3-SYNC, plan 02-01)
 
@@ -27,6 +27,8 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
   const fwd = document.getElementById('player-fwd');
   const random = document.getElementById('player-random');
   const restart = document.getElementById('player-restart');
+  const prev = document.getElementById('player-prev');
+  const next = document.getElementById('player-next');
   const bar = document.querySelector('.punk-progress');
   const fill = document.querySelector('.punk-progress-fill');
   if (!card || !cover || !track || !playPause || !restart) return;
@@ -115,6 +117,29 @@ export function initPlayerCard(controller, uriPlaylistBoot = null) {
       const uriRandom = uriDeTrack(id);
       if (uriRandom) cargarMeta(uriRandom);
       if (id) controller.loadEntity('spotify:track:' + id); // método del controller ÚNICO — jamás destruir ni recrear el embed (R3)
+    });
+  }
+
+  // Next/Prev (súperficie honesta: el bridge NO tiene next/prev — saltamos con loadEntity al
+  // track vecino del JSON del sync, wrap-around; patrón del shuffle: card al instante vía oEmbed
+  // + loadEntity del controller ÚNICO — jamás recrear el embed (R3). trackVecino vive en seekCore).
+  const saltarA = (id) => {
+    const uri = uriDeTrack(id);
+    if (uri) cargarMeta(uri); // nombre+carátula al instante; playback_started confirma después
+    if (id) controller.loadEntity('spotify:track:' + id);
+  };
+  if (next) {
+    if (!TRACKS_IDS.length) next.setAttribute('aria-disabled', 'true');
+    next.addEventListener('click', () => {
+      const id = trackVecino(ultimaUri, TRACKS_IDS, 1);
+      if (id) saltarA(id);
+    });
+  }
+  if (prev) {
+    if (!TRACKS_IDS.length) prev.setAttribute('aria-disabled', 'true');
+    prev.addEventListener('click', () => {
+      const id = trackVecino(ultimaUri, TRACKS_IDS, -1);
+      if (id) saltarA(id);
     });
   }
 

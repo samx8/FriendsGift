@@ -230,11 +230,17 @@
           </div>
           <span id="player-track" aria-live="polite" hidden></span>
           <div class="player-btns">
-            <button id="player-playpause" class="player-btn" aria-label="Reproducir o pausar">▶</button>
-            <button id="player-back" class="player-btn" aria-label="Atrasar 10 segundos">«10</button>
-            <button id="player-fwd" class="player-btn" aria-label="Adelantar 10 segundos">10»</button>
-            <button id="player-random" class="player-btn" aria-label="Tema aleatorio de la playlist">⚄</button>
-            <button id="player-restart" class="player-btn" aria-label="Reiniciar el tema actual">⟲</button>
+            <div class="player-btn-row">
+              <button id="player-prev" class="player-btn player-btn-step" aria-label="Tema anterior">⏮</button>
+              <button id="player-playpause" class="player-btn" aria-label="Reproducir o pausar">▶</button>
+              <button id="player-next" class="player-btn player-btn-step" aria-label="Tema siguiente">⏭</button>
+            </div>
+            <div class="player-btn-row">
+              <button id="player-back" class="player-btn" aria-label="Atrasar 10 segundos">«10</button>
+              <button id="player-fwd" class="player-btn" aria-label="Adelantar 10 segundos">10»</button>
+              <button id="player-random" class="player-btn" aria-label="Tema aleatorio de la playlist">⚄</button>
+              <button id="player-restart" class="player-btn" aria-label="Reiniciar el tema actual">⟲</button>
+            </div>
           </div>
         </div>
       </div>
